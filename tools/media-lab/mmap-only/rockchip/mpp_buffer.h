@@ -8,5 +8,5 @@ enum { MPP_OK, MPP_BUFFER_TYPE_ION };
 #define mpp_buffer_get_ptr(...) NULL
 #define mpp_buffer_group_get_internal(...) (-1)
 #define mpp_buffer_get(...) (-1)
-#define mpp_buffer_put(...) ((void)0)
-#define mpp_buffer_group_put(...) ((void)0)
+#define mpp_buffer_put(...) (-1)
+#define mpp_buffer_group_put(...) (-1)
