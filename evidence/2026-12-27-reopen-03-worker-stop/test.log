@@ -1,0 +1,542 @@
+VM host and user-mode QEMU. Selected original lines, grouped by stream. Full stream hashes in checks.csv.
+
+=== red01-run exit=2
+[stdout]
+red01.tgz: OK
+red01.sha256: OK
+PASS pending, generation, timestamp, age 200ms inclusive, clock loss, epoch, gap, uint32 wrap
+PASS side CSV exclusive rotation, 3 x 4096 row limit
+PASS result timestamps: negative, defer, accept, stale reject
+PASS main_samples=109 negative=52 wrong_timestamp=50 accepted_old=0 false_events=0 recovered_events=1 generations=3 children=0
+PASS side log overflow and /dev/full are counted, deferred messages emit once, detection continues
+PASS latest15 sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS latest sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS deadline100 sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS latest sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS selfpath spawn keeps default argv, transports the observation plan on explicit request
+[stderr]
+final send errno=32 cleanup_error=0 stop_rc=-1 worker_fault=1
+test_selfpath_reopen: tests/unit/test_selfpath_reopen.c:115: final_send: Assertion `!err && (rc!=0)==cleanup_error && s.worker_fault==cleanup_error' failed.
+
+=== green01-run exit=0
+[stdout]
+green01.tgz: OK
+green01.sha256: OK
+PASS pending, generation, timestamp, age 200ms inclusive, clock loss, epoch, gap, uint32 wrap
+PASS side CSV exclusive rotation, 3 x 4096 row limit
+PASS result timestamps: negative, defer, accept, stale reject
+PASS main_samples=109 negative=52 wrong_timestamp=50 accepted_old=0 false_events=0 recovered_events=1 generations=3 children=0
+PASS side log overflow and /dev/full are counted, deferred messages emit once, detection continues
+PASS latest15 sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS latest sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS deadline100 sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS latest sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS selfpath spawn keeps default argv, transports the observation plan on explicit request
+PASS final send survives stop, real cleanup failure propagates, channel and PID released
+PASS early release with cleanup held, late packet ignored, old PID reaped before reuse
+PASS sync fallback on stale/short/long/bad-time/no ACK/EOF, hung and failed children detected
+[stderr]
+final send errno=0 cleanup_error=0 stop_rc=0 worker_fault=0
+final send errno=0 cleanup_error=1 stop_rc=-1 worker_fault=1
+
+=== diagred-run exit=134
+[stdout]
+diagred.tgz: OK
+diagred.sha256: OK
+[stderr]
+worker: tests/unit/test_selfpath_worker.c:155: check_exit: Assertion `!strcmp(stage,"qbuf") && error==EIO' failed.
+
+=== diaggreen-run exit=0
+[stdout]
+diaggreen.tgz: OK
+diaggreen.sha256: OK
+PASS first failure preserves the worker, queue or pool operation and its own error
+PASS release only after QBUF and teardown, no ACK on wrong generation/STREAMOFF/REQBUFS/pool failure
+PASS private worker options: 9/10/12 args, SDK/full and NC8/sampled, 4 invalid plans before init
+PASS worker fd3, scale before QBUF before infer, normal=1, offset/scale/QBUF/infer failures=0 packets
+PASS worker stop on peer close, SIGTERM during scale/infer, QBUF and capture teardown, no late result
+PASS drain EAGAIN, fixed parity, 100ms age budget, failed skip QBUF, bad next, bounded at 4 slots
+[stderr]
+selfpath failure gen=7 pid=2068401 stage=dqbuf rc=-1 errno=5 stopping=0 dq=1 q=1
+selfpath failure gen=7 pid=2068402 stage=take rc=-1 errno=0 stopping=0 dq=0 q=0
+selfpath failure gen=7 pid=2068403 stage=scale rc=-1 errno=0 stopping=0 dq=1 q=0
+selfpath failure gen=7 pid=2068404 stage=qbuf rc=-1 errno=5 stopping=0 dq=1 q=0
+selfpath failure gen=7 pid=2068405 stage=infer rc=-1 errno=0 stopping=0 dq=1 q=1
+capture shutdown pid=2068411 stage=streamoff rc=-1 errno=5 fd=4 slot=-1
+capture shutdown pid=2068412 stage=reqbufs_zero rc=-1 errno=16 fd=4 slot=-1
+capture shutdown pid=2068413 stage=mpp_group_put rc=-1 errno=0 fd=4 slot=-1
+selfpath failure gen=7 pid=2068414 stage=dqbuf rc=-1 errno=5 stopping=0 dq=3 q=3
+selfpath failure gen=7 pid=2068415 stage=dqbuf rc=-1 errno=5 stopping=0 dq=3 q=3
+selfpath failure gen=7 pid=2068416 stage=dqbuf rc=-1 errno=5 stopping=0 dq=3 q=3
+selfpath failure gen=7 pid=2068417 stage=skip_qbuf rc=-1 errno=0 stopping=0 dq=2 q=0
+selfpath failure gen=7 pid=2068418 stage=take rc=-1 errno=0 stopping=0 dq=1 q=0
+selfpath failure gen=7 pid=2068419 stage=dqbuf rc=-1 errno=5 stopping=0 dq=4 q=4
+
+=== shim-red exit=1
+[stderr]
+src/capture/device.cpp:48:13: error: ‘MPP_RET’ was not declared in this scope
+src/capture/device.cpp:49:17: error: ‘rc’ was not declared in this scope
+src/capture/device.cpp:52:13: error: ‘MPP_RET’ was not declared in this scope
+src/capture/device.cpp:53:17: error: ‘rc’ was not declared in this scope
+
+=== worker01-run exit=0
+[stdout]
+worker01.tgz: OK
+worker01.sha256: OK
+PASS_MMAP_SHIM
+PASS 100 fault unwinds, fd zero, release, move, no live mappings
+PASS numeric bounds, UTF-8 and 472/473 prefix limit
+PASS 20 s expiry, 1999 blocked, two confirmed 2000 MiB samples
+PASS first freshly probed sample is immediately usable
+PASS 500 -> lost -> root-only 6000 blocked, readonly/EIO/sync fault, 10000 cached reads
+PASS path replaced, wrong mount identity, owner mode change, original directory recovery
+PASS sampler stop and descriptor release
+PASS exclusive create and no-replace publish
+PASS time/epoch/driver/packet gaps, multi-packet frame, sequence wrap, 3.2 s from IDR, eviction
+PASS three hits, negative, cooldown, same-frame priorities, manual extension, max events, IDR deadline
+PASS continuity, stall, forward and wrapped loss, duplicate, backward, epoch changes
+PASS exact ISP, link, conflict, adjacent windows, foreign device, rollover and recovery
+PASS truncated, over-budget, missing clock, repeated stamp, stale window and terminal DQ
+PASS impossible clocks, delayed live summary, failed route lookup
+PASS disabled, route mismatch, denied, seek failure, no read before release, overrun, rebind
+PASS pending, generation, timestamp, age 200ms inclusive, clock loss, epoch, gap, uint32 wrap
+PASS side CSV exclusive rotation, 3 x 4096 row limit
+PASS result timestamps: negative, defer, accept, stale reject
+PASS main_samples=109 negative=52 wrong_timestamp=50 accepted_old=0 false_events=0 recovered_events=1 generations=3 children=0
+PASS side log overflow and /dev/full are counted, deferred messages emit once, detection continues
+PASS latest15 sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS latest sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS deadline100 sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS latest sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS selfpath spawn keeps default argv, transports the observation plan on explicit request
+PASS final send survives stop, real cleanup failure propagates, channel and PID released
+PASS early release with cleanup held, late packet ignored, old PID reaped before reuse
+PASS sync fallback on stale/short/long/bad-time/no ACK/EOF, hung and failed children detected
+PASS producer_us=13 total_us=518844 refused_third=1 queued_during_sync=15
+PASS rkcam-evw-v1 sealed fd, two generations, short write, recovery, closed
+PASS legacy vs standalone: 20 cases, 510 boxes, exact class/coordinates/scores/peak; short and NaN rejected
+PASS 83 open faults, copy and DMA-BUF, encoder before STREAMOFF, no auto-QBUF, borrowed fd retained
+PASS 1920x1080 NV12 padded capacity, invalid geometry/length/clock, slot ownership
+PASS 640x360 NV12 padded capacity, invalid geometry/length/clock, slot ownership
+PASS acceptance clock: same-tick drain, epoch, generation, reset, invalid clocks and idle interval
+PASS default, 8 observation combinations, invalid plans, sampling schedule, absent vs black
+PASS fixed-phase shadow: intervening negatives, wrap, missing phase, expiry, reset and identity
+PASS pure inference policy: budget, parity, defer, diagnostics, rejected chain and consume once
+PASS layouts cases=70 ordered_boxes=14871 rejected=111, peak, tie, padding, person and cap
+PASS readiness across same-PID exec, unrelated executable rejected
+PASS 28 malformed attr/buffer cases, no stale hit, exact input sync counts
+PASS wrong or missing observation model digest fails before SDK init
+PASS SDK/NC8 x full/sampled 31 jobs each, 56 SDK faults, 11 layout/memory faults, 11 cleanup faults
+PASS copy/shared/worker/pipeline: 94 injected failures, 56 scales, 29/29 releases, no live resources
+PASS wait / stop / budget / QBUF / IDR / stride / preroll
+PASS 100 mmap sessions, 800 initial queues, 800 returns, 0 extra ioctl, 100 closed fds
+PASS first reopen fails, stalled worker reaped before retry, observe rejects forced exit
+PASS recorder waits for capture release, overlaps model cleanup and reaps on IDR success/failure
+PASS reject short input, prepare NV12 1920x1080 stride 2048 pts 900
+PASS exact MPP input, no premature/double QBUF, failed return drops both packets, copy and shared paths
+PASS manual argv and siblings
+PASS detect argv and siblings
+PASS entrance argv and siblings
+PASS entrance30 alias, wrong FPS, unregistered archive and reserved port
+PASS 30 Hz default, 15 Hz actual source selects all latest frames
+PASS latest15 default only for entrance and reject incompatible evrec
+PASS four sampling policies recorded in argv
+PASS reject CAMERA_ROOT
+PASS reject SELFPATH_POLICY
+PASS reject EVREC_BIN
+PASS reject RTSP_PORT_OVERRIDE
+PASS reject CAMERA_RETENTION_ROOT
+PASS reject FRAME_METRICS
+PASS reject MAX_EVENTS
+PASS reject MAX_EVENTS
+PASS reject CAMERA_SOURCE_FPS
+PASS reject CAMERA_STORAGE
+PASS reject CAMERA_STORAGE
+PASS reject CAMERA_SD_UUID
+PASS strict profile, 486/489 rejected before mkdir, UTF-8 quotes accepted
+PASS S21 unit uses private archive, cross-release retention blocked
+PASS SD missing/wrong/readonly/root, tmpfs one-event limit
+PASS private retention and redirected helper rejection
+PASS result age: 200 ms limit, freshness, clock order, offline, recovery
+PASS readiness: identity, detection, freshness, storage, preroll, progress and 31 frame cadence
+PASS first failure preserves the worker, queue or pool operation and its own error
+PASS release only after QBUF and teardown, no ACK on wrong generation/STREAMOFF/REQBUFS/pool failure
+PASS private worker options: 9/10/12 args, SDK/full and NC8/sampled, 4 invalid plans before init
+PASS worker fd3, scale before QBUF before infer, normal=1, offset/scale/QBUF/infer failures=0 packets
+PASS worker stop on peer close, SIGTERM during scale/infer, QBUF and capture teardown, no late result
+PASS drain EAGAIN, fixed parity, 100ms age budget, failed skip QBUF, bad next, bounded at 4 slots
+PASS sync_delay_ms=500 rotate_us=3 append_31_us=30 queued_until_frame=91
+PASS 92 frames, 1 event, 2 segments, no deferred early request, serial gap refused after 60s
+PASS source 0..60 then 60..91, overlap exactly once, original trigger retained
+PASS schema 2 path/reason round trip, two segments, existing .part and racing .json untouched
+PASS sync_delay_ms=500 rotate_us=12 append_31_us=334 queued_until_frame=91
+PASS 92 frames, 1 event, 2 segments, no deferred early request, serial gap refused after 60s
+PASS event-04 frames=61 complete
+PASS media-only salvage, bad packets rejected, immutable source and copy
+PASS event-04-s1 frames=32 complete
+PASS source 0..60 then 60..91, overlap exactly once, original trigger retained
+PASS schema 2 path/reason round trip, two segments, existing .part and racing .json untouched
+PASS observed mode=latest15 output=nc8 accepted=4 samples=1 selected=4 confirmations=1 business_hits=0 opens=0
+PASS observed mode=latest output=nc8 accepted=7 samples=1 selected=4 confirmations=1 business_hits=0 opens=0
+PASS observed mode=latest15 output=sdk accepted=4 samples=4 selected=4 confirmations=1 business_hits=0 opens=0
+PASS_HOST
+a045fb5c369162ee10957b0ace37942a5310e27e27f960c64c8cda37ceabf861  evrec
+PASS observation CLI, no camera or output files
+PASS_ARTIFACT
+[stderr]
+PASS two RTP wraps, exact byte limit, oversized rejection, IPv4 validation
+PASS concurrent DESCRIBE, 10000 paired snapshots and controlled URLs
+PASS 500 empty late-lock and 500 caught-up wait shutdowns, fd delta 0
+final send errno=0 cleanup_error=0 stop_rc=0 worker_fault=0
+final send errno=0 cleanup_error=1 stop_rc=-1 worker_fault=1
+selfpath failure gen=7 pid=2071683 stage=dqbuf rc=-1 errno=5 stopping=0 dq=1 q=1
+selfpath failure gen=7 pid=2071684 stage=take rc=-1 errno=0 stopping=0 dq=0 q=0
+selfpath failure gen=7 pid=2071685 stage=scale rc=-1 errno=0 stopping=0 dq=1 q=0
+selfpath failure gen=7 pid=2071686 stage=qbuf rc=-1 errno=5 stopping=0 dq=1 q=0
+selfpath failure gen=7 pid=2071687 stage=infer rc=-1 errno=0 stopping=0 dq=1 q=1
+capture shutdown pid=2071693 stage=streamoff rc=-1 errno=5 fd=4 slot=-1
+capture shutdown pid=2071694 stage=reqbufs_zero rc=-1 errno=16 fd=4 slot=-1
+capture shutdown pid=2071695 stage=mpp_group_put rc=-1 errno=0 fd=4 slot=-1
+selfpath failure gen=7 pid=2071696 stage=dqbuf rc=-1 errno=5 stopping=0 dq=3 q=3
+selfpath failure gen=7 pid=2071697 stage=dqbuf rc=-1 errno=5 stopping=0 dq=3 q=3
+selfpath failure gen=7 pid=2071698 stage=dqbuf rc=-1 errno=5 stopping=0 dq=3 q=3
+selfpath failure gen=7 pid=2071699 stage=skip_qbuf rc=-1 errno=0 stopping=0 dq=2 q=0
+selfpath failure gen=7 pid=2071700 stage=take rc=-1 errno=0 stopping=0 dq=1 q=0
+selfpath failure gen=7 pid=2071701 stage=dqbuf rc=-1 errno=5 stopping=0 dq=4 q=4
+
+=== native01 exit=0
+[stdout]
+Native host=x86_64 gcc=9.4.0 target=x86_64-linux-gnu kernel=5.4.0-216-generic
+PASS 100 fault unwinds, fd zero, release, move, no live mappings
+PASS numeric bounds, UTF-8 and 472/473 prefix limit
+PASS 20 s expiry, 1999 blocked, two confirmed 2000 MiB samples
+PASS first freshly probed sample is immediately usable
+PASS 500 -> lost -> root-only 6000 blocked, readonly/EIO/sync fault, 10000 cached reads
+PASS path replaced, wrong mount identity, owner mode change, original directory recovery
+PASS sampler stop and descriptor release
+PASS exclusive create and no-replace publish
+PASS time/epoch/driver/packet gaps, multi-packet frame, sequence wrap, 3.2 s from IDR, eviction
+PASS three hits, negative, cooldown, same-frame priorities, manual extension, max events, IDR deadline
+PASS continuity, stall, forward and wrapped loss, duplicate, backward, epoch changes
+PASS exact ISP, link, conflict, adjacent windows, foreign device, rollover and recovery
+PASS truncated, over-budget, missing clock, repeated stamp, stale window and terminal DQ
+PASS impossible clocks, delayed live summary, failed route lookup
+PASS disabled, route mismatch, denied, seek failure, no read before release, overrun, rebind
+PASS pending, generation, timestamp, age 200ms inclusive, clock loss, epoch, gap, uint32 wrap
+PASS side CSV exclusive rotation, 3 x 4096 row limit
+PASS result timestamps: negative, defer, accept, stale reject
+PASS main_samples=109 negative=52 wrong_timestamp=50 accepted_old=0 false_events=0 recovered_events=1 generations=3 children=0
+PASS side log overflow and /dev/full are counted, deferred messages emit once, detection continues
+PASS latest15 sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS latest sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS deadline100 sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS latest sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS selfpath spawn keeps default argv, transports the observation plan on explicit request
+PASS final send survives stop, real cleanup failure propagates, channel and PID released
+PASS early release with cleanup held, late packet ignored, old PID reaped before reuse
+PASS sync fallback on stale/short/long/bad-time/no ACK/EOF, hung and failed children detected
+PASS producer_us=7 total_us=516471 refused_third=1 queued_during_sync=15
+PASS rkcam-evw-v1 sealed fd, two generations, short write, recovery, closed
+PASS 1920x1080 NV12 padded capacity, invalid geometry/length/clock, slot ownership
+PASS 640x360 NV12 padded capacity, invalid geometry/length/clock, slot ownership
+PASS acceptance clock: same-tick drain, epoch, generation, reset, invalid clocks and idle interval
+PASS default, 8 observation combinations, invalid plans, sampling schedule, absent vs black
+PASS fixed-phase shadow: intervening negatives, wrap, missing phase, expiry, reset and identity
+PASS pure inference policy: budget, parity, defer, diagnostics, rejected chain and consume once
+PASS layouts cases=70 ordered_boxes=14871 rejected=111, peak, tie, padding, person and cap
+PASS readiness across same-PID exec, unrelated executable rejected
+PASS manual argv and siblings
+PASS detect argv and siblings
+PASS entrance argv and siblings
+PASS entrance30 alias, wrong FPS, unregistered archive and reserved port
+PASS 30 Hz default, 15 Hz actual source selects all latest frames
+PASS latest15 default only for entrance and reject incompatible evrec
+PASS four sampling policies recorded in argv
+PASS reject CAMERA_ROOT
+PASS reject SELFPATH_POLICY
+PASS reject EVREC_BIN
+PASS reject RTSP_PORT_OVERRIDE
+PASS reject CAMERA_RETENTION_ROOT
+PASS reject FRAME_METRICS
+PASS reject MAX_EVENTS
+PASS reject MAX_EVENTS
+PASS reject CAMERA_SOURCE_FPS
+PASS reject CAMERA_STORAGE
+PASS reject CAMERA_STORAGE
+PASS reject CAMERA_SD_UUID
+PASS strict profile, 486/489 rejected before mkdir, UTF-8 quotes accepted
+PASS S21 unit uses private archive, cross-release retention blocked
+PASS SD missing/wrong/readonly/root, tmpfs one-event limit
+PASS private retention and redirected helper rejection
+PASS result age: 200 ms limit, freshness, clock order, offline, recovery
+PASS readiness: identity, detection, freshness, storage, preroll, progress and 31 frame cadence
+PASS 100 fault unwinds, fd zero, release, move, no live mappings
+PASS numeric bounds, UTF-8 and 472/473 prefix limit
+PASS 20 s expiry, 1999 blocked, two confirmed 2000 MiB samples
+PASS first freshly probed sample is immediately usable
+PASS 500 -> lost -> root-only 6000 blocked, readonly/EIO/sync fault, 10000 cached reads
+PASS path replaced, wrong mount identity, owner mode change, original directory recovery
+PASS sampler stop and descriptor release
+PASS exclusive create and no-replace publish
+PASS time/epoch/driver/packet gaps, multi-packet frame, sequence wrap, 3.2 s from IDR, eviction
+PASS three hits, negative, cooldown, same-frame priorities, manual extension, max events, IDR deadline
+PASS continuity, stall, forward and wrapped loss, duplicate, backward, epoch changes
+PASS exact ISP, link, conflict, adjacent windows, foreign device, rollover and recovery
+PASS truncated, over-budget, missing clock, repeated stamp, stale window and terminal DQ
+PASS impossible clocks, delayed live summary, failed route lookup
+PASS disabled, route mismatch, denied, seek failure, no read before release, overrun, rebind
+PASS pending, generation, timestamp, age 200ms inclusive, clock loss, epoch, gap, uint32 wrap
+PASS side CSV exclusive rotation, 3 x 4096 row limit
+PASS result timestamps: negative, defer, accept, stale reject
+PASS main_samples=109 negative=52 wrong_timestamp=50 accepted_old=0 false_events=0 recovered_events=1 generations=3 children=0
+PASS side log overflow and /dev/full are counted, deferred messages emit once, detection continues
+PASS latest15 sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS latest sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS deadline100 sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS latest sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS selfpath spawn keeps default argv, transports the observation plan on explicit request
+PASS final send survives stop, real cleanup failure propagates, channel and PID released
+PASS early release with cleanup held, late packet ignored, old PID reaped before reuse
+PASS sync fallback on stale/short/long/bad-time/no ACK/EOF, hung and failed children detected
+PASS producer_us=46 total_us=516704 refused_third=1 queued_during_sync=15
+PASS rkcam-evw-v1 sealed fd, two generations, short write, recovery, closed
+PASS 1920x1080 NV12 padded capacity, invalid geometry/length/clock, slot ownership
+PASS 640x360 NV12 padded capacity, invalid geometry/length/clock, slot ownership
+PASS acceptance clock: same-tick drain, epoch, generation, reset, invalid clocks and idle interval
+PASS default, 8 observation combinations, invalid plans, sampling schedule, absent vs black
+PASS fixed-phase shadow: intervening negatives, wrap, missing phase, expiry, reset and identity
+PASS pure inference policy: budget, parity, defer, diagnostics, rejected chain and consume once
+PASS layouts cases=70 ordered_boxes=14871 rejected=111, peak, tie, padding, person and cap
+PASS readiness across same-PID exec, unrelated executable rejected
+PASS manual argv and siblings
+PASS detect argv and siblings
+PASS entrance argv and siblings
+PASS entrance30 alias, wrong FPS, unregistered archive and reserved port
+PASS 30 Hz default, 15 Hz actual source selects all latest frames
+PASS latest15 default only for entrance and reject incompatible evrec
+PASS four sampling policies recorded in argv
+PASS reject CAMERA_ROOT
+PASS reject SELFPATH_POLICY
+PASS reject EVREC_BIN
+PASS reject RTSP_PORT_OVERRIDE
+PASS reject CAMERA_RETENTION_ROOT
+PASS reject FRAME_METRICS
+PASS reject MAX_EVENTS
+PASS reject MAX_EVENTS
+PASS reject CAMERA_SOURCE_FPS
+PASS reject CAMERA_STORAGE
+PASS reject CAMERA_STORAGE
+PASS reject CAMERA_SD_UUID
+PASS strict profile, 486/489 rejected before mkdir, UTF-8 quotes accepted
+PASS S21 unit uses private archive, cross-release retention blocked
+PASS SD missing/wrong/readonly/root, tmpfs one-event limit
+PASS private retention and redirected helper rejection
+PASS result age: 200 ms limit, freshness, clock order, offline, recovery
+PASS readiness: identity, detection, freshness, storage, preroll, progress and 31 frame cadence
+PASS expected diagnostic: AddressSanitizer: heap-buffer-overflow (exit=1)
+PASS expected diagnostic: runtime error: signed integer overflow (exit=1)
+PASS native host=x86_64 normal + ASan/UBSan
+[stderr]
+PASS two RTP wraps, exact byte limit, oversized rejection, IPv4 validation
+PASS concurrent DESCRIBE, 10000 paired snapshots and controlled URLs
+PASS 500 empty late-lock and 500 caught-up wait shutdowns, fd delta 0
+final send errno=0 cleanup_error=0 stop_rc=0 worker_fault=0
+final send errno=0 cleanup_error=1 stop_rc=-1 worker_fault=1
+PASS two RTP wraps, exact byte limit, oversized rejection, IPv4 validation
+PASS concurrent DESCRIBE, 10000 paired snapshots and controlled URLs
+PASS 500 empty late-lock and 500 caught-up wait shutdowns, fd delta 0
+final send errno=0 cleanup_error=0 stop_rc=0 worker_fault=0
+final send errno=0 cleanup_error=1 stop_rc=-1 worker_fault=1
+
+=== compare01-run exit=2
+[stdout]
+compare01.tgz: OK
+[stderr]
+tar: ../merged.tgz: Cannot open: No such file or directory
+tar: Error is not recoverable: exiting now
+
+=== compare02-run exit=1
+[stdout]
+compare02.tgz: OK
+[stderr]
+tests/unit/stop_probe.c:169:28: error: implicit declaration of function ‘atoi’ [-Werror=implicit-function-declaration]
+
+=== compare03-run exit=0
+[stdout]
+compare03.tgz: OK
+BUILD merged host 1
+TRIAL before_last_check     parent_rc=0 worker_fault=0 reaped=1
+TRIAL closing_during_send   parent_rc=-1 worker_fault=1 reaped=1
+TRIAL streamoff_error       parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_queue_error   parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_pool_error    parent_rc=-1 worker_fault=1 reaped=1
+BUILD merged host 2
+TRIAL before_last_check     parent_rc=0 worker_fault=0 reaped=1
+TRIAL closing_during_send   parent_rc=-1 worker_fault=1 reaped=1
+TRIAL streamoff_error       parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_queue_error   parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_pool_error    parent_rc=-1 worker_fault=1 reaped=1
+BUILD merged host 3
+TRIAL before_last_check     parent_rc=0 worker_fault=0 reaped=1
+TRIAL closing_during_send   parent_rc=-1 worker_fault=1 reaped=1
+TRIAL streamoff_error       parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_queue_error   parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_pool_error    parent_rc=-1 worker_fault=1 reaped=1
+BUILD merged host 4
+TRIAL before_last_check     parent_rc=0 worker_fault=0 reaped=1
+TRIAL closing_during_send   parent_rc=-1 worker_fault=1 reaped=1
+TRIAL streamoff_error       parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_queue_error   parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_pool_error    parent_rc=-1 worker_fault=1 reaped=1
+BUILD merged host 5
+TRIAL before_last_check     parent_rc=0 worker_fault=0 reaped=1
+TRIAL closing_during_send   parent_rc=-1 worker_fault=1 reaped=1
+TRIAL streamoff_error       parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_queue_error   parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_pool_error    parent_rc=-1 worker_fault=1 reaped=1
+BUILD merged qemu 1
+TRIAL before_last_check     parent_rc=0 worker_fault=0 reaped=1
+TRIAL closing_during_send   parent_rc=-1 worker_fault=1 reaped=1
+TRIAL streamoff_error       parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_queue_error   parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_pool_error    parent_rc=-1 worker_fault=1 reaped=1
+BUILD fixed host 1
+TRIAL before_last_check     parent_rc=0 worker_fault=0 reaped=1
+TRIAL closing_during_send   parent_rc=0 worker_fault=0 reaped=1
+TRIAL streamoff_error       parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_queue_error   parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_pool_error    parent_rc=-1 worker_fault=1 reaped=1
+BUILD fixed host 2
+TRIAL before_last_check     parent_rc=0 worker_fault=0 reaped=1
+TRIAL closing_during_send   parent_rc=0 worker_fault=0 reaped=1
+TRIAL streamoff_error       parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_queue_error   parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_pool_error    parent_rc=-1 worker_fault=1 reaped=1
+BUILD fixed host 3
+TRIAL before_last_check     parent_rc=0 worker_fault=0 reaped=1
+TRIAL closing_during_send   parent_rc=0 worker_fault=0 reaped=1
+TRIAL streamoff_error       parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_queue_error   parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_pool_error    parent_rc=-1 worker_fault=1 reaped=1
+BUILD fixed host 4
+TRIAL before_last_check     parent_rc=0 worker_fault=0 reaped=1
+TRIAL closing_during_send   parent_rc=0 worker_fault=0 reaped=1
+TRIAL streamoff_error       parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_queue_error   parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_pool_error    parent_rc=-1 worker_fault=1 reaped=1
+BUILD fixed host 5
+TRIAL before_last_check     parent_rc=0 worker_fault=0 reaped=1
+TRIAL closing_during_send   parent_rc=0 worker_fault=0 reaped=1
+TRIAL streamoff_error       parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_queue_error   parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_pool_error    parent_rc=-1 worker_fault=1 reaped=1
+BUILD fixed qemu 1
+TRIAL before_last_check     parent_rc=0 worker_fault=0 reaped=1
+TRIAL closing_during_send   parent_rc=0 worker_fault=0 reaped=1
+TRIAL streamoff_error       parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_queue_error   parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_pool_error    parent_rc=-1 worker_fault=1 reaped=1
+DONE_BOTH
+[stderr]
+fixture system_send rc=-1 errno=32 signal_suppressed=1
+fixture system_send rc=-1 errno=32 signal_suppressed=1
+fixture system_send rc=-1 errno=32 signal_suppressed=1
+fixture system_send rc=-1 errno=32 signal_suppressed=1
+fixture system_send rc=-1 errno=32 signal_suppressed=1
+fixture system_send rc=-1 errno=32 signal_suppressed=1
+fixture system_send rc=144 errno=0 signal_suppressed=1
+capture shutdown pid=2078505 stage=streamoff rc=-1 errno=11 fd=4 slot=-1
+capture shutdown pid=2078506 stage=reqbufs_zero rc=-1 errno=11 fd=4 slot=-1
+capture shutdown pid=2078507 stage=mpp_group_put rc=-1 errno=0 fd=4 slot=-1
+fixture system_send rc=144 errno=0 signal_suppressed=1
+capture shutdown pid=2078512 stage=streamoff rc=-1 errno=11 fd=4 slot=-1
+capture shutdown pid=2078513 stage=reqbufs_zero rc=-1 errno=11 fd=4 slot=-1
+capture shutdown pid=2078514 stage=mpp_group_put rc=-1 errno=0 fd=4 slot=-1
+fixture system_send rc=144 errno=0 signal_suppressed=1
+capture shutdown pid=2078519 stage=streamoff rc=-1 errno=11 fd=4 slot=-1
+capture shutdown pid=2078520 stage=reqbufs_zero rc=-1 errno=11 fd=4 slot=-1
+capture shutdown pid=2078521 stage=mpp_group_put rc=-1 errno=0 fd=4 slot=-1
+fixture system_send rc=144 errno=0 signal_suppressed=1
+capture shutdown pid=2078526 stage=streamoff rc=-1 errno=11 fd=4 slot=-1
+capture shutdown pid=2078527 stage=reqbufs_zero rc=-1 errno=11 fd=4 slot=-1
+capture shutdown pid=2078528 stage=mpp_group_put rc=-1 errno=0 fd=4 slot=-1
+fixture system_send rc=144 errno=0 signal_suppressed=1
+capture shutdown pid=2078533 stage=streamoff rc=-1 errno=11 fd=4 slot=-1
+capture shutdown pid=2078534 stage=reqbufs_zero rc=-1 errno=11 fd=4 slot=-1
+capture shutdown pid=2078535 stage=mpp_group_put rc=-1 errno=0 fd=4 slot=-1
+fixture system_send rc=144 errno=0 signal_suppressed=1
+capture shutdown pid=2078565 stage=streamoff rc=-1 errno=11 fd=4 slot=-1
+capture shutdown pid=2078567 stage=reqbufs_zero rc=-1 errno=11 fd=4 slot=-1
+capture shutdown pid=2078569 stage=mpp_group_put rc=-1 errno=0 fd=4 slot=-1
+
+=== boundary01-run exit=0
+[stdout]
+boundary01.tgz: OK
+PASS actual send, armed=1 hold=110 closed=1 gen=2 path=/dev/video6
+PASS actual send, armed=1 hold=110 closed=0 gen=2 path=/dev/video6
+PASS actual send, armed=1 hold=320 closed=1 gen=2 path=/dev/video6
+PASS actual send, armed=1 hold=320 closed=0 gen=2 path=/dev/video6
+PASS actual send, armed=0 hold=0 closed=0 gen=2 path=/dev/video6
+PASS actual send, armed=0 hold=110 closed=0 gen=1 path=/dev/video6
+PASS actual send, armed=0 hold=320 closed=0 gen=2 path=/dev/zero
+PASS actual send, armed=1 hold=110 closed=1 gen=2 path=/dev/video6
+PASS actual send, armed=1 hold=110 closed=0 gen=2 path=/dev/video6
+PASS actual send, armed=1 hold=320 closed=1 gen=2 path=/dev/video6
+PASS actual send, armed=1 hold=320 closed=0 gen=2 path=/dev/video6
+PASS actual send, armed=0 hold=0 closed=0 gen=2 path=/dev/video6
+PASS actual send, armed=0 hold=110 closed=0 gen=1 path=/dev/video6
+PASS actual send, armed=0 hold=320 closed=0 gen=2 path=/dev/zero
+b1381d6044dba5b675f2547584325b85934aa753bdf259602e9e285281854b98  boundary-arm.so
+PASS_BOUNDARY
+
+=== dry01-run exit=0
+[stdout]
+dry01.tgz: OK
+REJECT segment
+REJECT segment
+REJECT segment
+REJECT segment
+REJECT segment
+PASS 14 paired plans, exact production exclusion and historical input
+PASS synthetic R1 attempts 2 exit 0
+REJECT no child
+REJECT timeline
+REJECT health
+REJECT exit
+PASS synthetic R2 attempts 2 exit 2
+REJECT no child
+REJECT timeline
+REJECT health
+REJECT exit
+REJECT sequence
+REJECT ownership
+REJECT segment
+REJECT segment
+REJECT segment
+REJECT segment
+REJECT segment
+REJECT segment
+PASS synthetic edge M0 0 0
+PASS synthetic edge F0 0 0
+REJECT send time
+REJECT actual system send
+REJECT late result
+PASS synthetic edge M1 110 1
+REJECT send time
+REJECT actual system send
+REJECT late result
+PASS synthetic edge F1 110 0
+REJECT send time
+REJECT actual system send
+REJECT late result
+PASS synthetic edge F2 320 0
+REJECT send time
+REJECT actual system send
+REJECT late result
+PASS synthetic edge M2 320 1
+REJECT diagnosis only
+REJECT service
+PASS real previous B2 rejected, no timing exceptions in the scoring matrix
+REJECT restore incomplete
+PASS fake restoration is gated, idempotent, safe if already active or camera is busy
+PASS_DRY

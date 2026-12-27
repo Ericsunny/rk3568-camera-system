@@ -22,19 +22,36 @@ struct capture_device {
     ~capture_device() { if (fd.get()>=0) shutdown(); }
     int shutdown() noexcept {
         int status=0;
+        /* Keep the first close failure, but still release every resource.
+         * A partially constructed session already has an open error. */
+        auto failed=[&](const char *stage,int rc,int error,int slot=-1) {
+            if (!status && view.device==this)
+                fprintf(stderr,"capture shutdown pid=%ld stage=%s rc=%d errno=%d fd=%d slot=%d\n",
+                        (long)getpid(),stage,rc,error,view.fd,slot);
+            status=-1;
+        };
         if (fd.get()>=0) {
             auto type=V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE;
-            if (view.io(fd.get(),VIDIOC_STREAMOFF,&type)<0) status=-1;
+            int rc=view.io(fd.get(),VIDIOC_STREAMOFF,&type);
+            if (rc<0) failed("streamoff",rc,errno);
             for (auto& mapping : maps) mapping.reset();
             v4l2_requestbuffers release{};
             release.type=type;
             release.memory=view.dmabuf ? V4L2_MEMORY_DMABUF : V4L2_MEMORY_MMAP;
-            if (view.io(fd.get(),VIDIOC_REQBUFS,&release)<0) status=-1;
-            if (::close(fd.release())<0) status=-1;
+            rc=view.io(fd.get(),VIDIOC_REQBUFS,&release);
+            if (rc<0) failed("reqbufs_zero",rc,errno);
+            rc=::close(fd.release());
+            if (rc<0) failed("close",rc,errno);
         }
-        for (auto& input : view.input)
-            if (input && mpp_buffer_put(input)!=MPP_OK) status=-1;
-        if (view.group && mpp_buffer_group_put(view.group)!=MPP_OK) status=-1;
+        for (size_t i=0;i<sizeof(view.input)/sizeof(view.input[0]);++i) {
+            if (!view.input[i]) continue;
+            int rc=mpp_buffer_put(view.input[i]);
+            if (rc!=MPP_OK) failed("mpp_buffer_put",rc,0,(int)i);
+        }
+        if (view.group) {
+            int rc=mpp_buffer_group_put(view.group);
+            if (rc!=MPP_OK) failed("mpp_group_put",rc,0);
+        }
         view={};
         view.fd=-1;
         return status;

@@ -1,0 +1,84 @@
+# Selected VM commands. The caller supplies d (SDK dependencies), cc and cxx (Buildroot toolchain).
+# Run in separate disposable source copies. See report.md for the corresponding revision and input.
+export RGA_INC=$d/usr/include/rga RKNN_INC=$d/root/npu/3rdparty/rknpu2/include
+export INCS="-I$d/usr/include -I$RGA_INC -I$RKNN_INC"
+arm() (
+ export LD_LIBRARY_PATH="$(dirname "$cxx")/../lib"
+ make -j2 CC="$cc" CXX="$cxx" INCS="$INCS" LDFLAGS="-L$d/lib -Wl,-rpath-link,$d/lib/aarch64-linux-gnu" "$@"
+)
+export LD_LIBRARY_PATH="$(dirname "$cxx")/../lib"
+sysroot=$("$cc" -print-sysroot)
+
+# red01 / green01
+make -j2 INCS="$INCS" test-selfpath
+
+# diagred / diaggreen
+g++ -std=c++17 -O1 -g -Wall -Werror -Wextra -pthread $INCS -c src/capture/device.cpp -o fixture-device.o
+gcc -O1 -g -Wall -Werror -pthread $INCS tests/unit/test_selfpath_worker.c src/detect/worker.c src/capture/session.c src/capture/frame.c fixture-device.o -lstdc++ -o worker
+timeout 15 ./worker
+
+# worker01
+g++ -std=c++17 -Wall -Wextra -Werror -Itools/media-lab/mmap-only -fsyntax-only src/capture/device.cpp
+echo PASS_MMAP_SHIM
+make -j2 INCS="$INCS" test-entrance-next test-event-media
+echo PASS_HOST
+arm entrance-next
+(
+ cd build/entrance-next
+ sha256sum -c --strict SHA256SUMS
+ sha256sum evrec
+ readelf -Ws evrec | grep -E ' (send|shutdown|ioctl|waitpid)@'
+ tar -czf ../../../worker01-artifacts.tgz SHA256SUMS $(awk '{print $2}' SHA256SUMS)
+)
+sha256sum ../worker01-artifacts.tgz
+python3 tests/integration/observe_options.py qemu-aarch64-static -L "$sysroot" -E "LD_LIBRARY_PATH=$d/lib:$d/lib/aarch64-linux-gnu" build/entrance-next/evrec
+echo PASS_ARTIFACT
+
+# native01, another copy of worker01
+export TMPDIR=$PWD
+bash tools/ci/check-native.sh x86_64
+
+# compare03, use probe.c as stop_probe.c, merged = Git merge, fixed = worker01, *.sha256 and *.tgz
+for group in merged fixed;do
+ if [[ "$group" == "fixed" ]];then fixed=1;else fixed=0;fi
+
+ mkdir "$group"
+ tar -xf "$group.tgz" -C "$group" --no-same-owner
+ (
+  cd "$group"
+  sha256sum -c --strict --quiet "../$group.sha256"
+  cp ../stop_probe.c tests/unit/stop_probe.c
+  g++ -std=c++17 -O1 -g -Wall -Werror -Wextra -pthread $INCS -c src/capture/device.cpp -o fixture-device.o
+  gcc -O1 -g -Wall -Werror -pthread $INCS tests/unit/stop_probe.c src/detect/worker.c src/detect/selfpath.c src/capture/session.c src/capture/frame.c src/detect/result_match.c src/detect/acceptance.c src/event/policy.c fixture-device.o -lstdc++ -Wl,--wrap=send -o fixture
+  for iter in 1 2 3 4 5; do echo "BUILD $group host $iter";timeout 12 ./fixture "$fixed";done
+  "$cxx" -std=c++17 -O1 -g -Wall -Werror -Wextra -pthread $INCS -c src/capture/device.cpp -o arm-device.o
+  "$cc" -O1 -g -Wall -Werror -pthread $INCS tests/unit/stop_probe.c src/detect/worker.c src/detect/selfpath.c src/capture/session.c src/capture/frame.c src/detect/result_match.c src/detect/acceptance.c src/event/policy.c arm-device.o -lstdc++ -Wl,--wrap=send -o fixture-arm
+  echo "BUILD $group qemu 1"
+  timeout 20 qemu-aarch64-static -L "$sysroot" ./fixture-arm "$fixed"
+  sha256sum -c --strict --quiet "../$group.sha256"
+ )
+done
+echo DONE_BOTH
+
+# boundary01, use boundary_test.c as verify.c next to boundary.c
+flags="-Wall -Wextra -Werror -O2 -Wl,-z,relro,-z,now -I../worker01"
+for platform in host arm; do
+   if [ "$platform" = host ]; then compiler=gcc; else compiler="$cc"; fi
+   "$compiler" $flags -shared -fPIC boundary.c -ldl -o "boundary-$platform.so"
+   "$compiler" $flags verify.c -o "verify-$platform"
+   for par in '110 1 2 /dev/video6' '110 0 2 /dev/video6' '320 1 2 /dev/video6' '320 0 2 /dev/video6' '0 0 2 /dev/video6' '110 0 1 /dev/video6' '320 0 2 /dev/zero'; do
+       read -r serial close gen dev <<< "$par"
+       args=(--selfpath-worker "$gen" "$dev" model "$close" 0.25 100 contiguous latest15 sdk full)
+       if [ "$platform" = host ]; then
+          timeout 8 env RO3_SEND_AT="$serial" LD_PRELOAD="$PWD/boundary-host.so" ./verify-host "${args[@]}"
+       else
+          timeout 8 qemu-aarch64-static -L "$sysroot" -E LD_PRELOAD="$PWD/boundary-arm.so" -E RO3_SEND_AT="$serial" ./verify-arm "${args[@]}"
+       fi
+   done
+done
+sha256sum boundary-arm.so
+echo PASS_BOUNDARY
+
+# Only R1/R2 use the prebuilt format library (format.c saved as fmt.c).
+flags='-O2 -Wall -Wextra -Werror -Wl,-z,relro,-z,now'
+"$cc" $flags -shared -fPIC fmt.c -o fmt.so -ldl

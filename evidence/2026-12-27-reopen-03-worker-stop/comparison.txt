@@ -1,0 +1,5 @@
+M	src/capture/device.cpp
+M	src/detect/selfpath.c
+M	src/detect/worker.c
+M	tests/unit/test_selfpath_reopen.c
+M	tests/unit/test_selfpath_worker.c

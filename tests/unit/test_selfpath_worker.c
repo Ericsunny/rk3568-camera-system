@@ -7,6 +7,7 @@
 #include <fcntl.h>
 #include <signal.h>
 #include <stdio.h>
+#include <string.h>
 #include <sys/socket.h>
 #include <sys/wait.h>
 #include <unistd.h>
@@ -46,9 +47,15 @@ static int io(int fd,unsigned long cmd,void *arg)
         return 0;
     }
     case VIDIOC_REQBUFS:
-        return fault==FREE_FAIL && !((struct v4l2_requestbuffers *)arg)->count ? -1 : 0;
+        if ((fault==FREE_FAIL || fault==STOP_FAIL) && !((struct v4l2_requestbuffers *)arg)->count) {
+            errno=EBUSY;
+            return -1;
+        }
+        return 0;
     case VIDIOC_STREAMON: return 0;
-    case VIDIOC_STREAMOFF: return fault==STOP_FAIL ? -1 : 0;
+    case VIDIOC_STREAMOFF:
+        if (fault==STOP_FAIL) { errno=EIO; return -1; }
+        return 0;
     case VIDIOC_QUERYBUF: b->m.planes->length=sizeof(memory[0]); return 0;
     case VIDIOC_DQBUF:
         if (fault>=DRAIN) {
@@ -87,7 +94,8 @@ static int io(int fd,unsigned long cmd,void *arg)
             return fault==DROP_FAIL ? -1 : 0;
         }
         assert(scaled==1 && queued==5 && !inferred);
-        return fault==REQUEUE_FAIL ? -1 : 0;
+        if (fault==REQUEUE_FAIL) { errno=EIO; return -1; }
+        return 0;
     default: assert(0); return -1;
     }
 }
@@ -126,6 +134,36 @@ static int infer(struct ep_detection *d)
     if (fault==STOP_INFER) assert(!raise(SIGTERM));
     return fault==INFER_FAIL ? -1 : 0;
 }
+/* Verify the first failing operation, including an EIO followed by EBUSY.
+ * An SDK return code must not inherit errno from an earlier syscall. */
+static void check_exit(pid_t pid, FILE *trace)
+{
+    int status;
+    assert(waitpid(pid,&status,0)==pid);
+    rewind(trace);
+    char line[512], stage[64]={0};
+    int rc=0, error=0;
+    while (fgets(line,sizeof(line),trace)) {
+        fputs(line,stderr);
+        char *at=strstr(line,"stage=");
+        if (at && !*stage)
+            assert(sscanf(at,"stage=%63s rc=%d errno=%d",stage,&rc,&error)==3);
+    }
+    assert(!ferror(trace) && !fclose(trace));
+    assert(WIFEXITED(status) && !WEXITSTATUS(status));
+    switch (fault) {
+    case REQUEUE_FAIL: assert(!strcmp(stage,"qbuf") && error==EIO); break;
+    case INFER_FAIL: assert(!strcmp(stage,"infer") && rc==-1 && !error); break;
+    case STOP_FAIL: assert(!strcmp(stage,"streamoff") && error==EIO); break;
+    case FREE_FAIL: assert(!strcmp(stage,"reqbufs_zero") && error==EBUSY); break;
+    case POOL_FAIL: assert(!strcmp(stage,"mpp_group_put") && rc==MPP_NOK && !error); break;
+    case RECOVER: case STOP_CHANNEL: case STOP_INFER: case STOP_SCALE:
+        assert(!*stage);
+        break;
+    default: break;
+    }
+}
+
 int main(void)
 {
     char *bad[]={"evrec","--selfpath-worker","7","/dev/zero","test-model",
@@ -137,13 +175,16 @@ int main(void)
     bad[9]="latest"; bad[8]="reference";
     assert(selfpath_worker(12,bad,NULL)==1);
     for (fault=NORMAL;fault<=BOUND;++fault) {
-        int pair[2],status;
+        int pair[2];
         assert(!socketpair(AF_UNIX,SOCK_SEQPACKET,0,pair));
+        FILE *trace=tmpfile();
+        assert(trace);
         pid_t pid=fork();
         assert(pid>=0);
         if (!pid) {
             close(pair[0]);
             assert(dup2(pair[1],3)==3);
+            assert(dup2(fileno(trace),STDERR_FILENO)==STDERR_FILENO);
             // Force a closed peer before the first ready camera frame.
             if (fault==STOP_CHANNEL) {
                 char byte;
@@ -183,7 +224,7 @@ int main(void)
         close(pair[1]);
         if (fault==STOP_CHANNEL) {
             close(pair[0]);
-            assert(waitpid(pid,&status,0)==pid && WIFEXITED(status) && !WEXITSTATUS(status));
+            check_exit(pid,trace);
             continue;
         }
         if (fault>=RECOVER && fault<=POOL_FAIL) {
@@ -199,7 +240,7 @@ int main(void)
                 assert(!recv(pair[0],&mark,1,0));
             } else assert(!size || (size<0 && errno==ECONNRESET));
             close(pair[0]);
-            assert(waitpid(pid,&status,0)==pid && WIFEXITED(status) && !WEXITSTATUS(status));
+            check_exit(pid,trace);
             continue;
         }
         struct side_packet m;
@@ -220,11 +261,9 @@ int main(void)
             assert(!recv(pair[0],&m,sizeof(m),0));
         } else assert(n==0);
         close(pair[0]);
-        assert(waitpid(pid,&status,0)==pid);
-        if (WIFSIGNALED(status))
-            fprintf(stderr,"worker scenario %d terminated by signal %d\n",fault,WTERMSIG(status));
-        assert(WIFEXITED(status) && !WEXITSTATUS(status));
+        check_exit(pid,trace);
     }
+    puts("PASS first failure preserves the worker, queue or pool operation and its own error");
     puts("PASS release only after QBUF and teardown, no ACK on wrong generation/STREAMOFF/REQBUFS/pool failure");
     puts("PASS private worker options: 9/10/12 args, SDK/full and NC8/sampled, 4 invalid plans before init");
     puts("PASS worker fd3, scale before QBUF before infer, normal=1, offset/scale/QBUF/infer failures=0 packets");

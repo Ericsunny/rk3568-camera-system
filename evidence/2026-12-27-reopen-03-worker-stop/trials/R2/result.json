@@ -1,0 +1,1 @@
+{"pid":2762426,"dqbuf_at":121,"format_failures":2,"attempts":2,"old_worker":2762474,"released_ns":43402412943823,"first_fmt_ns":43402465435662,"first_end_ns":43402465617662,"reaped_ns":43402537168794,"second_fmt_ns":43402537643919,"no_children":1,"first_rc":-1,"second_rc":-1,"process_rc":2,"completed":120,"accepted":57,"epochs":1,"returned":120,"reopened":false}

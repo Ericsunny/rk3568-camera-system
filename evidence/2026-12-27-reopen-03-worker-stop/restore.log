@@ -1,0 +1,96 @@
+[read01]
+4.19.232 #68 SMP Sat Nov 21 03:50:36 UTC 2026
+active
+active
+active
+active
+Restart=no
+MainPID=2601456
+Result=success
+NRestarts=0
+ActiveState=active
+NeedDaemonReload=yes
+production 2601456 2601508 2601555 1009
+pidclock 2601456 4090717
+pidclock 2601508 4090772
+pidclock 2601555 4090807
+pidclock 1009 827
+
+[restored]
+4.19.232 #68 SMP Sat Nov 21 03:50:36 UTC 2026
+active
+active
+active
+active
+Restart=no
+MainPID=2763301
+Result=success
+NRestarts=0
+ActiveState=active
+NeedDaemonReload=yes
+production 2763301 2763358 2763403 1009
+pidclock 2763301 4340875
+pidclock 2763358 4340933
+pidclock 2763403 4340971
+pidclock 1009 827
+
+[livefinal]
+4.19.232 #68 SMP Sat Nov 21 03:50:36 UTC 2026
+active
+active
+active
+active
+Restart=no
+MainPID=2763301
+Result=success
+NRestarts=0
+ActiveState=active
+NeedDaemonReload=yes
+production 2763301 2763358 2763403 1009
+pidclock 2763301 4340875
+pidclock 2763358 4340933
+pidclock 2763403 4340971
+pidclock 1009 827
+
+[pre-arm]
+armed=default
+CURRENT_READY
+VERIFIED
+owner_verified
+old_pair_verified
+analogue_gain: 140 [8, 886]
+
+[idle]
+idle_ok 42861124391519 58588 29292 0
+
+[stop]
+[service] capture exit=0 last_completed=58605
+[service] last sample=3768 opened=0 sealed=0 seal_ns=0 preview_stop_ns=404542 encoder_failures=0 return_failures=0
+[service] peak=0 delivered=0 retries=0 errors=0 scans=1797 failed=1
+[scan] disk=0 admit=0 existing=0 more=0 orphan=1
+[scan] disk=0 admit=0 existing=0 more=0 orphan=1
+prior_digest=cde88109a4e69b01d49c36a1dd1d3d3a8fa8f79ece7523271436a27e5716a9fd
+final_idle_completed=58588 stopped_completed=58605
+[service] capture exit=0 last_completed=58605
+[service] last sample=3768 opened=0 sealed=0 seal_ns=0 preview_stop_ns=404542 encoder_failures=0 return_failures=0
+
+[restore-check]
+old_pair_verified
+fixture check ok
+armed=default
+CURRENT_READY
+VERIFIED
+owner_verified
+ORIGINAL_ORPHAN
+exposure: 2025
+analogue_gain: 140
+no_observer
+proof_live_done
+AFTERCARE_OK
+
+[final]
+test_processes
+original_service_active_no_test_processes
+ready
+default
+43523.56 144539.14

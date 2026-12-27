@@ -1,0 +1,52 @@
+[format-fixture] enabled pid=2762426 failures=2
+selfpath result wait=joint
+selfpath observe policy=latest15 output=sdk mean=full recording=disabled
+recording volume=22/45827/180148 state=1 free_mb=1796
+[format-fixture] pid=2762426 index=1 echild=1 inject=0 ns=43398037682550
+capture_gap evidence=rkisp-vir0
+>>> 采集 /dev/video5 1920x1080,pre=3s post=2s ring=64MB 编码标称fps=30 gop=15
+>>> 编码输入模式=dmabuf
+>>> 检测间隔=1 采集帧; 连续命中按检测帧计数
+>>> vb2 ts = MONOTONIC(驱动时间标签，与 DQBUF 同钟源，取样位置另核对)
+selfpath start gen=1 pid=2762474 ns=43398384827627
+selfpath worker scan=neon policy=latest15
+latest15 gen=1 phase=0
+[npu] in: sz=1228800 mean=50.6 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=8 -28 -42 -47 -57 -58 -55 -57
+selfpath health=ok gen=1 pid=2762474 ns=43398596591106 epoch=1 driver=8 packet_ns=43398538340000 main_ns=43398538340000 result=accepted last_rx=43398596516731 last_valid=43398596517898 accepted=1
+[npu] in: sz=1228800 mean=50.6 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=7 -27 -41 -48 -58 -60 -56 -57
+[npu] in: sz=1228800 mean=50.6 rgb0=114/114/114 type=UINT8 pass_through=0
+rtsp: conn=0 play=0/4 sent=0 epoch=0 rej453=0 fds=25
+rtsp: conn=0 play=0/4 sent=0 epoch=0 rej453=0 fds=25
+rtsp: conn=0 play=0/4 sent=0 epoch=0 rej453=0 fds=25
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+rtsp: conn=0 play=0/4 sent=0 epoch=0 rej453=0 fds=25
+>>> [fault-sim] 第 121 次 DQBUF 注入失败
+DQBUF: Input/output error
+capture fault dev=/dev/video5 epoch=1 next_seq=120 used=0 limit=2
+selfpath retire gen=1 pid=2762474 reason=stop ns=43402344812024 rx=57 accepted=57 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+selfpath released gen=1 begin_ns=43402388945196 end_ns=43402412798865 received_ns=43402412943823
+selfpath detector cleanup pid=2762474 begin_ns=43402412845240 end_ns=43402425099324 status=0
+[format-fixture] pid=2762426 index=2 echild=0 inject=1 ns=43402465435662
+S_FMT: Input/output error
+capture recovery main_close_ns=43402413006240 released_ns=43402465085662 open_done_ns=43402465617662 rc=-1
+>>> 恢复 第 1/2 次: 重开设备 失败
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+librga fail to get driver version! Compatibility mode will be enabled.
+
+139 im2d_rga_impl rga_version_below_minimun_range_user_driver(304): The driver may be compatible, but it is best to update the driver to version 1.2.4. You can try to update the SDK or update the <SDK>/kernel/drivers/video/rockchip/rga3 directory individually. current version: librga 1.9.2, driver .
+rga_api version 1.9.2_[1]
+capture recovery old_gen=1 reap_done_ns=43402537168794 rc=0
+[format-fixture] pid=2762426 index=3 echild=1 inject=1 ns=43402537643919
+S_FMT: Input/output error
+capture recovery main_close_ns=43402537304127 released_ns=43402537306752 open_done_ns=43402537886002 rc=-1
+>>> 恢复 第 2/2 次: 重开设备 失败
+>>> 恢复失败, 退出
+capture_gap_summary gaps=0 missing=0 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=0 duplicate=0 backward=0 reopen_boundaries=0 incomplete=0
+observation accepted=57 samples=57 selected=57 confirmations=0 worker_fault=0
+event summary ended=0 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=0 failed=0 refused=0 peak_bytes=0 peak_packets=0
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=120
+frame-metrics: enabled=1 seen=120 stored=120 completed=120 cpu_user_ms=96.190 cpu_system_ms=217.695

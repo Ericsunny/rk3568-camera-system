@@ -1,0 +1,74 @@
+compare03.tgz: OK
+BUILD merged host 1
+TRIAL before_last_check     parent_rc=0 worker_fault=0 reaped=1
+TRIAL closing_during_send   parent_rc=-1 worker_fault=1 reaped=1
+TRIAL streamoff_error       parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_queue_error   parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_pool_error    parent_rc=-1 worker_fault=1 reaped=1
+BUILD merged host 2
+TRIAL before_last_check     parent_rc=0 worker_fault=0 reaped=1
+TRIAL closing_during_send   parent_rc=-1 worker_fault=1 reaped=1
+TRIAL streamoff_error       parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_queue_error   parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_pool_error    parent_rc=-1 worker_fault=1 reaped=1
+BUILD merged host 3
+TRIAL before_last_check     parent_rc=0 worker_fault=0 reaped=1
+TRIAL closing_during_send   parent_rc=-1 worker_fault=1 reaped=1
+TRIAL streamoff_error       parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_queue_error   parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_pool_error    parent_rc=-1 worker_fault=1 reaped=1
+BUILD merged host 4
+TRIAL before_last_check     parent_rc=0 worker_fault=0 reaped=1
+TRIAL closing_during_send   parent_rc=-1 worker_fault=1 reaped=1
+TRIAL streamoff_error       parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_queue_error   parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_pool_error    parent_rc=-1 worker_fault=1 reaped=1
+BUILD merged host 5
+TRIAL before_last_check     parent_rc=0 worker_fault=0 reaped=1
+TRIAL closing_during_send   parent_rc=-1 worker_fault=1 reaped=1
+TRIAL streamoff_error       parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_queue_error   parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_pool_error    parent_rc=-1 worker_fault=1 reaped=1
+BUILD merged qemu 1
+TRIAL before_last_check     parent_rc=0 worker_fault=0 reaped=1
+TRIAL closing_during_send   parent_rc=-1 worker_fault=1 reaped=1
+TRIAL streamoff_error       parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_queue_error   parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_pool_error    parent_rc=-1 worker_fault=1 reaped=1
+BUILD fixed host 1
+TRIAL before_last_check     parent_rc=0 worker_fault=0 reaped=1
+TRIAL closing_during_send   parent_rc=0 worker_fault=0 reaped=1
+TRIAL streamoff_error       parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_queue_error   parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_pool_error    parent_rc=-1 worker_fault=1 reaped=1
+BUILD fixed host 2
+TRIAL before_last_check     parent_rc=0 worker_fault=0 reaped=1
+TRIAL closing_during_send   parent_rc=0 worker_fault=0 reaped=1
+TRIAL streamoff_error       parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_queue_error   parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_pool_error    parent_rc=-1 worker_fault=1 reaped=1
+BUILD fixed host 3
+TRIAL before_last_check     parent_rc=0 worker_fault=0 reaped=1
+TRIAL closing_during_send   parent_rc=0 worker_fault=0 reaped=1
+TRIAL streamoff_error       parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_queue_error   parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_pool_error    parent_rc=-1 worker_fault=1 reaped=1
+BUILD fixed host 4
+TRIAL before_last_check     parent_rc=0 worker_fault=0 reaped=1
+TRIAL closing_during_send   parent_rc=0 worker_fault=0 reaped=1
+TRIAL streamoff_error       parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_queue_error   parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_pool_error    parent_rc=-1 worker_fault=1 reaped=1
+BUILD fixed host 5
+TRIAL before_last_check     parent_rc=0 worker_fault=0 reaped=1
+TRIAL closing_during_send   parent_rc=0 worker_fault=0 reaped=1
+TRIAL streamoff_error       parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_queue_error   parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_pool_error    parent_rc=-1 worker_fault=1 reaped=1
+BUILD fixed qemu 1
+TRIAL before_last_check     parent_rc=0 worker_fault=0 reaped=1
+TRIAL closing_during_send   parent_rc=0 worker_fault=0 reaped=1
+TRIAL streamoff_error       parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_queue_error   parent_rc=-1 worker_fault=1 reaped=1
+TRIAL release_pool_error    parent_rc=-1 worker_fault=1 reaped=1
+DONE_BOTH

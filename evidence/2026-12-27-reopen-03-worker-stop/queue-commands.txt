@@ -1,0 +1,11 @@
+# In a disposable copy of worker01, with queue.c one directory above
+sha256sum -c --strict --quiet ../worker01.sha256
+common="-O1 -g -Wall -Wextra -Werror -pthread -I. ../queue.c src/detect/result_match.c src/detect/acceptance.c src/detect/selfpath.c src/health/side_trace.c src/event/policy.c"
+gcc $common -o ../queue-host
+"$cc" $common -o ../queue-arm
+echo "HOST x86_64"
+timeout 15 ../queue-host
+echo "QEMU AArch64"
+timeout 15 qemu-aarch64-static -L "$sysroot" ../queue-arm
+sha256sum -c --strict --quiet ../worker01.sha256
+echo CANONICAL_INPUT_VERIFIED

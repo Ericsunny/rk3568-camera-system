@@ -1,0 +1,24 @@
+[queue01-run exit=1]
+sha256sum: ../queue01.sha256: No such file or directory
+[queue02-run exit=0]
+queue02.tgz: OK
+HOST x86_64
+PASS full=0 observe=0 queued=1 final_send=144 errno=0 stop=0 fault=0 reaped=1 closed=1
+PASS full=1 observe=0 queued=11 final_send=-1 errno=11 stop=0 fault=0 reaped=1 closed=1
+PASS full=0 observe=1 queued=1 final_send=144 errno=0 stop=0 fault=0 reaped=1 closed=1
+PASS full=1 observe=1 queued=11 final_send=-1 errno=11 stop=0 fault=0 reaped=1 closed=1
+QEMU AArch64
+PASS full=0 observe=0 queued=1 final_send=144 errno=0 stop=0 fault=0 reaped=1 closed=1
+PASS full=1 observe=0 queued=11 final_send=-1 errno=11 stop=0 fault=0 reaped=1 closed=1
+PASS full=0 observe=1 queued=1 final_send=144 errno=0 stop=0 fault=0 reaped=1 closed=1
+PASS full=1 observe=1 queued=11 final_send=-1 errno=11 stop=0 fault=0 reaped=1 closed=1
+CANONICAL_INPUT_VERIFIED
+[stderr, retire records]
+selfpath retire gen=2 pid=2079616 reason=stop ns=537540358940758 rx=0 accepted=0 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=1
+selfpath retire gen=2 pid=2079617 reason=stop ns=537540370272024 rx=0 accepted=0 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=1
+selfpath retire gen=2 pid=2079618 reason=stop ns=537540381201439 rx=0 accepted=0 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=1
+selfpath retire gen=2 pid=2079619 reason=stop ns=537540391633819 rx=0 accepted=0 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=1
+selfpath retire gen=2 pid=2079623 reason=stop ns=537540417037132 rx=0 accepted=0 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=1
+selfpath retire gen=2 pid=2079625 reason=stop ns=537540433021126 rx=0 accepted=0 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=1
+selfpath retire gen=2 pid=2079627 reason=stop ns=537540444497367 rx=0 accepted=0 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=1
+selfpath retire gen=2 pid=2079629 reason=stop ns=537540457129124 rx=0 accepted=0 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=1
