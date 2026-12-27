@@ -37,7 +37,7 @@ check_elf rkcammon
 
 # Override both compiler commands: host recipes use different flags per test.
 # The release build and normal test objects must never inherit these flags.
-flags=(-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -g -fno-pie -no-pie)
+flags=('-fsanitize=address,undefined' -fno-sanitize-recover=all -fno-omit-frame-pointer -g -fno-pie -no-pie)
 export ASAN_OPTIONS=halt_on_error=1:detect_leaks=1
 export UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1
 # GCC 13 warns inside inlined libstdc++ regex code at -O2 with sanitizers.
