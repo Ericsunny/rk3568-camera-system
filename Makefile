@@ -87,7 +87,7 @@ HOST_CC ?= cc
 HOST_CXX ?= g++
 HOST_FLAGS := -O2 -std=c++17 -Wall -Wextra -Werror -pthread
 
-.PHONY: entrance-next test-entrance-next FORCE
+.PHONY: entrance-next entrance-helpers test-entrance-next FORCE
 FORCE:
 
 $(NEXT) $(NEXT)/config $(HOST_NEXT):
@@ -134,6 +134,9 @@ $(NEXT)/replay_person: tests/integration/replay_person.cpp $(filter %/policy.o %
 
 $(NEXT)/config/%.env: config/%.env FORCE | $(NEXT)/config
 	cp --remove-destination $< $@
+
+# Build the SDK-free service programs without making a release manifest.
+entrance-helpers: $(addprefix $(NEXT)/,$(filter-out evrec,$(NEXT_PROGRAMS)))
 
 entrance-next: $(addprefix $(NEXT)/,$(NEXT_PROGRAMS) $(NEXT_PROFILES))
 	sha256sum $(NEXT_PROFILES) > $(NEXT)/config.sha256

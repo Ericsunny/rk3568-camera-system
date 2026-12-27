@@ -54,6 +54,18 @@ make -j2 test-entrance-next
 make test-rtsp-clients test-journal test-supervision test-delivery-queue
 ```
 
+### 双架构 CI
+
+推送代码或更新 PR 时，[主机检查](.github/workflows/host-static.yml)按路径触发，在 Linux x86_64 和原生 ARM64 上分别运行 `static` 和 `static-arm64`。两项独立报告结果。修改采集、编码、资源管理或多媒体实验时，还会触发[多媒体离线检查](.github/workflows/media-lab.yml)。两个工作流都可以从 Actions 手动运行。
+
+在任一上述架构的 Linux 主机上，安装 Bash、Make、GCC/G++、binutils 和对应的 ASan、UBSan 运行库后，可复现[核心检查](tools/ci/check-native.sh)。
+
+```sh
+bash tools/ci/check-native.sh
+```
+
+脚本在临时目录构建 `tools`、`spy` 和 `entrance-helpers`，用普通编译和 ASan/UBSan 插桩各跑一遍 `test-entrance-next`。脚本会核对 ELF 架构和插桩库，再用两个独立样例确认越界写入和有符号溢出都会报错退出。业务测试出现这些错误会直接失败。完整 `evrec` 仍需厂商 SDK，主机测试无法验证实板采流或硬件加速。
+
 ### 板端构建与使用
 
 准备匹配的 Rockchip BSP、rkaiq、MPP、RGA、RKNN 和 YOLOv8n 模型。仓库不含厂商 SDK 或模型。先核对[依赖、设备权限和模型摘要](docs/overview/final-system.md#目标环境)，确认没有其他服务占用采集节点。

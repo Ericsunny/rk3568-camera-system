@@ -1,15 +1,31 @@
 name: host-static-checks
 on:
+  workflow_dispatch:
   push:
     paths: [ 'Makefile', 'src/**', 'tests/**', 'tools/**', 'web/monitor/**', 'deploy/entrance30/**', 'driver/**', 'legacy/**', 'config/**', '.github/**' ]
   pull_request:
     paths: [ 'Makefile', 'src/**', 'tests/**', 'tools/**', 'web/monitor/**', 'deploy/entrance30/**', 'driver/**', 'legacy/**', 'config/**', '.github/**' ]
 
+permissions:
+  contents: read
+
 jobs:
   static:
-    runs-on: ubuntu-latest
+    name: ${{ matrix.check }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {runner: ubuntu-24.04, arch: x86_64, check: static}
+          - {runner: ubuntu-24.04-arm, arch: aarch64, check: static-arm64}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    env:
+      UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Web monitor metrics and relay contracts
         run: |
@@ -19,13 +35,9 @@ jobs:
       - name: NV12 photometry and exposure timing
         run: make -f tests/iq/Makefile test
 
-      - name: Current service builds independently of historical sources
+      - name: Native SDK-free build and core regression with ASan and UBSan
         run: |
-          isolated=$(mktemp -d "$RUNNER_TEMP/current.XXXXXXXX")
-          cp -R Makefile src tools tests config deploy "$isolated/"
-          make -C "$isolated" -Bn > "$isolated/default.plan"
-          grep -Fq "cd build/entrance-next && sha256sum " "$isolated/default.plan"
-          make -C "$isolated" -j2 test-entrance-next
+          bash tools/ci/check-native.sh "${{ matrix.arch }}"
           make -Bn legacy >/dev/null
 
       - name: rkcammon 构建与主机回归
