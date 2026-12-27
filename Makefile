@@ -202,7 +202,8 @@ test-capture-gaps: | $(HOST_NEXT)
 	$(HOST_CC) -std=c11 -O2 -g -Wall -Wextra -Werror tests/unit/test_capture_gaps.c src/health/capture_gaps.c -o $(HOST_NEXT)/test_capture_gaps
 	$(HOST_NEXT)/test_capture_gaps
 	$(HOST_CC) -std=c11 -O2 -g -Wall -Wextra -Werror tests/unit/test_capture_gap_source.c src/health/capture_gaps.c \
-		-Wl,--wrap=ioctl,--wrap=open,--wrap=lseek,--wrap=read,--wrap=close -o $(HOST_NEXT)/test_capture_gap_source
+		-Wl,--wrap=ioctl,--wrap=open,--wrap=lseek,--wrap=read,--wrap=__read_chk,--wrap=close \
+		-o $(HOST_NEXT)/test_capture_gap_source
 	$(HOST_NEXT)/test_capture_gap_source
 
 .PHONY: test-frame

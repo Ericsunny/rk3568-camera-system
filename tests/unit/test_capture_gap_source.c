@@ -58,6 +58,14 @@ ssize_t __wrap_read(int fd, void *data, size_t n)
     return -1;
 }
 
+/* With glibc fortification the same read can call __read_chk under ASan.
+ * Keep the destination bound and share the simulated kmsg stream. */
+ssize_t __wrap___read_chk(int fd, void *data, size_t n, size_t capacity)
+{
+    assert(n<=capacity);
+    return __wrap_read(fd,data,n);
+}
+
 int __wrap_close(int fd)
 {
     assert(fd==log_fd);
