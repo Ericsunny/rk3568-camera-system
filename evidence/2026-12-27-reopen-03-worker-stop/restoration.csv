@@ -1,0 +1,2 @@
+window_s,decoded,min_pts_step,max_pts_step,samples,first_completed,last_completed,first_accepted,last_accepted,complete_span_s,valid_span_s,fps,accepted_hz,kmsg_records,compat_ioctls,isp_zero,dphy_after
+553.623107,31,2996,3006,63,1134,3001,565,1499,62.231560,62.263440,30.000855,15.000777,573,43,43,14

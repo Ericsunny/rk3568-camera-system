@@ -1,0 +1,16 @@
+{
+  "official_evrec_verified_before_and_after": "ead6137a9af7af1e2f8d04f17808a276a1666b2ec96e57af9978bf3de6d823f5",
+  "verified_model": "722d3aca582872b1b9a22ccc7cb3fee48e4c97fe725fcd138655db5ff7d1210d",
+  "device_kernel_notes": "64b81d77e775671308787af3c093a239abc5a0f9674fab01bfa64ceb6d1fad10",
+  "device_iq": "71e07cdb826d4d1976e35b437909a1432bae5066687ea871508639caaae47d78",
+  "acceptance_sha256": "55725deaeddc8853172e84c8a223cbb06c35ff8447ee9b3172dd25ca0d2a5bce",
+  "candidate_binaries_sha256": "ac8bce5fbfbf07f3831ec57801f75e49231545787287d6019c3249b5f2c36831",
+  "sensor": "IMX415",
+  "format": "NV12",
+  "boot_ready": "ready",
+  "armed": "default",
+  "host_zone": "+08:00",
+  "device_clock_is_calendar_reference": false,
+  "previous_B2": "d3d0def54e52c070fbe418d9102183b708ca6b3f54a4cec5323f560acd1a531f",
+  "original_recompute_sha256": "4eb2c7d65247c5e17938f66bc68ec0d2dcc96eb67fd68b60743303b91d877e24"
+}

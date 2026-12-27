@@ -1,0 +1,6 @@
+A main_ms n=6 P50=535.044500 P95=586.257000 max=586.257000
+A apply_ms n=6 P50=755.319368 P95=852.523169 max=852.523169
+B main_ms n=6 P50=432.572000 P95=449.529000 max=449.529000
+B apply_ms n=6 P50=653.916608 P95=698.631862 max=698.631862
+B overlap_ms n=6 P50=12.312418 P95=13.634043 max=13.634043
+{"accepted_p50_no_higher": true, "all_six_confirmed": true, "in_epoch_continuity": true, "main_p50_gain_ge_50ms": true, "main_p95_no_higher": true, "observed_overlap": true, "owner_and_generation": true, "service_restored": true}

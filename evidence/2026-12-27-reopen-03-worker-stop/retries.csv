@@ -1,0 +1,3 @@
+run,pid,dqbuf_at,format_failures,attempts,old_worker,released_ns,first_fmt_ns,first_end_ns,reaped_ns,second_fmt_ns,no_children,first_rc,second_rc,process_rc,completed,accepted,epochs,returned,reopened
+R1,2761033,120,1,2,2761079,43382566828121,43382623499126,43382623634751,43382684834007,43382685100882,1,-1,0,0,532,260,2,532,True
+R2,2762426,121,2,2,2762474,43402412943823,43402465435662,43402465617662,43402537168794,43402537643919,1,-1,-1,2,120,57,1,120,False

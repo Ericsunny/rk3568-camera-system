@@ -1,0 +1,1433 @@
+6,4668,42861540449,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4669,42861542038,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4670,42861542049,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4671,42863537429,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,4672,42863537527,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,4673,42863537558,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4674,42863537566,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4675,42863628421,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4676,42863629860,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4677,42863631234,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4678,42863632189,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4679,42863715151,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:58608
+3,4680,42863987697,-;rga2: unknown ioctl cmd!
+6,4681,42867856209,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4682,42867857701,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4683,42867857712,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4684,42867920438,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,4685,42867920596,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,4686,42867920628,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4687,42867920636,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4688,42868011094,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4689,42868012536,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4690,42868013798,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4691,42868014703,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4692,42868097800,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:124
+3,4693,42868336581,-;rga2: unknown ioctl cmd!
+6,4694,42889871128,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4695,42889872899,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4696,42889872922,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4697,42891037213,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,4698,42891037312,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,4699,42891037344,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4700,42891037352,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4701,42891131363,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4702,42891132824,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4703,42891134129,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4704,42891135151,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4705,42891218280,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:653
+3,4706,42891457705,-;rga2: unknown ioctl cmd!
+6,4707,42895357601,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4708,42895359182,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4709,42895359192,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4710,42895417188,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,4711,42895417289,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,4712,42895417321,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4713,42895417329,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4714,42895508727,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4715,42895510001,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4716,42895511301,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4717,42895512184,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4718,42895595108,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:124
+3,4719,42895834311,-;rga2: unknown ioctl cmd!
+6,4720,42917400738,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4721,42917402334,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4722,42917402344,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4723,42918515100,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,4724,42918515234,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,4725,42918515265,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4726,42918515273,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4727,42918604387,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4728,42918605860,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4729,42918607125,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4730,42918607990,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4731,42918690933,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:654
+3,4732,42918930183,-;rga2: unknown ioctl cmd!
+6,4733,42922830186,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4734,42922831721,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4735,42922831731,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4736,42922899439,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,4737,42922899579,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,4738,42922899611,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4739,42922899620,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4740,42922990154,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4741,42922991582,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4742,42922992947,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4743,42922993807,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4744,42923076981,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:124
+3,4745,42923316175,-;rga2: unknown ioctl cmd!
+6,4746,42930816283,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4747,42930818025,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4748,42930818035,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4749,42931907355,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,4750,42931907456,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,4751,42931907488,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4752,42931907495,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4753,42931997644,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4754,42931999182,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4755,42932000464,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4756,42932001428,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4757,42932084689,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:232
+3,4758,42932323851,-;rga2: unknown ioctl cmd!
+6,4759,42936223696,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4760,42936225799,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4761,42936225808,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4762,42936279160,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,4763,42936279280,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,4764,42936279310,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4765,42936279318,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4766,42936368287,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4767,42936370094,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4768,42936371900,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4769,42936372782,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4770,42936455926,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:124
+3,4771,42936695213,-;rga2: unknown ioctl cmd!
+6,4772,42944194535,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4773,42944196127,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4774,42944196137,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4775,42945329111,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,4776,42945329254,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,4777,42945329284,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4778,42945329292,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4779,42945419189,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4780,42945420518,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4781,42945421943,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4782,42945422845,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4783,42945505977,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:232
+3,4784,42945779317,-;rga2: unknown ioctl cmd!
+6,4785,42949645152,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4786,42949646698,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4787,42949646708,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4788,42949719743,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,4789,42949719884,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,4790,42949719919,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4791,42949719928,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4792,42949811024,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4793,42949812538,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4794,42949813804,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4795,42949814700,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4796,42949897646,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:124
+3,4797,42950136846,-;rga2: unknown ioctl cmd!
+6,4798,42971602978,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4799,42971604409,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4800,42971604433,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4801,42972752666,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,4802,42972752781,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,4803,42972752817,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4804,42972752826,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4805,42972844396,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4806,42972845832,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4807,42972847096,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4808,42972848005,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4809,42972930997,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:651
+3,4810,42973170289,-;rga2: unknown ioctl cmd!
+6,4811,42977070437,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4812,42977072147,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4813,42977072157,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4814,42977142471,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,4815,42977142583,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,4816,42977142618,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4817,42977142627,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4818,42977231883,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4819,42977233240,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4820,42977234523,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4821,42977235371,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4822,42977318348,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:124
+3,4823,42977557524,-;rga2: unknown ioctl cmd!
+6,4824,42999023892,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4825,42999026018,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4826,42999026028,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4827,43000208582,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,4828,43000208764,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,4829,43000208800,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4830,43000208808,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4831,43000299438,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4832,43000300819,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4833,43000302252,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4834,43000303132,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4835,43000386192,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:651
+3,4836,43000625432,-;rga2: unknown ioctl cmd!
+6,4837,43023591746,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4838,43023593316,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4839,43023593326,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4840,43024714633,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,4841,43024714733,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,4842,43024714765,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4843,43024714773,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4844,43024803346,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4845,43024804700,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4846,43024806107,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4847,43024806967,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4848,43024890100,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:696
+3,4849,43025128904,-;rga2: unknown ioctl cmd!
+6,4850,43048061854,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4851,43048063448,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4852,43048063459,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4853,43049231800,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,4854,43049231947,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,4855,43049231980,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4856,43049231988,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4857,43049323896,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4858,43049325366,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4859,43049326690,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4860,43049327540,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4861,43049410924,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:695
+3,4862,43049650187,-;rga2: unknown ioctl cmd!
+6,4863,43053616818,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4864,43053618381,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4865,43053618393,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4866,43053691174,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,4867,43053691314,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,4868,43053691348,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4869,43053691357,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4870,43053783474,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4871,43053784977,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4872,43053786367,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4873,43053787226,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4874,43053870394,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:126
+3,4875,43054109625,-;rga2: unknown ioctl cmd!
+6,4876,43075542565,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4877,43075544076,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4878,43075544085,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4879,43076691372,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,4880,43076691469,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,4881,43076691501,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4882,43076691508,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4883,43076781721,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4884,43076783094,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4885,43076784406,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4886,43076785305,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4887,43076868304,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:650
+3,4888,43077107464,-;rga2: unknown ioctl cmd!
+6,4889,43080974152,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4890,43080975705,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4891,43080975716,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4892,43081052965,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,4893,43081053149,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,4894,43081053181,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4895,43081053189,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4896,43081143768,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4897,43081145893,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4898,43081147496,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4899,43081148915,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4900,43081232402,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:123
+3,4901,43081471545,-;rga2: unknown ioctl cmd!
+6,4902,43102971290,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4903,43102972843,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4904,43102972852,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4905,43104124778,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,4906,43104124871,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,4907,43104124903,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4908,43104124911,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4909,43104213710,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4910,43104215170,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4911,43104216502,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4912,43104217377,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4913,43104300699,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:652
+3,4914,43104540021,-;rga2: unknown ioctl cmd!
+6,4915,43108440075,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4916,43108441616,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4917,43108441627,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4918,43108521113,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,4919,43108521246,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,4920,43108521281,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4921,43108521289,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4922,43108615656,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4923,43108617126,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4924,43108618567,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4925,43108619460,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4926,43108702515,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:124
+3,4927,43108941824,-;rga2: unknown ioctl cmd!
+6,4928,43130374286,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4929,43130375829,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4930,43130375840,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4931,43131577902,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,4932,43131578034,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,4933,43131578066,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4934,43131578075,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4935,43131669398,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4936,43131670724,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4937,43131672222,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4938,43131673076,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4939,43131756127,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:650
+3,4940,43131994932,-;rga2: unknown ioctl cmd!
+6,4941,43135996535,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4942,43135998041,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4943,43135998061,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4944,43136084285,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,4945,43136084391,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,4946,43136084423,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4947,43136084431,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4948,43136174408,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4949,43136175741,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4950,43136177009,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4951,43136177910,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4952,43136260873,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:127
+3,4953,43136500061,-;rga2: unknown ioctl cmd!
+6,4954,43157835382,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4955,43157837042,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4956,43157837068,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4957,43158988856,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,4958,43158988954,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,4959,43158988985,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4960,43158988993,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4961,43159078470,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4962,43159079827,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4963,43159081109,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4964,43159082018,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4965,43159165044,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:647
+3,4966,43159438116,-;rga2: unknown ioctl cmd!
+6,4967,43163405416,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4968,43163410805,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4969,43163410815,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4970,43163487174,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,4971,43163487329,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,4972,43163487363,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4973,43163487371,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4974,43163576750,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4975,43163578189,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4976,43163579553,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4977,43163580411,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4978,43163663566,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:127
+3,4979,43163902802,-;rga2: unknown ioctl cmd!
+6,4980,43185235985,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4981,43185237698,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4982,43185237716,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4983,43186295114,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,4984,43186295219,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,4985,43186295251,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4986,43186295260,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4987,43186385706,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4988,43186387018,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4989,43186388343,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,4990,43186389343,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4991,43186472397,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:647
+3,4992,43186745621,-;rga2: unknown ioctl cmd!
+6,4993,43190644643,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,4994,43190646224,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4995,43190646234,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4996,43190711134,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,4997,43190711285,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,4998,43190711327,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,4999,43190711336,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5000,43190800836,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5001,43190802646,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5002,43190804100,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5003,43190805289,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5004,43190888467,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:125
+3,5005,43191127774,-;rga2: unknown ioctl cmd!
+6,5006,43212560631,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5007,43212562183,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5008,43212562193,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5009,43213671774,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,5010,43213671901,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,5011,43213671933,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5012,43213671941,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5013,43213761960,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5014,43213763290,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5015,43213764606,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5016,43213765546,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5017,43213848505,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:650
+3,5018,43214087707,-;rga2: unknown ioctl cmd!
+6,5019,43217954427,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5020,43217955982,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5021,43217955990,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5022,43218023864,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,5023,43218024011,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,5024,43218024044,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5025,43218024052,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5026,43218114284,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5027,43218115700,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5028,43218117084,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5029,43218118039,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5030,43218201039,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:123
+3,5031,43218439852,-;rga2: unknown ioctl cmd!
+6,5032,43240006134,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5033,43240007810,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5034,43240007820,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5035,43241147832,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,5036,43241148007,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,5037,43241148040,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5038,43241148049,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5039,43241239972,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5040,43241241762,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5041,43241243304,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5042,43241244461,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5043,43241327507,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:654
+3,5044,43241600057,-;rga2: unknown ioctl cmd!
+6,5045,43245533999,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5046,43245536224,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5047,43245536235,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5048,43245613782,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,5049,43245613950,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,5050,43245613982,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5051,43245613990,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5052,43245704142,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5053,43245705533,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5054,43245706800,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5055,43245707664,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5056,43245790652,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:126
+3,5057,43246029884,-;rga2: unknown ioctl cmd!
+6,5058,43267462828,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5059,43267464287,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5060,43267464298,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5061,43268591176,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,5062,43268591295,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,5063,43268591326,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5064,43268591334,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5065,43268680962,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5066,43268682376,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5067,43268683622,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5068,43268684466,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5069,43268767415,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:650
+3,5070,43269006733,-;rga2: unknown ioctl cmd!
+6,5071,43273006614,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5072,43273008119,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5073,43273008129,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5074,43273071188,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,5075,43273071319,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,5076,43273071350,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5077,43273071357,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5078,43273162904,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5079,43273164313,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5080,43273165840,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5081,43273166772,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5082,43273249848,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:127
+3,5083,43273489059,-;rga2: unknown ioctl cmd!
+6,5084,43294922341,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5085,43294923873,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5086,43294923884,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5087,43296061128,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,5088,43296061252,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,5089,43296061285,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5090,43296061292,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5091,43296150381,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5092,43296151920,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5093,43296153270,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5094,43296154115,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5095,43296237089,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:650
+3,5096,43296509155,-;rga2: unknown ioctl cmd!
+6,5097,43300343016,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5098,43300344270,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5099,43300344282,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5100,43300423888,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,5101,43300424065,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,5102,43300424104,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5103,43300424115,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5104,43300516252,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5105,43300517701,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5106,43300519070,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5107,43300519974,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5108,43300603179,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:123
+3,5109,43300875721,-;rga2: unknown ioctl cmd!
+6,5110,43322342055,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5111,43322343566,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5112,43322343575,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5113,43323426983,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,5114,43323427099,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,5115,43323427131,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5116,43323427139,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5117,43323518162,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5118,43323519566,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5119,43323520840,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5120,43323522132,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5121,43323605711,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:652
+3,5122,43323844970,-;rga2: unknown ioctl cmd!
+6,5123,43327745597,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5124,43327747270,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5125,43327747284,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5126,43327823826,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,5127,43327823944,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,5128,43327823976,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5129,43327823984,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5130,43327917670,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5131,43327919179,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5132,43327920469,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5133,43327921572,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5134,43328004612,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:124
+3,5135,43328243777,-;rga2: unknown ioctl cmd!
+6,5136,43349743474,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5137,43349745074,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5138,43349745085,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5139,43350935053,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,5140,43350935161,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,5141,43350935196,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5142,43350935204,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5143,43351029625,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5144,43351031003,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5145,43351032399,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5146,43351033297,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5147,43351116502,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:652
+3,5148,43351355730,-;rga2: unknown ioctl cmd!
+6,5149,43355389983,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5150,43355391552,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5151,43355391563,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5152,43355491122,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,5153,43355491255,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,5154,43355491289,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5155,43355491298,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5156,43355581822,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5157,43355583455,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5158,43355585062,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5159,43355586112,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5160,43355669347,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:128
+3,5161,43355942112,-;rga2: unknown ioctl cmd!
+6,5162,43377241724,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5163,43377243264,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5164,43377243275,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5165,43378307743,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,5166,43378307876,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,5167,43378307908,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5168,43378307915,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5169,43378403969,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5170,43378405546,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5171,43378406975,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5172,43378407869,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5173,43378490904,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:647
+3,5174,43378730121,-;rga2: unknown ioctl cmd!
+6,5175,43382597302,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5176,43382599052,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5177,43382599076,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5178,43382750489,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,5179,43382750653,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,5180,43382750687,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5181,43382750695,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5182,43382841557,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5183,43382842939,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5184,43382844326,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5185,43382845406,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5186,43382928670,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:123
+3,5187,43383201199,-;rga2: unknown ioctl cmd!
+6,5188,43396967774,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5189,43396969330,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5190,43396969340,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5191,43398093869,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,5192,43398094038,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,5193,43398094070,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5194,43398094078,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5195,43398183547,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5196,43398184912,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5197,43398186206,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5198,43398187040,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5199,43398270239,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:421
+3,5200,43398542585,-;rga2: unknown ioctl cmd!
+6,5201,43402442747,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5202,43402444241,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5203,43402444252,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5204,43404393494,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,5205,43404393607,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,5206,43404393642,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5207,43404393650,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5208,43404483769,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5209,43404486244,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5210,43404488674,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5211,43404489600,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5212,43404572670,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:125
+6,5213,43408645158,-;imx415 1-001a: s_stream: 0. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5214,43408646707,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream_stop stream stop, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5215,43408646717,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:0, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+4,5216,43408795953,-;rockchip-csi2-dphy2: No link between dphy and sensor
+4,5217,43408795968,-;rockchip-csi2-dphy2: No link between dphy and sensor
+4,5218,43408795981,-;rockchip-csi2-dphy2: No link between dphy and sensor
+4,5219,43408795992,-;rockchip-csi2-dphy2: No link between dphy and sensor
+4,5220,43408796003,-;rockchip-csi2-dphy2: No link between dphy and sensor
+4,5221,43408796031,-;rockchip-csi2-dphy2: No link between dphy and sensor
+4,5222,43408796039,-;rockchip-csi2-dphy2: No link between dphy and sensor
+4,5223,43408840908,-;rockchip-csi2-dphy2: No link between dphy and sensor
+4,5224,43408840931,-;rockchip-csi2-dphy2: No link between dphy and sensor
+4,5225,43408840948,-;rockchip-csi2-dphy2: No link between dphy and sensor
+4,5226,43408840963,-;rockchip-csi2-dphy2: No link between dphy and sensor
+4,5227,43408840978,-;rockchip-csi2-dphy2: No link between dphy and sensor
+4,5228,43408841020,-;rockchip-csi2-dphy2: No link between dphy and sensor
+4,5229,43408841032,-;rockchip-csi2-dphy2: No link between dphy and sensor
+6,5230,43409434108,-;rkisp rkisp-vir0: first params buf queue
+ SUBSYSTEM=platform
+ DEVICE=+platform:rkisp-vir0
+6,5231,43409434244,-;rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+6,5232,43409434279,-;rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+ SUBSYSTEM=platform
+ DEVICE=+platform:csi2-dphy1
+6,5233,43409434287,-;imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5234,43409524253,-;imx415 1-001a: write reg array, sleep 30ms
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5235,43409525688,-;imx415 1-001a: set vblank 0x481 vts 2250
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5236,43409526995,-;imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+7,5237,43409527889,-;imx415 1-001a: set analog gain 0x8c
+ SUBSYSTEM=i2c
+ DEVICE=+i2c:1-001a
+6,5238,43409610992,-;rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:122
+3,5239,43409783759,-;rga2: unknown ioctl cmd!
+3,5240,43414058851,-;rga2: unknown ioctl cmd!

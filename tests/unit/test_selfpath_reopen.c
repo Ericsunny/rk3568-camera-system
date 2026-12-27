@@ -4,6 +4,7 @@
 #include "../../src/resource/monotonic.h"
 #include <assert.h>
 #include <errno.h>
+#include <fcntl.h>
 #include <signal.h>
 #include <stdio.h>
 #include <sys/socket.h>
@@ -76,9 +77,53 @@ static void exercise(enum scenario mode, int observe)
     close(gate[1]);
 }
 
+/* Put the stop strictly between the worker's last stopping check and
+ * its nonblocking send. The worker has already returned its camera slot.
+ * A final result may be discarded, but teardown must not break its send. */
+static void final_send(int cleanup_error)
+{
+    int pair[2], result[2], status;
+    assert(!socketpair(AF_UNIX,SOCK_SEQPACKET,0,pair) && !pipe(result));
+    pid_t child=fork();
+    assert(child>=0);
+    if (!child) {
+        close(pair[0]);
+        close(result[0]);
+        alarm(3);
+        assert(signal(SIGTERM,SIG_IGN)!=SIG_ERR);
+        struct side_packet late={.generation=2,.driver_seq=645};
+        assert(send(pair[1],"R",1,MSG_NOSIGNAL)==1);
+        char byte;
+        assert(recv(pair[1],&byte,1,0)==0);
+        ssize_t n=send(pair[1],&late,sizeof(late),MSG_DONTWAIT|MSG_NOSIGNAL);
+        int err=n<0 ? errno : n==sizeof(late) ? 0 : EIO;
+        assert(write(result[1],&err,sizeof(err))==sizeof(err));
+        _exit(err || cleanup_error);
+    }
+    close(pair[1]);
+    close(result[1]);
+    char ready;
+    assert(recv(pair[0],&ready,1,0)==1 && ready=='R');
+    struct side_session s={.pid=child,.fd=pair[0],.generation=2,.online=1,.pending=1};
+    struct side_config cfg={.reset=reset,.plan.observe=1};
+    resets=0;
+    int rc=selfpath_stop(&s,&cfg), err=-1;
+    assert(read(result[0],&err,sizeof(err))==sizeof(err));
+    close(result[0]);
+    fprintf(stderr,"final send errno=%d cleanup_error=%d stop_rc=%d worker_fault=%d\n",
+            err,cleanup_error,rc,s.worker_fault);
+    assert(!err && (rc!=0)==cleanup_error && s.worker_fault==cleanup_error);
+    assert(s.fd==-1 && !s.pid && !s.online && !s.pending && resets==1);
+    assert(fcntl(pair[0],F_GETFD)<0 && errno==EBADF);
+    assert(waitpid(child,&status,WNOHANG)<0 && errno==ECHILD);
+}
+
 int main(void)
 {
     alarm(12);
+    final_send(0);
+    final_send(1);
+    puts("PASS final send survives stop, real cleanup failure propagates, channel and PID released");
     for (int mode=RELEASE;mode<=STUCK;++mode) exercise(mode,1);
     exercise(EXIT_ERROR,0);
     exercise(STUCK,0);

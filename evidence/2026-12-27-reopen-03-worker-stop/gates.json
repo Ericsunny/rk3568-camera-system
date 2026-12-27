@@ -1,0 +1,10 @@
+{
+  "main_p50_gain_ge_50ms": true,
+  "main_p95_no_higher": true,
+  "accepted_p50_no_higher": true,
+  "in_epoch_continuity": true,
+  "owner_and_generation": true,
+  "all_six_confirmed": true,
+  "observed_overlap": true,
+  "service_restored": true
+}

@@ -33,6 +33,16 @@ struct sampler {
     uint64_t dq, q, breaks, skipped;
 };
 
+/* Report at the failing call, before release or SDK cleanup can change
+ * errno. Only syscall failures have an errno. Never log in the handler. */
+static int failed(const struct sampler *s, const char *stage, int rc, int error)
+{
+    fprintf(stderr,"selfpath failure gen=%u pid=%ld stage=%s rc=%d errno=%d stopping=%d dq=%llu q=%llu\n",
+            s->generation,(long)getpid(),stage,rc,error,(int)stopping,
+            (unsigned long long)s->dq,(unsigned long long)s->q);
+    return -1;
+}
+
 /* Always use two separate plane descriptors. A new DQ must not overwrite
  * the descriptor needed to return the previous slot. */
 static int take(struct capture_session *c,struct sampler *s,struct sample *a)
@@ -40,9 +50,10 @@ static int take(struct capture_session *c,struct sampler *s,struct sample *a)
     *a=(struct sample){0};
     a->b=(struct v4l2_buffer){.type=V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE,
         .memory=V4L2_MEMORY_DMABUF,.length=1,.m.planes=&a->plane};
-    if (c->io(c->fd,VIDIOC_DQBUF,&a->b)) return errno==EAGAIN ? 0 : -1;
+    int rc=c->io(c->fd,VIDIOC_DQBUF,&a->b);
+    if (rc) return errno==EAGAIN ? 0 : failed(s,"dqbuf",rc,errno);
     a->dq_ns=ep_now();
-    if (capture_take(c,&a->b,1)) return -1;
+    if (capture_take(c,&a->b,1)) return failed(s,"take",-1,0);
     a->driver_ns=(uint64_t)a->b.timestamp.tv_sec*1000000000 + a->b.timestamp.tv_usec*1000ULL;
     if (s->dq && a->b.sequence!=s->last+1u) ++s->breaks;
     s->last=a->b.sequence;
@@ -52,7 +63,7 @@ static int take(struct capture_session *c,struct sampler *s,struct sample *a)
 
 static int skip(struct capture_session *c,struct sampler *s,struct sample *a)
 {
-    if (capture_requeue(c,&a->b)) return -1;
+    if (capture_requeue(c,&a->b)) return failed(s,"skip_qbuf",-1,errno);
     ++s->q;
     ++s->skipped;
     return 0;
@@ -122,39 +133,54 @@ int selfpath_worker(int argc, char **av, const struct worker_ops *ops)
     fprintf(stderr,"selfpath worker scan=%s policy=%s\n",scan,side_name(sampler.mode));
     uint64_t serial=0,lost=0;
     if (stopping) return 0;
-    if (ops->init(&cfg)) return 1;
+    int init_rc=ops->init(&cfg);
+    if (init_rc) { failed(&sampler,"init",init_rc,0); return 1; }
     if (stopping) return 0;
-    if (capture_open(&c,cfg.device,640,360,4,1,0,ops->io)) return 1;
+    if (capture_open(&c,cfg.device,640,360,4,1,0,ops->io)) {
+        failed(&sampler,"capture_open",-1,0);
+        return 1;
+    }
     int status=1;
     while (c.w==640 && c.h==360) {
-        /* Ordinary stop closes the peer. Recovery keeps it open for a
-         * release receipt. Both must wake a poll racing with SIGTERM. */
+        /* A final stop sends EOF. Recovery sends a release request.
+         * Both must wake a poll racing with SIGTERM. */
         struct pollfd p[2]={{.fd=c.fd,.events=POLLIN},{.fd=3,.events=POLLIN}};
         struct sample pair[2], *a=NULL;
         if (stopping) { status=0; break; }
         int n=poll(p,2,1000);
         if (n<0 && errno==EINTR) continue;
-        if (n<=0 || (p[1].revents&POLLNVAL)) break;
+        if (n<=0) { failed(&sampler,"poll",n,n<0 ? errno : 0); break; }
+        if (p[1].revents&POLLNVAL) { failed(&sampler,"channel",p[1].revents,0); break; }
         if (stopping || (p[1].revents&(POLLHUP|POLLIN))) { status=0; break; }
-        if (p[1].revents || !(p[0].revents&POLLIN) ||
-            (p[0].revents&(POLLERR|POLLHUP|POLLNVAL))) break;
+        if (p[1].revents) { failed(&sampler,"channel",p[1].revents,0); break; }
+        if (!(p[0].revents&POLLIN) || (p[0].revents&(POLLERR|POLLHUP|POLLNVAL))) {
+            failed(&sampler,"device",p[0].revents,0);
+            break;
+        }
         int rc=select_frame(&c,&sampler,pair,&a);
         if (rc<0) break;
         if (!rc) continue;
-        if (stopping) { status=capture_requeue(&c,&a->b) ? 1 : 0; break; }
+        if (stopping) {
+            if (capture_requeue(&c,&a->b)) failed(&sampler,"stop_qbuf",-1,errno);
+            else status=0;
+            break;
+        }
         struct side_packet msg={.generation=generation,.driver_seq=a->b.sequence,
             .driver_ns=a->driver_ns,.dq_ns=a->dq_ns,.skipped=sampler.skipped,.breaks=sampler.breaks,
             .dq_total=sampler.dq,.serial=++serial,.send_lost=lost};
         sampler.skipped=0;
         unsigned index=a->b.index;
         int fd=mpp_buffer_get_fd(c.input[index]);
-        if (fd<0 || ops->scale(c.map[index],c.w,c.h,c.stride,fd)) break;
+        if (fd<0) { failed(&sampler,"input_fd",fd,0); break; }
+        rc=ops->scale(c.map[index],c.w,c.h,c.stride,fd);
+        if (rc) { failed(&sampler,"scale",rc,0); break; }
         msg.scale_ns=ep_now();
-        if (capture_requeue(&c,&a->b)) break;
+        if (capture_requeue(&c,&a->b)) { failed(&sampler,"qbuf",-1,errno); break; }
         msg.q_total=++sampler.q;
         msg.qbuf_ns=ep_now();
         if (stopping) { status=0; break; }
-        if (ops->infer(&msg.detection)) break;
+        rc=ops->infer(&msg.detection);
+        if (rc) { failed(&sampler,"infer",rc,0); break; }
         if (stopping) { status=0; break; }
         msg.ready_ns=ep_now();
         struct timespec cpu;
@@ -162,8 +188,12 @@ int selfpath_worker(int argc, char **av, const struct worker_ops *ops)
             msg.cpu_ns=(uint64_t)cpu.tv_sec*1000000000+cpu.tv_nsec;
         ssize_t sent=send(3,&msg,sizeof(msg),MSG_NOSIGNAL|MSG_DONTWAIT);
         if (sent<0 && errno==EAGAIN) ++lost;
-        else if (sent!=sizeof(msg)) break;
+        else if (sent!=sizeof(msg)) {
+            failed(&sampler,"send",(int)sent,sent<0 ? errno : 0);
+            break;
+        }
     }
+    if (c.w!=640 || c.h!=360) failed(&sampler,"size",-1,0);
     /* Only a successful stop can hand off capture before SDK destruction.
      * A regular stop, a stale command or a failed send needs no retry:
      * the parent will wait for process exit instead. */
@@ -171,8 +201,13 @@ int selfpath_worker(int argc, char **av, const struct worker_ops *ops)
     int requested=!status &&
         recv(3,&request,sizeof(request),MSG_TRUNC|MSG_DONTWAIT)==sizeof(request) &&
         request.kind==SIDE_RELEASE_REQUEST && request.generation==generation;
-    for (int i=0;i<c.nbufs;++i)
-        if (c.slots[i].owner!=DRIVER) status=1;
+    for (int i=0;i<c.nbufs;++i) {
+        if (c.slots[i].owner!=DRIVER && !status) {
+            fprintf(stderr,"selfpath failure gen=%u pid=%ld stage=owner rc=-1 errno=0 slot=%d owner=%d\n",
+                    generation,(long)getpid(),i,(int)c.slots[i].owner);
+            status=1;
+        }
+    }
     uint64_t begin=ep_now();
     if (capture_close(&c)) status=1;
     if (requested && !status) {

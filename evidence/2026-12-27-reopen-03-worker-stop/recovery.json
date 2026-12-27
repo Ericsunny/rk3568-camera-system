@@ -1,0 +1,83 @@
+{
+  "armed": 42861460251470,
+  "stopped": 42861778787210,
+  "finished": 43415083358763,
+  "before": {
+    "gov": [
+      "interactive",
+      "rknpu_ondemand",
+      "dmc_ondemand"
+    ],
+    "cpu": [
+      408000,
+      1992000
+    ],
+    "npu": [
+      200000000,
+      1000000000
+    ],
+    "dmc": [
+      324000000,
+      1560000000
+    ]
+  },
+  "after": {
+    "gov": [
+      "interactive",
+      "rknpu_ondemand",
+      "dmc_ondemand"
+    ],
+    "cpu": [
+      408000,
+      1992000
+    ],
+    "npu": [
+      200000000,
+      1000000000
+    ],
+    "dmc": [
+      324000000,
+      1560000000
+    ]
+  },
+  "media_before": "49a19fd9c7eb933b8678f3a244fe41e72a44212b92c07b257f8ca8885b5a636a",
+  "media_after": "49a19fd9c7eb933b8678f3a244fe41e72a44212b92c07b257f8ca8885b5a636a",
+  "aiq_before": [
+    1009,
+    827
+  ],
+  "aiq_after": [
+    1009,
+    827
+  ],
+  "same_boot": true,
+  "old_pair_before": "f3fd513161e33cdcf048e8c2251eaa02a5e1095e0ea7aefd52c3485374db4e3d",
+  "old_pair_after_stop": "f3fd513161e33cdcf048e8c2251eaa02a5e1095e0ea7aefd52c3485374db4e3d",
+  "archive": "47485055e6988ff11ebfbccf8e1ab78c3c9a235b255b60daadfe4d1cd608958c",
+  "package_entries": 12,
+  "diff": [
+    "evrec"
+  ],
+  "kernel": "4.19.232 #68",
+  "controller_inputs": "4015d56474b326d29e5a7f45d7def1a35102d1189f51909d896028129d4a6a4a",
+  "targets": "b976d90894751a9bc61c82417f3d1c4e85aa586dc44db97cee91d8b19af86b51",
+  "baseline_commit": "fb12d224cd49196c2228f1e7410b90c5c554b303",
+  "merge_commit": "0e1c3bd5c08f899def597e43f30534f4c3c5e179",
+  "controller_retrieved": 369,
+  "old_pair_after_restore": "f3fd513161e33cdcf048e8c2251eaa02a5e1095e0ea7aefd52c3485374db4e3d",
+  "capture_exit": 0,
+  "extra_scenarios": [
+    "R1",
+    "R2"
+  ],
+  "timing_trials": [
+    "M0",
+    "F0",
+    "M1",
+    "F1",
+    "F2",
+    "M2"
+  ],
+  "source_revision": "worker01",
+  "source_sha256": "d1942d7d79cbb4c0184940e15ec14a16b23a66ac7dcbfc3c72e7767e50e9e964"
+}

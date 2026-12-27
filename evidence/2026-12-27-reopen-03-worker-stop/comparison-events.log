@@ -1,0 +1,132 @@
+fixture mode=0 rc=0 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+fixture system_send rc=-1 errno=32 signal_suppressed=1
+fixture mode=1 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+fixture mode=2 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+fixture mode=3 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+fixture mode=4 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+fixture mode=0 rc=0 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+fixture system_send rc=-1 errno=32 signal_suppressed=1
+fixture mode=1 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+fixture mode=2 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+fixture mode=3 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+fixture mode=4 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+fixture mode=0 rc=0 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+fixture system_send rc=-1 errno=32 signal_suppressed=1
+fixture mode=1 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+fixture mode=2 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+fixture mode=3 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+fixture mode=4 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+fixture mode=0 rc=0 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+fixture system_send rc=-1 errno=32 signal_suppressed=1
+fixture mode=1 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+fixture mode=2 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+fixture mode=3 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+fixture mode=4 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+fixture mode=0 rc=0 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+fixture system_send rc=-1 errno=32 signal_suppressed=1
+fixture mode=1 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+fixture mode=2 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+fixture mode=3 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+fixture mode=4 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+fixture mode=0 rc=0 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+fixture system_send rc=-1 errno=32 signal_suppressed=1
+fixture mode=1 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+fixture mode=2 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+fixture mode=3 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+fixture mode=4 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+fixture mode=0 rc=0 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+fixture system_send rc=144 errno=0 signal_suppressed=1
+fixture mode=1 rc=0 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+capture shutdown pid=2078505 stage=streamoff rc=-1 errno=11 fd=4 slot=-1
+fixture mode=2 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+capture shutdown pid=2078506 stage=reqbufs_zero rc=-1 errno=11 fd=4 slot=-1
+fixture mode=3 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+capture shutdown pid=2078507 stage=mpp_group_put rc=-1 errno=0 fd=4 slot=-1
+fixture mode=4 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+fixture mode=0 rc=0 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+fixture system_send rc=144 errno=0 signal_suppressed=1
+fixture mode=1 rc=0 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+capture shutdown pid=2078512 stage=streamoff rc=-1 errno=11 fd=4 slot=-1
+fixture mode=2 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+capture shutdown pid=2078513 stage=reqbufs_zero rc=-1 errno=11 fd=4 slot=-1
+fixture mode=3 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+capture shutdown pid=2078514 stage=mpp_group_put rc=-1 errno=0 fd=4 slot=-1
+fixture mode=4 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+fixture mode=0 rc=0 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+fixture system_send rc=144 errno=0 signal_suppressed=1
+fixture mode=1 rc=0 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+capture shutdown pid=2078519 stage=streamoff rc=-1 errno=11 fd=4 slot=-1
+fixture mode=2 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+capture shutdown pid=2078520 stage=reqbufs_zero rc=-1 errno=11 fd=4 slot=-1
+fixture mode=3 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+capture shutdown pid=2078521 stage=mpp_group_put rc=-1 errno=0 fd=4 slot=-1
+fixture mode=4 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+fixture mode=0 rc=0 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+fixture system_send rc=144 errno=0 signal_suppressed=1
+fixture mode=1 rc=0 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+capture shutdown pid=2078526 stage=streamoff rc=-1 errno=11 fd=4 slot=-1
+fixture mode=2 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+capture shutdown pid=2078527 stage=reqbufs_zero rc=-1 errno=11 fd=4 slot=-1
+fixture mode=3 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+capture shutdown pid=2078528 stage=mpp_group_put rc=-1 errno=0 fd=4 slot=-1
+fixture mode=4 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+fixture mode=0 rc=0 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+fixture system_send rc=144 errno=0 signal_suppressed=1
+fixture mode=1 rc=0 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+capture shutdown pid=2078533 stage=streamoff rc=-1 errno=11 fd=4 slot=-1
+fixture mode=2 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+capture shutdown pid=2078534 stage=reqbufs_zero rc=-1 errno=11 fd=4 slot=-1
+fixture mode=3 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+capture shutdown pid=2078535 stage=mpp_group_put rc=-1 errno=0 fd=4 slot=-1
+fixture mode=4 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+fixture mode=0 rc=0 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+fixture system_send rc=144 errno=0 signal_suppressed=1
+fixture mode=1 rc=0 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+capture shutdown pid=2078565 stage=streamoff rc=-1 errno=11 fd=4 slot=-1
+fixture mode=2 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+capture shutdown pid=2078567 stage=reqbufs_zero rc=-1 errno=11 fd=4 slot=-1
+fixture mode=3 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256
+capture shutdown pid=2078569 stage=mpp_group_put rc=-1 errno=0 fd=4 slot=-1
+fixture mode=4 rc=1 taken=1 qmask=1 queued=5 inferred=1 released=4 done=1
+observation worker stop gen=2 status=256

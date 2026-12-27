@@ -1,0 +1,1 @@
+{"completed":345,"accepted":166,"reopen":true,"gap_ms":419.311,"apply_ms":652.116149,"ack":1,"worker":2729859,"serial":110,"retire_ns":42930638775587,"end_ns":42930855004984,"exit":1,"worker_fault":1,"driver":225,"hold_ns":42930629190545,"send_ns":42930639001046,"poll":17,"eof":0,"sent":-1,"error":32,"last_adopted":109}
