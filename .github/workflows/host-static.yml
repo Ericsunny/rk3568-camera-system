@@ -16,6 +16,9 @@ jobs:
           node --check web/monitor/public/app.js
           node --test web/monitor/test.mjs
 
+      - name: NV12 photometry and exposure timing
+        run: make -f tests/iq/Makefile test
+
       - name: Candidate launcher and host contracts
         run: make -j2 test-entrance-next
 
@@ -46,6 +49,9 @@ jobs:
 
       - name: RTSP dual client decode
         run: make test-rtsp-clients
+
+      - name: Annotated event coverage and decoded playback
+        run: make -f tests/events/Makefile test
 
       - name: Offline recording tools
         run: make -f tests/recording/Makefile test

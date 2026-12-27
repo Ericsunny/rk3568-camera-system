@@ -35,6 +35,8 @@ flowchart LR
 
 ### 无板验证
 
+[成像质量测量](docs/improvement/iq-01-image-quality.md)可从 NV12 逐帧测量明暗截断、固定或移动区域的清晰度及亮度阶跃响应。运行 `make -f tests/iq/Makefile test`，不占用相机。
+
 [独立多媒体实验](docs/improvement/media-01.md) 覆盖 vivid 采集队列、固定 MPP ROI、KMS、USB UVC 和曝光时序。Linux 主机备齐依赖后可运行 `make -C tools/media-lab -j2 check kms`，不需要接板。
 
 在仓库根目录执行。看板测试只需 Node.js（已用 v24 验证），无需安装 npm 包或连接相机。
@@ -95,4 +97,5 @@ make -j2 entrance
 - 主线只有一颗 IMX415。OV8858 属于[历史双摄实验](docs/pipeline/dual-camera.md)，侧摄短测出现 CSI CRC 后停止，未验证独立双摄同步。
 - DMA-BUF 用于部分路径。尚未证明全链路零拷贝、断电持久性、冷启动救援、跨板性能或长期无人值守可靠性。工程延迟不能替代基于标注数据的识别准确率。
 - [测量契约](docs/improvement/measurement-contract.md) · [录像回收](docs/improvement/recording-retention.md) · [源码范围](docs/acceptance/source-status.md) · [终端工具](tools/README.md) · [许可证](LICENSE)
+- [事件有效性评价](docs/improvement/evt-01-event-evaluation.md)对照人工标注，区分来源触发、完整可回放覆盖和误触发。运行 `make -f tests/events/Makefile test` 生成临时交付样本并验证。
 - [事件录像离线工具](docs/improvement/offline-recording.md)支持受管 SD 预检、按检测来源跨段回放、副本恢复和 MMS 向量检索。
