@@ -19,7 +19,7 @@ work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 cp -R Makefile src tools tests config deploy "$work/"
 cd "$work"
-echo "Native host=$actual gcc=$(gcc -dumpfullversion) target=$(gcc -dumpmachine)"
+echo "Native host=$actual gcc=$(gcc -dumpfullversion) target=$(gcc -dumpmachine) kernel=$(uname -r)"
 
 # Preserve the default-build dependency check without the SDK or legacy/.
 make -Bn > default.plan
@@ -40,7 +40,10 @@ check_elf rkcammon
 flags=(-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -g -fno-pie -no-pie)
 export ASAN_OPTIONS=halt_on_error=1:detect_leaks=1
 export UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1
-make -j2 HOST_NEXT=build/sanitized HOST_CC="gcc ${flags[*]}" HOST_CXX="g++ ${flags[*]}" test-entrance-next
+# GCC 13 warns inside inlined libstdc++ regex code at -O2 with sanitizers.
+# Keep -Werror in both passes and the usual -O2 in the normal C++ pass.
+make -j2 HOST_NEXT=build/sanitized HOST_CXX_OPT=-O0 \
+    HOST_CC="gcc ${flags[*]}" HOST_CXX="g++ ${flags[*]}" test-entrance-next
 for exe in build/sanitized/{test_frame,test_ownership,camera_service}; do
     check_elf "$exe"
     libs=$(readelf -d "$exe")

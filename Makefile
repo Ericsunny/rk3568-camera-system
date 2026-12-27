@@ -85,7 +85,8 @@ NEXT_CPP_HEADERS := src/resource/unique.h src/storage/target.h tools/camera_proc
 NEXT_HEADERS += src/detect/sampling.h
 HOST_CC ?= cc
 HOST_CXX ?= g++
-HOST_FLAGS := -O2 -std=c++17 -Wall -Wextra -Werror -pthread
+HOST_CXX_OPT ?= -O2
+HOST_FLAGS := $(HOST_CXX_OPT) -std=c++17 -Wall -Wextra -Werror -pthread
 
 .PHONY: entrance-next entrance-helpers test-entrance-next FORCE
 FORCE:
