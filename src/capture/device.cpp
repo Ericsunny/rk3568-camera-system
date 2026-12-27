@@ -19,28 +19,33 @@ struct capture_device {
     explicit capture_device(capture_session& session) noexcept : view(session) {}
     capture_device(const capture_device&) = delete;
     capture_device& operator=(const capture_device&) = delete;
-    ~capture_device() {
+    ~capture_device() { if (fd.get()>=0) shutdown(); }
+    int shutdown() noexcept {
+        int status=0;
         if (fd.get()>=0) {
             auto type=V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE;
-            view.io(fd.get(),VIDIOC_STREAMOFF,&type);
+            if (view.io(fd.get(),VIDIOC_STREAMOFF,&type)<0) status=-1;
             for (auto& mapping : maps) mapping.reset();
             v4l2_requestbuffers release{};
             release.type=type;
             release.memory=view.dmabuf ? V4L2_MEMORY_DMABUF : V4L2_MEMORY_MMAP;
-            view.io(fd.get(),VIDIOC_REQBUFS,&release);
-            fd.reset();
+            if (view.io(fd.get(),VIDIOC_REQBUFS,&release)<0) status=-1;
+            if (::close(fd.release())<0) status=-1;
         }
         for (auto& input : view.input)
-            if (input) mpp_buffer_put(input);
-        if (view.group) mpp_buffer_group_put(view.group);
+            if (input && mpp_buffer_put(input)!=MPP_OK) status=-1;
+        if (view.group && mpp_buffer_group_put(view.group)!=MPP_OK) status=-1;
         view={};
         view.fd=-1;
+        return status;
     }
 };
 
-void capture_close(capture_session *c)
+int capture_close(capture_session *c)
 {
-    if (c) delete c->device;
+    if (!c || !c->device) return 0;
+    std::unique_ptr<capture_device> owner(c->device);
+    return owner->shutdown();
 }
 
 int capture_open(struct capture_session *c, const char *dev, int w, int h, int nbufs,

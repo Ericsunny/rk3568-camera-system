@@ -1,0 +1,475 @@
+=== A0
+selfpath result wait=joint
+selfpath observe policy=latest15 output=sdk mean=full recording=disabled
+capture_gap evidence=rkisp-vir0
+selfpath start gen=1 pid=2362164 ns=37132052114011
+selfpath worker scan=neon policy=latest15
+latest15 gen=1 phase=1
+selfpath health=ok gen=1 pid=2362164 ns=37132241316489 epoch=1 driver=7 packet_ns=37132189792000 main_ns=37132189792000 result=accepted last_rx=37132241257572 last_valid=37132241257864 accepted=1
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+capture_gap_summary gaps=0 missing=0 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=0 duplicate=0 backward=0 reopen_boundaries=0 incomplete=0
+selfpath retire gen=1 pid=2362164 reason=stop ns=37155088761409 rx=343 accepted=343 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+librga fail to get driver version! Compatibility mode will be enabled.
+observation accepted=343 samples=343 selected=343 confirmations=0 worker_fault=0
+event summary ended=0 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=0 failed=0 refused=0 peak_bytes=0 peak_packets=0
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=692
+frame-metrics: enabled=1 seen=692 stored=692 completed=692 cpu_user_ms=457.576 cpu_system_ms=706.751
+>>> 收到 SIGTERM, 已停止
+=== B0
+selfpath result wait=joint
+selfpath observe policy=latest15 output=sdk mean=full recording=disabled
+capture_gap evidence=rkisp-vir0
+selfpath start gen=1 pid=2363966 ns=37156625518022
+selfpath worker scan=neon policy=latest15
+latest15 gen=1 phase=1
+selfpath health=ok gen=1 pid=2363966 ns=37156822317083 epoch=1 driver=7 packet_ns=37156763457000 main_ns=37156763457000 result=accepted last_rx=37156822245625 last_valid=37156822245917 accepted=1
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+capture_gap_summary gaps=0 missing=0 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=0 duplicate=0 backward=0 reopen_boundaries=0 incomplete=0
+selfpath retire gen=1 pid=2363966 reason=stop ns=37179582551204 rx=342 accepted=342 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+selfpath detector cleanup pid=2363966 begin_ns=37179637471167 end_ns=37179650554752 status=0
+librga fail to get driver version! Compatibility mode will be enabled.
+observation accepted=342 samples=342 selected=342 confirmations=0 worker_fault=0
+event summary ended=0 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=0 failed=0 refused=0 peak_bytes=0 peak_packets=0
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=690
+frame-metrics: enabled=1 seen=690 stored=690 completed=690 cpu_user_ms=547.850 cpu_system_ms=639.158
+>>> 收到 SIGTERM, 已停止
+=== A1
+selfpath result wait=joint
+selfpath observe policy=latest15 output=sdk mean=full recording=disabled
+capture_gap evidence=rkisp-vir0
+selfpath start gen=1 pid=2365632 ns=37181231129744
+selfpath worker scan=neon policy=latest15
+latest15 gen=1 phase=1
+selfpath health=ok gen=1 pid=2365632 ns=37181418576930 epoch=1 driver=7 packet_ns=37181367013000 main_ns=37181367013000 result=accepted last_rx=37181418520638 last_valid=37181418521221 accepted=1
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+>>> [fault-sim] 第 120 次 DQBUF 注入失败
+DQBUF: Input/output error
+capture fault dev=/dev/video5 epoch=1 next_seq=119 used=0 limit=1
+selfpath retire gen=1 pid=2365632 reason=stop ns=37185173025807 rx=57 accepted=57 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+librga fail to get driver version! Compatibility mode will be enabled.
+>>> 恢复 第 1/1 次: 重开设备 成功
+capture_gap evidence=rkisp-vir0
+capture reopened epoch=2 next_seq=119 used=1 stream_on_ns=37185521888800
+capture_gap reason=reopen epoch=2 prev_epoch=1 seq=2 prev_seq=120 missing=0 missing_known=0 from_ns=37185133630000 to_ns=37185669003000
+capture_gap_summary gaps=0 missing=0 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=0 duplicate=0 backward=0 reopen_boundaries=1 incomplete=0
+selfpath start gen=2 pid=2366068 ns=37185709884736
+selfpath worker scan=neon policy=latest15
+latest15 gen=2 phase=1
+selfpath health=ok gen=2 pid=2366068 ns=37185889448879 epoch=2 driver=7 packet_ns=37185835654000 main_ns=37185835654000 result=accepted last_rx=37185889388796 last_valid=37185889389087 accepted=1
+capture stable epoch=2 completed=30 reset_budget=1
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+capture_gap_summary gaps=0 missing=0 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=0 duplicate=0 backward=0 reopen_boundaries=1 incomplete=0
+selfpath retire gen=2 pid=2366068 reason=stop ns=37207022487336 rx=317 accepted=317 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+librga fail to get driver version! Compatibility mode will be enabled.
+observation accepted=374 samples=374 selected=374 confirmations=0 worker_fault=0
+event summary ended=0 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=0 failed=0 refused=0 peak_bytes=0 peak_packets=0
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=760
+frame-metrics: enabled=1 seen=760 stored=760 completed=760 cpu_user_ms=527.870 cpu_system_ms=861.736
+>>> 收到 SIGTERM, 已停止
+=== B1
+selfpath result wait=joint
+selfpath observe policy=latest15 output=sdk mean=full recording=disabled
+capture_gap evidence=rkisp-vir0
+selfpath start gen=1 pid=2367581 ns=37208598522411
+selfpath worker scan=neon policy=latest15
+latest15 gen=1 phase=1
+selfpath health=ok gen=1 pid=2367581 ns=37208789798013 epoch=1 driver=7 packet_ns=37208736121000 main_ns=37208736121000 result=accepted last_rx=37208789716930 last_valid=37208789717805 accepted=1
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+>>> [fault-sim] 第 120 次 DQBUF 注入失败
+DQBUF: Input/output error
+capture fault dev=/dev/video5 epoch=1 next_seq=119 used=0 limit=1
+selfpath retire gen=1 pid=2367581 reason=stop ns=37212541948682 rx=57 accepted=57 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+selfpath released gen=1 begin_ns=37212542645765 end_ns=37212578156602 received_ns=37212578326352
+selfpath detector cleanup pid=2367581 begin_ns=37212578209977 end_ns=37212590552729 status=0
+librga fail to get driver version! Compatibility mode will be enabled.
+capture recovery main_close_ns=37212578401894 released_ns=37212630172732 open_done_ns=37212780363331 rc=0
+>>> 恢复 第 1/1 次: 重开设备 成功
+capture recovery old_gen=1 reap_done_ns=37212781317081 rc=0
+capture_gap evidence=rkisp-vir0
+capture reopened epoch=2 next_seq=119 used=1 stream_on_ns=37212780362164
+capture_gap reason=reopen epoch=2 prev_epoch=1 seq=2 prev_seq=120 missing=0 missing_known=0 from_ns=37212502692000 to_ns=37212927545000
+capture_gap_summary gaps=0 missing=0 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=0 duplicate=0 backward=0 reopen_boundaries=1 incomplete=0
+selfpath start gen=2 pid=2367920 ns=37212964703724
+selfpath worker scan=neon policy=latest15
+latest15 gen=2 phase=1
+selfpath health=ok gen=2 pid=2367920 ns=37213145878909 epoch=2 driver=7 packet_ns=37213094220000 main_ns=37213094220000 result=accepted last_rx=37213145821743 last_valid=37213145822326 accepted=1
+capture stable epoch=2 completed=30 reset_budget=1
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+capture_gap_summary gaps=0 missing=0 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=0 duplicate=0 backward=0 reopen_boundaries=1 incomplete=0
+selfpath retire gen=2 pid=2367920 reason=stop ns=37234449157508 rx=320 accepted=320 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+selfpath detector cleanup pid=2367920 begin_ns=37234501429138 end_ns=37234520850099 status=0
+librga fail to get driver version! Compatibility mode will be enabled.
+observation accepted=377 samples=377 selected=377 confirmations=0 worker_fault=0
+event summary ended=0 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=0 failed=0 refused=0 peak_bytes=0 peak_packets=0
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=765
+frame-metrics: enabled=1 seen=765 stored=765 completed=765 cpu_user_ms=567.406 cpu_system_ms=772.899
+>>> 收到 SIGTERM, 已停止
+=== B2
+selfpath result wait=joint
+selfpath observe policy=latest15 output=sdk mean=full recording=disabled
+capture_gap evidence=rkisp-vir0
+selfpath start gen=1 pid=2369498 ns=37236075554047
+selfpath worker scan=neon policy=latest15
+latest15 gen=1 phase=1
+selfpath health=ok gen=1 pid=2369498 ns=37236257879565 epoch=1 driver=7 packet_ns=37236206252000 main_ns=37236206252000 result=accepted last_rx=37236257821523 last_valid=37236257822107 accepted=1
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+>>> [fault-sim] 第 121 次 DQBUF 注入失败
+DQBUF: Input/output error
+capture fault dev=/dev/video5 epoch=1 next_seq=120 used=0 limit=1
+selfpath retire gen=1 pid=2369498 reason=stop ns=37240045863570 rx=57 accepted=57 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+selfpath released gen=1 begin_ns=37240060516030 end_ns=37240081935157 received_ns=37240082199699
+selfpath detector cleanup pid=2369498 begin_ns=37240081989116 end_ns=37240098330617 status=0
+librga fail to get driver version! Compatibility mode will be enabled.
+capture recovery main_close_ns=37240082294199 released_ns=37240130644371 open_done_ns=37240289227345 rc=0
+>>> 恢复 第 1/1 次: 重开设备 成功
+capture recovery old_gen=1 reap_done_ns=37240290367178 rc=0
+capture_gap evidence=rkisp-vir0
+capture reopened epoch=2 next_seq=120 used=1 stream_on_ns=37240289225887
+capture_gap reason=reopen epoch=2 prev_epoch=1 seq=2 prev_seq=121 missing=0 missing_known=0 from_ns=37240006173000 to_ns=37240436384000
+capture_gap_summary gaps=0 missing=0 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=0 duplicate=0 backward=0 reopen_boundaries=1 incomplete=0
+selfpath start gen=2 pid=2369783 ns=37240476376364
+selfpath worker scan=neon policy=latest15
+latest15 gen=2 phase=1
+selfpath health=ok gen=2 pid=2369783 ns=37240655895007 epoch=2 driver=7 packet_ns=37240603056000 main_ns=37240603056000 result=accepted last_rx=37240655834923 last_valid=37240655835507 accepted=1
+capture stable epoch=2 completed=30 reset_budget=1
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+capture_gap_summary gaps=0 missing=0 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=0 duplicate=0 backward=0 reopen_boundaries=1 incomplete=0
+selfpath retire gen=2 pid=2369783 reason=stop ns=37261988722109 rx=321 accepted=321 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+selfpath detector cleanup pid=2369783 begin_ns=37262010348611 end_ns=37262022663070 status=0
+librga fail to get driver version! Compatibility mode will be enabled.
+observation accepted=378 samples=378 selected=378 confirmations=0 worker_fault=0
+event summary ended=0 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=0 failed=0 refused=0 peak_bytes=0 peak_packets=0
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=767
+frame-metrics: enabled=1 seen=767 stored=767 completed=767 cpu_user_ms=534.083 cpu_system_ms=807.433
+>>> 收到 SIGTERM, 已停止
+=== A2
+selfpath result wait=joint
+selfpath observe policy=latest15 output=sdk mean=full recording=disabled
+capture_gap evidence=rkisp-vir0
+selfpath start gen=1 pid=2371360 ns=37263554733891
+selfpath worker scan=neon policy=latest15
+latest15 gen=1 phase=1
+selfpath health=ok gen=1 pid=2371360 ns=37263741517285 epoch=1 driver=7 packet_ns=37263688283000 main_ns=37263688283000 result=accepted last_rx=37263741444951 last_valid=37263741445826 accepted=1
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+>>> [fault-sim] 第 121 次 DQBUF 注入失败
+DQBUF: Input/output error
+capture fault dev=/dev/video5 epoch=1 next_seq=120 used=0 limit=1
+selfpath retire gen=1 pid=2371360 reason=stop ns=37267527822123 rx=57 accepted=57 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+librga fail to get driver version! Compatibility mode will be enabled.
+>>> 恢复 第 1/1 次: 重开设备 成功
+capture_gap evidence=rkisp-vir0
+capture reopened epoch=2 next_seq=120 used=1 stream_on_ns=37267874424908
+capture_gap reason=reopen epoch=2 prev_epoch=1 seq=2 prev_seq=121 missing=0 missing_known=0 from_ns=37267488209000 to_ns=37268021608000
+capture_gap_summary gaps=0 missing=0 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=0 duplicate=0 backward=0 reopen_boundaries=1 incomplete=0
+selfpath start gen=2 pid=2371656 ns=37268059396052
+selfpath worker scan=neon policy=latest15
+latest15 gen=2 phase=1
+selfpath health=ok gen=2 pid=2371656 ns=37268240588445 epoch=2 driver=7 packet_ns=37268188268000 main_ns=37268188268000 result=accepted last_rx=37268240507362 last_valid=37268240507945 accepted=1
+capture stable epoch=2 completed=30 reset_budget=1
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+capture_gap_summary gaps=0 missing=0 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=0 duplicate=0 backward=0 reopen_boundaries=1 incomplete=0
+selfpath retire gen=2 pid=2371656 reason=stop ns=37289373771943 rx=317 accepted=317 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+librga fail to get driver version! Compatibility mode will be enabled.
+observation accepted=374 samples=374 selected=374 confirmations=0 worker_fault=0
+event summary ended=0 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=0 failed=0 refused=0 peak_bytes=0 peak_packets=0
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=761
+frame-metrics: enabled=1 seen=761 stored=761 completed=761 cpu_user_ms=688.632 cpu_system_ms=736.957
+>>> 收到 SIGTERM, 已停止
+=== A3
+selfpath result wait=joint
+selfpath observe policy=latest15 output=sdk mean=full recording=disabled
+capture_gap evidence=rkisp-vir0
+selfpath start gen=1 pid=2373215 ns=37290909355223
+selfpath worker scan=neon policy=latest15
+latest15 gen=1 phase=1
+selfpath health=ok gen=1 pid=2373215 ns=37291104336784 epoch=1 driver=7 packet_ns=37291047476000 main_ns=37291047476000 result=accepted last_rx=37291104178117 last_valid=37291104179576 accepted=1
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+>>> [fault-sim] 第 121 次 DQBUF 注入失败
+DQBUF: Input/output error
+capture fault dev=/dev/video5 epoch=1 next_seq=120 used=0 limit=1
+selfpath retire gen=1 pid=2373215 reason=stop ns=37294886969497 rx=57 accepted=57 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+librga fail to get driver version! Compatibility mode will be enabled.
+>>> 恢复 第 1/1 次: 重开设备 成功
+capture_gap evidence=rkisp-vir0
+capture reopened epoch=2 next_seq=120 used=1 stream_on_ns=37295232706449
+capture_gap reason=reopen epoch=2 prev_epoch=1 seq=2 prev_seq=121 missing=0 missing_known=0 from_ns=37294847398000 to_ns=37295379907000
+capture_gap_summary gaps=0 missing=0 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=0 duplicate=0 backward=0 reopen_boundaries=1 incomplete=0
+selfpath start gen=2 pid=2373510 ns=37295408378008
+selfpath worker scan=neon policy=latest15
+latest15 gen=2 phase=1
+selfpath health=ok gen=2 pid=2373510 ns=37295600057319 epoch=2 driver=7 packet_ns=37295546543000 main_ns=37295546543000 result=accepted last_rx=37295599956402 last_valid=37295599956986 accepted=1
+capture stable epoch=2 completed=30 reset_budget=1
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+capture_gap_summary gaps=0 missing=0 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=0 duplicate=0 backward=0 reopen_boundaries=1 incomplete=0
+selfpath retire gen=2 pid=2373510 reason=stop ns=37316732377484 rx=317 accepted=317 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+librga fail to get driver version! Compatibility mode will be enabled.
+observation accepted=374 samples=374 selected=374 confirmations=0 worker_fault=0
+event summary ended=0 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=0 failed=0 refused=0 peak_bytes=0 peak_packets=0
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=761
+frame-metrics: enabled=1 seen=761 stored=761 completed=761 cpu_user_ms=509.505 cpu_system_ms=853.421
+>>> 收到 SIGTERM, 已停止
+=== B3
+selfpath result wait=joint
+selfpath observe policy=latest15 output=sdk mean=full recording=disabled
+capture_gap evidence=rkisp-vir0
+selfpath start gen=1 pid=2374926 ns=37318318222935
+selfpath worker scan=neon policy=latest15
+latest15 gen=1 phase=1
+selfpath health=ok gen=1 pid=2374926 ns=37318502668579 epoch=1 driver=7 packet_ns=37318449856000 main_ns=37318449856000 result=accepted last_rx=37318502605287 last_valid=37318502605870 accepted=1
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+>>> [fault-sim] 第 121 次 DQBUF 注入失败
+DQBUF: Input/output error
+capture fault dev=/dev/video5 epoch=1 next_seq=120 used=0 limit=1
+selfpath retire gen=1 pid=2374926 reason=stop ns=37322291049418 rx=57 accepted=57 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+selfpath released gen=1 begin_ns=37322300894335 end_ns=37322324178671 received_ns=37322324271421
+selfpath detector cleanup pid=2374926 begin_ns=37322324223296 end_ns=37322337250589 status=0
+librga fail to get driver version! Compatibility mode will be enabled.
+capture recovery main_close_ns=37322324340254 released_ns=37322374909759 open_done_ns=37322525763649 rc=0
+>>> 恢复 第 1/1 次: 重开设备 成功
+capture recovery old_gen=1 reap_done_ns=37322526885691 rc=0
+capture_gap evidence=rkisp-vir0
+capture reopened epoch=2 next_seq=120 used=1 stream_on_ns=37322525762191
+capture_gap reason=reopen epoch=2 prev_epoch=1 seq=2 prev_seq=121 missing=0 missing_known=0 from_ns=37322249756000 to_ns=37322672962000
+capture_gap_summary gaps=0 missing=0 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=0 duplicate=0 backward=0 reopen_boundaries=1 incomplete=0
+selfpath start gen=2 pid=2375213 ns=37322699106167
+selfpath worker scan=neon policy=latest15
+latest15 gen=2 phase=1
+selfpath health=ok gen=2 pid=2375213 ns=37322891352145 epoch=2 driver=7 packet_ns=37322839638000 main_ns=37322839638000 result=accepted last_rx=37322891295853 last_valid=37322891296436 accepted=1
+capture stable epoch=2 completed=30 reset_budget=1
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+capture_gap_summary gaps=0 missing=0 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=0 duplicate=0 backward=0 reopen_boundaries=1 incomplete=0
+selfpath retire gen=2 pid=2375213 reason=stop ns=37344125508486 rx=319 accepted=319 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+selfpath detector cleanup pid=2375213 begin_ns=37344179934659 end_ns=37344192463493 status=0
+librga fail to get driver version! Compatibility mode will be enabled.
+observation accepted=376 samples=376 selected=376 confirmations=0 worker_fault=0
+event summary ended=0 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=0 failed=0 refused=0 peak_bytes=0 peak_packets=0
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=764
+frame-metrics: enabled=1 seen=764 stored=764 completed=764 cpu_user_ms=521.225 cpu_system_ms=829.951
+>>> 收到 SIGTERM, 已停止
+=== B4
+selfpath result wait=joint
+selfpath observe policy=latest15 output=sdk mean=full recording=disabled
+capture_gap evidence=rkisp-vir0
+selfpath start gen=1 pid=2376782 ns=37345741563315
+selfpath worker scan=neon policy=latest15
+latest15 gen=1 phase=1
+selfpath health=ok gen=1 pid=2376782 ns=37345930229959 epoch=1 driver=7 packet_ns=37345878494000 main_ns=37345878494000 result=accepted last_rx=37345930171334 last_valid=37345930171918 accepted=1
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+>>> [fault-sim] 第 120 次 DQBUF 注入失败
+DQBUF: Input/output error
+capture fault dev=/dev/video5 epoch=1 next_seq=119 used=0 limit=1
+selfpath retire gen=1 pid=2376782 reason=stop ns=37349684607503 rx=57 accepted=57 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+selfpath released gen=1 begin_ns=37349685245378 end_ns=37349720108632 received_ns=37349720356840
+selfpath detector cleanup pid=2376782 begin_ns=37349720188549 end_ns=37349739280217 status=0
+librga fail to get driver version! Compatibility mode will be enabled.
+capture recovery main_close_ns=37349720475257 released_ns=37349775722221 open_done_ns=37349927834653 rc=0
+>>> 恢复 第 1/1 次: 重开设备 成功
+capture recovery old_gen=1 reap_done_ns=37349928949111 rc=0
+capture_gap evidence=rkisp-vir0
+capture reopened epoch=2 next_seq=119 used=1 stream_on_ns=37349927833486
+capture_gap reason=reopen epoch=2 prev_epoch=1 seq=2 prev_seq=120 missing=0 missing_known=0 from_ns=37349645126000 to_ns=37350073687000
+capture_gap_summary gaps=0 missing=0 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=0 duplicate=0 backward=0 reopen_boundaries=1 incomplete=0
+selfpath start gen=2 pid=2377068 ns=37350111216338
+selfpath worker scan=neon policy=latest15
+latest15 gen=2 phase=1
+selfpath health=ok gen=2 pid=2377068 ns=37350292050856 epoch=2 driver=7 packet_ns=37350240325000 main_ns=37350240325000 result=accepted last_rx=37350291993981 last_valid=37350291994564 accepted=1
+capture stable epoch=2 completed=30 reset_budget=1
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+capture_gap_summary gaps=0 missing=0 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=0 duplicate=0 backward=0 reopen_boundaries=1 incomplete=0
+selfpath retire gen=2 pid=2377068 reason=stop ns=37371527634615 rx=319 accepted=319 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+selfpath detector cleanup pid=2377068 begin_ns=37371580895287 end_ns=37371593415955 status=0
+librga fail to get driver version! Compatibility mode will be enabled.
+observation accepted=376 samples=376 selected=376 confirmations=0 worker_fault=0
+event summary ended=0 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=0 failed=0 refused=0 peak_bytes=0 peak_packets=0
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=763
+frame-metrics: enabled=1 seen=763 stored=763 completed=763 cpu_user_ms=630.726 cpu_system_ms=717.645
+>>> 收到 SIGTERM, 已停止
+=== A4
+selfpath result wait=joint
+selfpath observe policy=latest15 output=sdk mean=full recording=disabled
+capture_gap evidence=rkisp-vir0
+selfpath start gen=1 pid=2378640 ns=37373156056028
+selfpath worker scan=neon policy=latest15
+latest15 gen=1 phase=1
+selfpath health=ok gen=1 pid=2378640 ns=37373341347214 epoch=1 driver=7 packet_ns=37373289767000 main_ns=37373289767000 result=accepted last_rx=37373341289464 last_valid=37373341290047 accepted=1
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+>>> [fault-sim] 第 120 次 DQBUF 注入失败
+DQBUF: Input/output error
+capture fault dev=/dev/video5 epoch=1 next_seq=119 used=0 limit=1
+selfpath retire gen=1 pid=2378640 reason=stop ns=37377097230966 rx=57 accepted=57 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+librga fail to get driver version! Compatibility mode will be enabled.
+>>> 恢复 第 1/1 次: 重开设备 成功
+capture_gap evidence=rkisp-vir0
+capture reopened epoch=2 next_seq=119 used=1 stream_on_ns=37377437588458
+capture_gap reason=reopen epoch=2 prev_epoch=1 seq=2 prev_seq=120 missing=0 missing_known=0 from_ns=37377056408000 to_ns=37377584570000
+capture_gap_summary gaps=0 missing=0 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=0 duplicate=0 backward=0 reopen_boundaries=1 incomplete=0
+selfpath start gen=2 pid=2378933 ns=37377623709561
+selfpath worker scan=neon policy=latest15
+latest15 gen=2 phase=1
+selfpath health=ok gen=2 pid=2378933 ns=37377806039454 epoch=2 driver=7 packet_ns=37377751233000 main_ns=37377751233000 result=accepted last_rx=37377805968287 last_valid=37377805968870 accepted=1
+capture stable epoch=2 completed=30 reset_budget=1
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+capture_gap_summary gaps=0 missing=0 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=0 duplicate=0 backward=0 reopen_boundaries=1 incomplete=0
+selfpath retire gen=2 pid=2378933 reason=stop ns=37398984254373 rx=318 accepted=318 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+librga fail to get driver version! Compatibility mode will be enabled.
+observation accepted=375 samples=375 selected=375 confirmations=0 worker_fault=0
+event summary ended=0 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=0 failed=0 refused=0 peak_bytes=0 peak_packets=0
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=761
+frame-metrics: enabled=1 seen=761 stored=761 completed=761 cpu_user_ms=750.275 cpu_system_ms=654.155
+>>> 收到 SIGTERM, 已停止
+=== A5
+selfpath result wait=joint
+selfpath observe policy=latest15 output=sdk mean=full recording=disabled
+capture_gap evidence=rkisp-vir0
+selfpath start gen=1 pid=2380501 ns=37400602989078
+selfpath worker scan=neon policy=latest15
+latest15 gen=1 phase=1
+selfpath health=ok gen=1 pid=2380501 ns=37400789046763 epoch=1 driver=7 packet_ns=37400737385000 main_ns=37400737385000 result=accepted last_rx=37400788984346 last_valid=37400788984638 accepted=1
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+>>> [fault-sim] 第 120 次 DQBUF 注入失败
+DQBUF: Input/output error
+capture fault dev=/dev/video5 epoch=1 next_seq=119 used=0 limit=1
+selfpath retire gen=1 pid=2380501 reason=stop ns=37404543447974 rx=57 accepted=57 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+librga fail to get driver version! Compatibility mode will be enabled.
+>>> 恢复 第 1/1 次: 重开设备 成功
+capture_gap evidence=rkisp-vir0
+capture reopened epoch=2 next_seq=119 used=1 stream_on_ns=37404868927006
+capture_gap reason=reopen epoch=2 prev_epoch=1 seq=2 prev_seq=120 missing=0 missing_known=0 from_ns=37404504063000 to_ns=37405016183000
+capture_gap_summary gaps=0 missing=0 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=0 duplicate=0 backward=0 reopen_boundaries=1 incomplete=0
+selfpath start gen=2 pid=2380793 ns=37405055474942
+selfpath worker scan=neon policy=latest15
+latest15 gen=2 phase=1
+selfpath health=ok gen=2 pid=2380793 ns=37405234292585 epoch=2 driver=7 packet_ns=37405182782000 main_ns=37405182782000 result=accepted last_rx=37405234233668 last_valid=37405234234251 accepted=1
+capture stable epoch=2 completed=30 reset_budget=1
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+capture_gap_summary gaps=0 missing=0 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=0 duplicate=0 backward=0 reopen_boundaries=1 incomplete=0
+selfpath retire gen=2 pid=2380793 reason=stop ns=37426474205052 rx=319 accepted=319 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+librga fail to get driver version! Compatibility mode will be enabled.
+observation accepted=376 samples=376 selected=376 confirmations=0 worker_fault=0
+event summary ended=0 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=0 failed=0 refused=0 peak_bytes=0 peak_packets=0
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=763
+frame-metrics: enabled=1 seen=763 stored=763 completed=763 cpu_user_ms=568.353 cpu_system_ms=790.566
+>>> 收到 SIGTERM, 已停止
+=== B5
+selfpath result wait=joint
+selfpath observe policy=latest15 output=sdk mean=full recording=disabled
+capture_gap evidence=rkisp-vir0
+selfpath start gen=1 pid=2382361 ns=37428062501295
+selfpath worker scan=neon policy=latest15
+latest15 gen=1 phase=1
+selfpath health=ok gen=1 pid=2382361 ns=37428250339897 epoch=1 driver=7 packet_ns=37428199248000 main_ns=37428199248000 result=accepted last_rx=37428250282731 last_valid=37428250283314 accepted=1
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+>>> [fault-sim] 第 120 次 DQBUF 注入失败
+DQBUF: Input/output error
+capture fault dev=/dev/video5 epoch=1 next_seq=119 used=0 limit=1
+selfpath retire gen=1 pid=2382361 reason=stop ns=37432005375650 rx=57 accepted=57 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+selfpath released gen=1 begin_ns=37432006087316 end_ns=37432040573695 received_ns=37432040752486
+selfpath detector cleanup pid=2382361 begin_ns=37432040633778 end_ns=37432055154696 status=0
+librga fail to get driver version! Compatibility mode will be enabled.
+capture recovery main_close_ns=37432040826278 released_ns=37432094499075 open_done_ns=37432234000631 rc=0
+>>> 恢复 第 1/1 次: 重开设备 成功
+capture recovery old_gen=1 reap_done_ns=37432235011256 rc=0
+capture_gap evidence=rkisp-vir0
+capture reopened epoch=2 next_seq=119 used=1 stream_on_ns=37432233999173
+capture_gap reason=reopen epoch=2 prev_epoch=1 seq=2 prev_seq=120 missing=0 missing_known=0 from_ns=37431965870000 to_ns=37432381177000
+capture_gap_summary gaps=0 missing=0 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=0 duplicate=0 backward=0 reopen_boundaries=1 incomplete=0
+selfpath start gen=2 pid=2382648 ns=37432418326941
+selfpath worker scan=neon policy=latest15
+latest15 gen=2 phase=1
+selfpath health=ok gen=2 pid=2382648 ns=37432599556209 epoch=2 driver=7 packet_ns=37432547818000 main_ns=37432547818000 result=accepted last_rx=37432599497001 last_valid=37432599497293 accepted=1
+capture stable epoch=2 completed=30 reset_budget=1
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+capture_gap_summary gaps=0 missing=0 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=0 duplicate=0 backward=0 reopen_boundaries=1 incomplete=0
+selfpath retire gen=2 pid=2382648 reason=stop ns=37453919116935 rx=320 accepted=320 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+selfpath detector cleanup pid=2382648 begin_ns=37453954480355 end_ns=37453965066106 status=0
+librga fail to get driver version! Compatibility mode will be enabled.
+observation accepted=377 samples=377 selected=377 confirmations=0 worker_fault=0
+event summary ended=0 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=0 failed=0 refused=0 peak_bytes=0 peak_packets=0
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=765
+frame-metrics: enabled=1 seen=765 stored=765 completed=765 cpu_user_ms=719.906 cpu_system_ms=671.532
+>>> 收到 SIGTERM, 已停止
+=== B6
+selfpath result wait=joint
+selfpath observe policy=latest15 output=sdk mean=full recording=disabled
+capture_gap evidence=rkisp-vir0
+selfpath start gen=1 pid=2384220 ns=37455487037926
+selfpath worker scan=neon policy=latest15
+latest15 gen=1 phase=1
+selfpath health=ok gen=1 pid=2384220 ns=37455675526361 epoch=1 driver=7 packet_ns=37455623884000 main_ns=37455623884000 result=accepted last_rx=37455675459861 last_valid=37455675460153 accepted=1
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+>>> [fault-sim] 第 121 次 DQBUF 注入失败
+DQBUF: Input/output error
+capture fault dev=/dev/video5 epoch=1 next_seq=120 used=0 limit=1
+selfpath retire gen=1 pid=2384220 reason=stop ns=37459463388700 rx=57 accepted=57 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+selfpath released gen=1 begin_ns=37459476499410 end_ns=37459498496662 received_ns=37459498594662
+selfpath detector cleanup pid=2384220 begin_ns=37459498540704 end_ns=37459510959288 status=0
+librga fail to get driver version! Compatibility mode will be enabled.
+capture recovery main_close_ns=37459498659995 released_ns=37459552551834 open_done_ns=37459694095057 rc=0
+>>> 恢复 第 1/1 次: 重开设备 成功
+capture recovery old_gen=1 reap_done_ns=37459696949599 rc=0
+capture_gap evidence=rkisp-vir0
+capture reopened epoch=2 next_seq=120 used=1 stream_on_ns=37459694092432
+capture_gap reason=reopen epoch=2 prev_epoch=1 seq=2 prev_seq=121 missing=0 missing_known=0 from_ns=37459423820000 to_ns=37459840347000
+capture_gap_summary gaps=0 missing=0 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=0 duplicate=0 backward=0 reopen_boundaries=1 incomplete=0
+selfpath start gen=2 pid=2384507 ns=37459870052199
+selfpath worker scan=neon policy=latest15
+latest15 gen=2 phase=1
+selfpath health=ok gen=2 pid=2384507 ns=37460058597802 epoch=2 driver=7 packet_ns=37460006922000 main_ns=37460006922000 result=accepted last_rx=37460058540343 last_valid=37460058540927 accepted=1
+capture stable epoch=2 completed=30 reset_budget=1
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+capture_gap_summary gaps=0 missing=0 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=0 duplicate=0 backward=0 reopen_boundaries=1 incomplete=0
+selfpath retire gen=2 pid=2384507 reason=stop ns=37481327372939 rx=320 accepted=320 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+selfpath detector cleanup pid=2384507 begin_ns=37481347028649 end_ns=37481358254317 status=0
+librga fail to get driver version! Compatibility mode will be enabled.
+observation accepted=377 samples=377 selected=377 confirmations=0 worker_fault=0
+event summary ended=0 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=0 failed=0 refused=0 peak_bytes=0 peak_packets=0
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=765
+frame-metrics: enabled=1 seen=765 stored=765 completed=765 cpu_user_ms=626.795 cpu_system_ms=746.913
+>>> 收到 SIGTERM, 已停止
+=== A6
+selfpath result wait=joint
+selfpath observe policy=latest15 output=sdk mean=full recording=disabled
+capture_gap evidence=rkisp-vir0
+selfpath start gen=1 pid=2386078 ns=37482909011931
+selfpath worker scan=neon policy=latest15
+latest15 gen=1 phase=1
+selfpath health=ok gen=1 pid=2386078 ns=37483096329408 epoch=1 driver=7 packet_ns=37483044823000 main_ns=37483044823000 result=accepted last_rx=37483096227033 last_valid=37483096227616 accepted=1
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+>>> [fault-sim] 第 121 次 DQBUF 注入失败
+DQBUF: Input/output error
+capture fault dev=/dev/video5 epoch=1 next_seq=120 used=0 limit=1
+selfpath retire gen=1 pid=2386078 reason=stop ns=37486884155330 rx=57 accepted=57 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+librga fail to get driver version! Compatibility mode will be enabled.
+>>> 恢复 第 1/1 次: 重开设备 成功
+capture_gap evidence=rkisp-vir0
+capture reopened epoch=2 next_seq=120 used=1 stream_on_ns=37487225954448
+capture_gap reason=reopen epoch=2 prev_epoch=1 seq=2 prev_seq=121 missing=0 missing_known=0 from_ns=37486844768000 to_ns=37487373099000
+capture_gap_summary gaps=0 missing=0 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=0 duplicate=0 backward=0 reopen_boundaries=1 incomplete=0
+selfpath start gen=2 pid=2386520 ns=37487401845382
+selfpath worker scan=neon policy=latest15
+latest15 gen=2 phase=1
+selfpath health=ok gen=2 pid=2386520 ns=37487591635526 epoch=2 driver=7 packet_ns=37487539773000 main_ns=37487539773000 result=accepted last_rx=37487591545693 last_valid=37487591546276 accepted=1
+capture stable epoch=2 completed=30 reset_budget=1
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+capture_gap_summary gaps=0 missing=0 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=0 duplicate=0 backward=0 reopen_boundaries=1 incomplete=0
+selfpath retire gen=2 pid=2386520 reason=stop ns=37508745955152 rx=318 accepted=318 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+librga fail to get driver version! Compatibility mode will be enabled.
+observation accepted=375 samples=375 selected=375 confirmations=0 worker_fault=0
+event summary ended=0 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=0 failed=0 refused=0 peak_bytes=0 peak_packets=0
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=761
+frame-metrics: enabled=1 seen=761 stored=761 completed=761 cpu_user_ms=586.412 cpu_system_ms=774.750
+>>> 收到 SIGTERM, 已停止

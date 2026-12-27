@@ -1,0 +1,512 @@
+[red1-test | VM, host tests / cross-build / simulated data | exit 134]
+worker: tests/unit/test_selfpath_worker.c:197: main: Assertion `size==sizeof(ack) && ack.kind==SIDE_CAPTURE_RELEASED && ack.generation==7' failed.
+timeout: the monitored command dumped core
+bash: line 24: 2010805 Aborted                 timeout 15 ./worker
+
+[green1-test | VM, host tests / cross-build / simulated data | exit 0]
+PASS release only after QBUF and teardown, no ACK on wrong generation/STREAMOFF/REQBUFS/pool failure
+PASS private worker options: 9/10/12 args, SDK/full and NC8/sampled, 4 invalid plans before init
+PASS worker fd3, scale before QBUF before infer, normal=1, offset/scale/QBUF/infer failures=0 packets
+PASS worker stop on peer close, SIGTERM during scale/infer, QBUF and capture teardown, no late result
+PASS drain EAGAIN, fixed parity, 100ms age budget, failed skip QBUF, bad next, bounded at 4 slots
+
+[red2-test | VM, host tests / cross-build / simulated data | exit 2]
+test_selfpath_reopen: tests/unit/test_selfpath_reopen.c:68: exercise: Assertion `!rc && s.pid==child && waitpid(child,NULL,WNOHANG)==0' failed.
+timeout: the monitored command dumped core
+make: *** [Makefile:199: test-selfpath] Aborted
+
+[green2-test | VM, host tests / cross-build / simulated data | exit 0]
+PASS pending, generation, timestamp, age 200ms inclusive, clock loss, epoch, gap, uint32 wrap
+PASS side CSV exclusive rotation, 3 x 4096 row limit
+PASS result timestamps: negative, defer, accept, stale reject
+PASS main_samples=109 negative=52 wrong_timestamp=50 accepted_old=0 false_events=0 recovered_events=1 generations=3 children=0
+PASS side log overflow and /dev/full are counted, deferred messages emit once, detection continues
+PASS latest15 sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS latest sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS deadline100 sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS latest sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS selfpath spawn keeps default argv, transports the observation plan on explicit request
+PASS early release with cleanup held, late packet ignored, old PID reaped before reuse
+PASS sync fallback on stale/short/long/bad-time/no ACK/EOF, hung and failed children detected
+PASS release only after QBUF and teardown, no ACK on wrong generation/STREAMOFF/REQBUFS/pool failure
+PASS private worker options: 9/10/12 args, SDK/full and NC8/sampled, 4 invalid plans before init
+PASS worker fd3, scale before QBUF before infer, normal=1, offset/scale/QBUF/infer failures=0 packets
+PASS worker stop on peer close, SIGTERM during scale/infer, QBUF and capture teardown, no late result
+PASS drain EAGAIN, fixed parity, 100ms age budget, failed skip QBUF, bad next, bounded at 4 slots
+
+[red3-test | VM, host tests / cross-build / simulated data | exit 134]
+gate: tests/unit/test_capture_wait.c:68: __wrap_ioctl: Assertion `side.pid>0 && side.fd<0 && !g_side_available && !side.match.have_main' failed.
+gate: tests/unit/test_capture_wait.c:183: recovery_overlap: Assertion `recv(sockets[1],&msg,sizeof(msg),0)==sizeof(msg)' failed.
+timeout: the monitored command dumped core
+bash: line 24: 2012342 Aborted                 timeout 15 ./gate
+
+[green3-test | VM, host tests / cross-build / simulated data | exit 0]
+PASS wait / stop / budget / QBUF / IDR / stride / preroll
+PASS 100 mmap sessions, 800 initial queues, 800 returns, 0 extra ioctl, 100 closed fds
+PASS recorder waits for capture release, overlaps model cleanup and reaps on IDR success/failure
+
+[base-full | VM, host tests / cross-build / simulated data | exit 0]
+PASS pending, generation, timestamp, age 200ms inclusive, clock loss, epoch, gap, uint32 wrap
+PASS continuity, stall, forward and wrapped loss, duplicate, backward, epoch changes
+PASS exact ISP, link, conflict, adjacent windows, foreign device, rollover and recovery
+PASS truncated, over-budget, missing clock, repeated stamp, stale window and terminal DQ
+PASS impossible clocks, delayed live summary, failed route lookup
+PASS disabled, route mismatch, denied, seek failure, no read before release, overrun, rebind
+PASS side CSV exclusive rotation, 3 x 4096 row limit
+PASS result timestamps: negative, defer, accept, stale reject
+PASS main_samples=109 negative=52 wrong_timestamp=50 accepted_old=0 false_events=0 recovered_events=1 generations=3 children=0
+PASS side log overflow and /dev/full are counted, deferred messages emit once, detection continues
+PASS latest15 sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS latest sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS deadline100 sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS latest sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS selfpath spawn keeps default argv, transports the observation plan on explicit request
+PASS 83 open faults, copy and DMA-BUF, encoder before STREAMOFF, no auto-QBUF, borrowed fd retained
+PASS legacy vs standalone: 20 cases, 510 boxes, exact class/coordinates/scores/peak; short and NaN rejected
+PASS 100 fault unwinds, fd zero, release, move, no live mappings
+PASS numeric bounds, UTF-8 and 472/473 prefix limit
+PASS 20 s expiry, 1999 blocked, two confirmed 2000 MiB samples
+PASS first freshly probed sample is immediately usable
+PASS 500 -> lost -> root-only 6000 blocked, readonly/EIO/sync fault, 10000 cached reads
+PASS path replaced, wrong mount identity, owner mode change, original directory recovery
+PASS sampler stop and descriptor release
+PASS exclusive create and no-replace publish
+PASS time/epoch/driver/packet gaps, multi-packet frame, sequence wrap, 3.2 s from IDR, eviction
+PASS three hits, negative, cooldown, same-frame priorities, manual extension, max events, IDR deadline
+PASS producer_us=9 total_us=516889 refused_third=1 queued_during_sync=15
+PASS rkcam-evw-v1 sealed fd, two generations, short write, recovery, closed
+PASS 1920x1080 NV12 padded capacity, invalid geometry/length/clock, slot ownership
+PASS 640x360 NV12 padded capacity, invalid geometry/length/clock, slot ownership
+PASS acceptance clock: same-tick drain, epoch, generation, reset, invalid clocks and idle interval
+PASS default, 8 observation combinations, invalid plans, sampling schedule, absent vs black
+PASS fixed-phase shadow: intervening negatives, wrap, missing phase, expiry, reset and identity
+PASS pure inference policy: budget, parity, defer, diagnostics, rejected chain and consume once
+PASS layouts cases=70 ordered_boxes=14871 rejected=111, peak, tie, padding, person and cap
+PASS 28 malformed attr/buffer cases, no stale hit, exact input sync counts
+PASS wrong or missing observation model digest fails before SDK init
+PASS SDK/NC8 x full/sampled 31 jobs each, 56 SDK faults, 11 layout/memory faults, 11 cleanup faults
+PASS copy/shared/worker/pipeline: 94 injected failures, 56 scales, 29/29 releases, no live resources
+PASS readiness across same-PID exec, unrelated executable rejected
+PASS wait / stop / budget / QBUF / IDR / stride / preroll
+PASS 100 mmap sessions, 800 initial queues, 800 returns, 0 extra ioctl, 100 closed fds
+PASS reject short input, prepare NV12 1920x1080 stride 2048 pts 900
+PASS exact MPP input, no premature/double QBUF, failed return drops both packets, copy and shared paths
+PASS private worker options: 9/10/12 args, SDK/full and NC8/sampled, 4 invalid plans before init
+PASS worker fd3, scale before QBUF before infer, normal=1, offset/scale/QBUF/infer failures=0 packets
+PASS worker stop on peer close, SIGTERM during scale/infer, QBUF and capture teardown, no late result
+PASS drain EAGAIN, fixed parity, 100ms age budget, failed skip QBUF, bad next, bounded at 4 slots
+PASS sync_delay_ms=500 rotate_us=8 append_31_us=12 queued_until_frame=91
+PASS 92 frames, 1 event, 2 segments, no deferred early request, serial gap refused after 60s
+PASS source 0..60 then 60..91, overlap exactly once, original trigger retained
+PASS schema 2 path/reason round trip, two segments, existing .part and racing .json untouched
+PASS manual argv and siblings
+PASS detect argv and siblings
+PASS entrance argv and siblings
+PASS entrance30 alias, wrong FPS, unregistered archive and reserved port
+PASS 30 Hz default, 15 Hz actual source selects all latest frames
+PASS latest15 default only for entrance and reject incompatible evrec
+PASS four sampling policies recorded in argv
+PASS reject CAMERA_ROOT
+PASS reject SELFPATH_POLICY
+PASS reject EVREC_BIN
+PASS reject RTSP_PORT_OVERRIDE
+PASS reject CAMERA_RETENTION_ROOT
+PASS reject FRAME_METRICS
+PASS reject MAX_EVENTS
+PASS reject MAX_EVENTS
+PASS reject CAMERA_SOURCE_FPS
+PASS reject CAMERA_STORAGE
+PASS reject CAMERA_STORAGE
+PASS reject CAMERA_SD_UUID
+PASS strict profile, 486/489 rejected before mkdir, UTF-8 quotes accepted
+PASS S21 unit uses private archive, cross-release retention blocked
+PASS SD missing/wrong/readonly/root, tmpfs one-event limit
+PASS private retention and redirected helper rejection
+PASS result age: 200 ms limit, freshness, clock order, offline, recovery
+PASS readiness: identity, detection, freshness, storage, preroll, progress and 31 frame cadence
+PASS sync_delay_ms=500 rotate_us=14 append_31_us=353 queued_until_frame=91
+PASS 92 frames, 1 event, 2 segments, no deferred early request, serial gap refused after 60s
+PASS event-04 frames=61 complete
+PASS media-only salvage, bad packets rejected, immutable source and copy
+PASS event-04-s1 frames=32 complete
+PASS source 0..60 then 60..91, overlap exactly once, original trigger retained
+PASS schema 2 path/reason round trip, two segments, existing .part and racing .json untouched
+PASS observed mode=latest15 output=nc8 accepted=4 samples=1 selected=4 confirmations=1 business_hits=0 opens=0
+PASS observed mode=latest output=nc8 accepted=7 samples=1 selected=4 confirmations=1 business_hits=0 opens=0
+PASS observed mode=latest15 output=sdk accepted=4 samples=4 selected=4 confirmations=1 business_hits=0 opens=0
+PASS stale, instance, length, fd4 CLOEXEC, saturation latest
+PASS real consumer 33 complete, last from prepared, no recorder TERM
+PASS clients=2 decoded=90 frame_bytes=67562 peak_bytes=2026860 ticks=3000
+PASS stale, instance, length, fd4 CLOEXEC, saturation latest
+PASS 40 jobs including disk overflow without recorder TERM
+PASS temporary retry, permanent hold survives restart
+PASS inactive orphan group bytes=22867
+PASS timeout reaped delivery group before retry
+PASS backlog byte limit paused new segments then resumed
+PASS repeated snapshots cannot refresh completion, writer resumes
+PASS managed restart found previous enrolled run
+PASS v4 managed audit and unchanged v1/v2/v3 readers
+PASS v1 prefix and v2 matched result ages via supervisor JSON
+PASS status version, length, pid, unread client, JSON progress and exit
+PASS receipt audit, failed, damaged, digest, packet count, closed copies, locks and retirement
+PASS recovery empty
+PASS recovery held
+PASS recovery archived-empty
+PASS recovery archived-hold
+PASS recovery missing-raw
+PASS recovery missing-output
+PASS recovery wrong-hash
+PASS recovery bad-receipt
+PASS recovery retiring
+PASS recovery busy
+PASS recovery archive-collision
+PASS recovery foreign-hold
+PASS raw raw-files
+PASS raw prepared
+PASS raw video
+PASS raw index
+PASS raw payload-sync
+PASS raw metadata
+PASS duplicate rejected, SIGTERM drained in-flight delivery
+PASS raw sealed
+PASS delivery mp4-temp
+PASS unreleased recorder prevents new instance
+PASS delivery output-intent
+PASS delivery mp4
+PASS delivery receipt-temp
+PASS delivery complete
+PASS delivery clear-raw
+PASS delivery clean
+PASS protect raw-hash
+PASS protect output-hash
+PASS protect collision
+PASS protect unknown-schema
+PASS protect linked
+PASS protect unproven
+PASS manual retry preserves history
+PASS invalid bitstream produces failed receipt without auto retry
+PASS keep, unknown, hardlink, symlink, hash, failed, unproven retiring, pending, lease
+PASS retire retire-proof
+PASS retire retiring
+PASS retire .json
+PASS retire .h264
+PASS retire .mp4
+PASS retire .packets.csv
+PASS 14 commit interruptions, 6 conflicts, 6 reclaim interruptions, repeat repair
+PASS_HOST_ALL
+b79df37e67dc56c56cb487d6c6266823f925981cc79b182bb51313b17757009b  evrec
+evrec: ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, for GNU/Linux 4.19.0, not stripped
+PASS observation CLI, no camera or output files
+PASS_CROSS_OPTIONS
+b79df37e67dc56c56cb487d6c6266823f925981cc79b182bb51313b17757009b  build/entrance-next/evrec
+
+[r01-full | VM, host tests / cross-build / simulated data | exit 0]
+PASS pending, generation, timestamp, age 200ms inclusive, clock loss, epoch, gap, uint32 wrap
+PASS continuity, stall, forward and wrapped loss, duplicate, backward, epoch changes
+PASS exact ISP, link, conflict, adjacent windows, foreign device, rollover and recovery
+PASS truncated, over-budget, missing clock, repeated stamp, stale window and terminal DQ
+PASS impossible clocks, delayed live summary, failed route lookup
+PASS disabled, route mismatch, denied, seek failure, no read before release, overrun, rebind
+PASS side CSV exclusive rotation, 3 x 4096 row limit
+PASS result timestamps: negative, defer, accept, stale reject
+PASS main_samples=109 negative=52 wrong_timestamp=50 accepted_old=0 false_events=0 recovered_events=1 generations=3 children=0
+PASS side log overflow and /dev/full are counted, deferred messages emit once, detection continues
+PASS latest15 sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS latest sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS deadline100 sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS latest sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS selfpath spawn keeps default argv, transports the observation plan on explicit request
+PASS early release with cleanup held, late packet ignored, old PID reaped before reuse
+PASS sync fallback on stale/short/long/bad-time/no ACK/EOF, hung and failed children detected
+PASS legacy vs standalone: 20 cases, 510 boxes, exact class/coordinates/scores/peak; short and NaN rejected
+PASS 100 fault unwinds, fd zero, release, move, no live mappings
+PASS 83 open faults, copy and DMA-BUF, encoder before STREAMOFF, no auto-QBUF, borrowed fd retained
+PASS numeric bounds, UTF-8 and 472/473 prefix limit
+PASS 20 s expiry, 1999 blocked, two confirmed 2000 MiB samples
+PASS first freshly probed sample is immediately usable
+PASS 500 -> lost -> root-only 6000 blocked, readonly/EIO/sync fault, 10000 cached reads
+PASS path replaced, wrong mount identity, owner mode change, original directory recovery
+PASS sampler stop and descriptor release
+PASS exclusive create and no-replace publish
+PASS time/epoch/driver/packet gaps, multi-packet frame, sequence wrap, 3.2 s from IDR, eviction
+PASS three hits, negative, cooldown, same-frame priorities, manual extension, max events, IDR deadline
+PASS producer_us=5 total_us=517628 refused_third=1 queued_during_sync=15
+PASS rkcam-evw-v1 sealed fd, two generations, short write, recovery, closed
+PASS 1920x1080 NV12 padded capacity, invalid geometry/length/clock, slot ownership
+PASS 640x360 NV12 padded capacity, invalid geometry/length/clock, slot ownership
+PASS acceptance clock: same-tick drain, epoch, generation, reset, invalid clocks and idle interval
+PASS default, 8 observation combinations, invalid plans, sampling schedule, absent vs black
+PASS fixed-phase shadow: intervening negatives, wrap, missing phase, expiry, reset and identity
+PASS pure inference policy: budget, parity, defer, diagnostics, rejected chain and consume once
+PASS layouts cases=70 ordered_boxes=14871 rejected=111, peak, tie, padding, person and cap
+PASS 28 malformed attr/buffer cases, no stale hit, exact input sync counts
+PASS wrong or missing observation model digest fails before SDK init
+PASS SDK/NC8 x full/sampled 31 jobs each, 56 SDK faults, 11 layout/memory faults, 11 cleanup faults
+PASS copy/shared/worker/pipeline: 94 injected failures, 56 scales, 29/29 releases, no live resources
+PASS readiness across same-PID exec, unrelated executable rejected
+PASS wait / stop / budget / QBUF / IDR / stride / preroll
+PASS 100 mmap sessions, 800 initial queues, 800 returns, 0 extra ioctl, 100 closed fds
+PASS recorder waits for capture release, overlaps model cleanup and reaps on IDR success/failure
+PASS reject short input, prepare NV12 1920x1080 stride 2048 pts 900
+PASS exact MPP input, no premature/double QBUF, failed return drops both packets, copy and shared paths
+PASS release only after QBUF and teardown, no ACK on wrong generation/STREAMOFF/REQBUFS/pool failure
+PASS private worker options: 9/10/12 args, SDK/full and NC8/sampled, 4 invalid plans before init
+PASS worker fd3, scale before QBUF before infer, normal=1, offset/scale/QBUF/infer failures=0 packets
+PASS worker stop on peer close, SIGTERM during scale/infer, QBUF and capture teardown, no late result
+PASS drain EAGAIN, fixed parity, 100ms age budget, failed skip QBUF, bad next, bounded at 4 slots
+PASS sync_delay_ms=500 rotate_us=2 append_31_us=11 queued_until_frame=91
+PASS 92 frames, 1 event, 2 segments, no deferred early request, serial gap refused after 60s
+PASS source 0..60 then 60..91, overlap exactly once, original trigger retained
+PASS schema 2 path/reason round trip, two segments, existing .part and racing .json untouched
+PASS manual argv and siblings
+PASS detect argv and siblings
+PASS entrance argv and siblings
+PASS entrance30 alias, wrong FPS, unregistered archive and reserved port
+PASS 30 Hz default, 15 Hz actual source selects all latest frames
+PASS latest15 default only for entrance and reject incompatible evrec
+PASS four sampling policies recorded in argv
+PASS reject CAMERA_ROOT
+PASS reject SELFPATH_POLICY
+PASS reject EVREC_BIN
+PASS reject RTSP_PORT_OVERRIDE
+PASS reject CAMERA_RETENTION_ROOT
+PASS reject FRAME_METRICS
+PASS reject MAX_EVENTS
+PASS reject MAX_EVENTS
+PASS reject CAMERA_SOURCE_FPS
+PASS reject CAMERA_STORAGE
+PASS reject CAMERA_STORAGE
+PASS reject CAMERA_SD_UUID
+PASS strict profile, 486/489 rejected before mkdir, UTF-8 quotes accepted
+PASS S21 unit uses private archive, cross-release retention blocked
+PASS SD missing/wrong/readonly/root, tmpfs one-event limit
+PASS private retention and redirected helper rejection
+PASS result age: 200 ms limit, freshness, clock order, offline, recovery
+PASS readiness: identity, detection, freshness, storage, preroll, progress and 31 frame cadence
+PASS sync_delay_ms=500 rotate_us=10 append_31_us=349 queued_until_frame=91
+PASS 92 frames, 1 event, 2 segments, no deferred early request, serial gap refused after 60s
+PASS event-04 frames=61 complete
+PASS media-only salvage, bad packets rejected, immutable source and copy
+PASS event-04-s1 frames=32 complete
+PASS source 0..60 then 60..91, overlap exactly once, original trigger retained
+PASS schema 2 path/reason round trip, two segments, existing .part and racing .json untouched
+PASS observed mode=latest15 output=nc8 accepted=4 samples=1 selected=4 confirmations=1 business_hits=0 opens=0
+PASS observed mode=latest output=nc8 accepted=7 samples=1 selected=4 confirmations=1 business_hits=0 opens=0
+PASS observed mode=latest15 output=sdk accepted=4 samples=4 selected=4 confirmations=1 business_hits=0 opens=0
+PASS stale, instance, length, fd4 CLOEXEC, saturation latest
+PASS real consumer 33 complete, last from prepared, no recorder TERM
+PASS clients=2 decoded=90 frame_bytes=67562 peak_bytes=2026860 ticks=3000
+PASS stale, instance, length, fd4 CLOEXEC, saturation latest
+PASS 40 jobs including disk overflow without recorder TERM
+PASS temporary retry, permanent hold survives restart
+PASS inactive orphan group bytes=22867
+PASS timeout reaped delivery group before retry
+PASS backlog byte limit paused new segments then resumed
+PASS repeated snapshots cannot refresh completion, writer resumes
+PASS managed restart found previous enrolled run
+PASS v4 managed audit and unchanged v1/v2/v3 readers
+PASS v1 prefix and v2 matched result ages via supervisor JSON
+PASS status version, length, pid, unread client, JSON progress and exit
+PASS receipt audit, failed, damaged, digest, packet count, closed copies, locks and retirement
+PASS recovery empty
+PASS recovery held
+PASS recovery archived-empty
+PASS recovery archived-hold
+PASS recovery missing-raw
+PASS recovery missing-output
+PASS recovery wrong-hash
+PASS recovery bad-receipt
+PASS recovery retiring
+PASS recovery busy
+PASS recovery archive-collision
+PASS recovery foreign-hold
+PASS raw raw-files
+PASS raw prepared
+PASS raw video
+PASS raw index
+PASS raw payload-sync
+PASS raw metadata
+PASS duplicate rejected, SIGTERM drained in-flight delivery
+PASS raw sealed
+PASS delivery mp4-temp
+PASS unreleased recorder prevents new instance
+PASS delivery output-intent
+PASS delivery mp4
+PASS delivery receipt-temp
+PASS delivery complete
+PASS delivery clear-raw
+PASS delivery clean
+PASS protect raw-hash
+PASS protect output-hash
+PASS protect collision
+PASS protect unknown-schema
+PASS protect linked
+PASS protect unproven
+PASS manual retry preserves history
+PASS invalid bitstream produces failed receipt without auto retry
+PASS keep, unknown, hardlink, symlink, hash, failed, unproven retiring, pending, lease
+PASS retire retire-proof
+PASS retire retiring
+PASS retire .json
+PASS retire .h264
+PASS retire .mp4
+PASS retire .packets.csv
+PASS 14 commit interruptions, 6 conflicts, 6 reclaim interruptions, repeat repair
+PASS_HOST_ALL
+a139692c643375a2542b17a3299e6d9a633168acfbc806447265cb69715b2f68  evrec
+evrec: ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, for GNU/Linux 4.19.0, not stripped
+PASS observation CLI, no camera or output files
+PASS_CROSS_OPTIONS
+a139692c643375a2542b17a3299e6d9a633168acfbc806447265cb69715b2f68  build/entrance-next/evrec
+COMPLETE_FULL
+
+[r01-san | VM, host tests / cross-build / simulated data | exit 0]
+PASS 100 fault unwinds, fd zero, release, move, no live mappings
+PASS numeric bounds, UTF-8 and 472/473 prefix limit
+PASS 20 s expiry, 1999 blocked, two confirmed 2000 MiB samples
+PASS first freshly probed sample is immediately usable
+PASS 500 -> lost -> root-only 6000 blocked, readonly/EIO/sync fault, 10000 cached reads
+PASS path replaced, wrong mount identity, owner mode change, original directory recovery
+PASS sampler stop and descriptor release
+PASS exclusive create and no-replace publish
+PASS time/epoch/driver/packet gaps, multi-packet frame, sequence wrap, 3.2 s from IDR, eviction
+PASS three hits, negative, cooldown, same-frame priorities, manual extension, max events, IDR deadline
+PASS continuity, stall, forward and wrapped loss, duplicate, backward, epoch changes
+PASS exact ISP, link, conflict, adjacent windows, foreign device, rollover and recovery
+PASS truncated, over-budget, missing clock, repeated stamp, stale window and terminal DQ
+PASS impossible clocks, delayed live summary, failed route lookup
+PASS disabled, route mismatch, denied, seek failure, no read before release, overrun, rebind
+PASS pending, generation, timestamp, age 200ms inclusive, clock loss, epoch, gap, uint32 wrap
+PASS side CSV exclusive rotation, 3 x 4096 row limit
+PASS result timestamps: negative, defer, accept, stale reject
+PASS main_samples=109 negative=52 wrong_timestamp=50 accepted_old=0 false_events=0 recovered_events=1 generations=3 children=0
+PASS side log overflow and /dev/full are counted, deferred messages emit once, detection continues
+PASS latest15 sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS latest sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS deadline100 sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS latest sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS selfpath spawn keeps default argv, transports the observation plan on explicit request
+PASS early release with cleanup held, late packet ignored, old PID reaped before reuse
+PASS sync fallback on stale/short/long/bad-time/no ACK/EOF, hung and failed children detected
+PASS producer_us=6 total_us=516095 refused_third=1 queued_during_sync=15
+PASS rkcam-evw-v1 sealed fd, two generations, short write, recovery, closed
+PASS 1920x1080 NV12 padded capacity, invalid geometry/length/clock, slot ownership
+PASS 640x360 NV12 padded capacity, invalid geometry/length/clock, slot ownership
+PASS acceptance clock: same-tick drain, epoch, generation, reset, invalid clocks and idle interval
+PASS default, 8 observation combinations, invalid plans, sampling schedule, absent vs black
+PASS fixed-phase shadow: intervening negatives, wrap, missing phase, expiry, reset and identity
+PASS pure inference policy: budget, parity, defer, diagnostics, rejected chain and consume once
+PASS layouts cases=70 ordered_boxes=14871 rejected=111, peak, tie, padding, person and cap
+PASS readiness across same-PID exec, unrelated executable rejected
+PASS manual argv and siblings
+PASS detect argv and siblings
+PASS entrance argv and siblings
+PASS entrance30 alias, wrong FPS, unregistered archive and reserved port
+PASS 30 Hz default, 15 Hz actual source selects all latest frames
+PASS latest15 default only for entrance and reject incompatible evrec
+PASS four sampling policies recorded in argv
+PASS reject CAMERA_ROOT
+PASS reject SELFPATH_POLICY
+PASS reject EVREC_BIN
+PASS reject RTSP_PORT_OVERRIDE
+PASS reject CAMERA_RETENTION_ROOT
+PASS reject FRAME_METRICS
+PASS reject MAX_EVENTS
+PASS reject MAX_EVENTS
+PASS reject CAMERA_SOURCE_FPS
+PASS reject CAMERA_STORAGE
+PASS reject CAMERA_STORAGE
+PASS reject CAMERA_SD_UUID
+PASS strict profile, 486/489 rejected before mkdir, UTF-8 quotes accepted
+PASS S21 unit uses private archive, cross-release retention blocked
+PASS SD missing/wrong/readonly/root, tmpfs one-event limit
+PASS private retention and redirected helper rejection
+PASS result age: 200 ms limit, freshness, clock order, offline, recovery
+PASS readiness: identity, detection, freshness, storage, preroll, progress and 31 frame cadence
+PASS 100 fault unwinds, fd zero, release, move, no live mappings
+PASS numeric bounds, UTF-8 and 472/473 prefix limit
+PASS 20 s expiry, 1999 blocked, two confirmed 2000 MiB samples
+PASS first freshly probed sample is immediately usable
+PASS 500 -> lost -> root-only 6000 blocked, readonly/EIO/sync fault, 10000 cached reads
+PASS path replaced, wrong mount identity, owner mode change, original directory recovery
+PASS sampler stop and descriptor release
+PASS exclusive create and no-replace publish
+PASS time/epoch/driver/packet gaps, multi-packet frame, sequence wrap, 3.2 s from IDR, eviction
+PASS three hits, negative, cooldown, same-frame priorities, manual extension, max events, IDR deadline
+PASS continuity, stall, forward and wrapped loss, duplicate, backward, epoch changes
+PASS exact ISP, link, conflict, adjacent windows, foreign device, rollover and recovery
+PASS truncated, over-budget, missing clock, repeated stamp, stale window and terminal DQ
+PASS impossible clocks, delayed live summary, failed route lookup
+PASS disabled, route mismatch, denied, seek failure, no read before release, overrun, rebind
+PASS pending, generation, timestamp, age 200ms inclusive, clock loss, epoch, gap, uint32 wrap
+PASS side CSV exclusive rotation, 3 x 4096 row limit
+PASS result timestamps: negative, defer, accept, stale reject
+PASS main_samples=109 negative=52 wrong_timestamp=50 accepted_old=0 false_events=0 recovered_events=1 generations=3 children=0
+PASS side log overflow and /dev/full are counted, deferred messages emit once, detection continues
+PASS latest15 sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS latest sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS deadline100 sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS latest sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS selfpath spawn keeps default argv, transports the observation plan on explicit request
+PASS early release with cleanup held, late packet ignored, old PID reaped before reuse
+PASS sync fallback on stale/short/long/bad-time/no ACK/EOF, hung and failed children detected
+PASS producer_us=55 total_us=515302 refused_third=1 queued_during_sync=15
+PASS rkcam-evw-v1 sealed fd, two generations, short write, recovery, closed
+PASS 1920x1080 NV12 padded capacity, invalid geometry/length/clock, slot ownership
+PASS 640x360 NV12 padded capacity, invalid geometry/length/clock, slot ownership
+PASS acceptance clock: same-tick drain, epoch, generation, reset, invalid clocks and idle interval
+PASS default, 8 observation combinations, invalid plans, sampling schedule, absent vs black
+PASS fixed-phase shadow: intervening negatives, wrap, missing phase, expiry, reset and identity
+PASS pure inference policy: budget, parity, defer, diagnostics, rejected chain and consume once
+PASS layouts cases=70 ordered_boxes=14871 rejected=111, peak, tie, padding, person and cap
+PASS readiness across same-PID exec, unrelated executable rejected
+PASS manual argv and siblings
+PASS detect argv and siblings
+PASS entrance argv and siblings
+PASS entrance30 alias, wrong FPS, unregistered archive and reserved port
+PASS 30 Hz default, 15 Hz actual source selects all latest frames
+PASS latest15 default only for entrance and reject incompatible evrec
+PASS four sampling policies recorded in argv
+PASS reject CAMERA_ROOT
+PASS reject SELFPATH_POLICY
+PASS reject EVREC_BIN
+PASS reject RTSP_PORT_OVERRIDE
+PASS reject CAMERA_RETENTION_ROOT
+PASS reject FRAME_METRICS
+PASS reject MAX_EVENTS
+PASS reject MAX_EVENTS
+PASS reject CAMERA_SOURCE_FPS
+PASS reject CAMERA_STORAGE
+PASS reject CAMERA_STORAGE
+PASS reject CAMERA_SD_UUID
+PASS strict profile, 486/489 rejected before mkdir, UTF-8 quotes accepted
+PASS S21 unit uses private archive, cross-release retention blocked
+PASS SD missing/wrong/readonly/root, tmpfs one-event limit
+PASS private retention and redirected helper rejection
+PASS result age: 200 ms limit, freshness, clock order, offline, recovery
+PASS readiness: identity, detection, freshness, storage, preroll, progress and 31 frame cadence
+PASS expected diagnostic: AddressSanitizer: heap-buffer-overflow (exit=1)
+PASS expected diagnostic: runtime error: signed integer overflow (exit=1)
+PASS native host=x86_64 normal + ASan/UBSan
+PASS wait / stop / budget / QBUF / IDR / stride / preroll
+PASS 100 mmap sessions, 800 initial queues, 800 returns, 0 extra ioctl, 100 closed fds
+PASS recorder waits for capture release, overlaps model cleanup and reaps on IDR success/failure
+PASS release only after QBUF and teardown, no ACK on wrong generation/STREAMOFF/REQBUFS/pool failure
+PASS private worker options: 9/10/12 args, SDK/full and NC8/sampled, 4 invalid plans before init
+PASS worker fd3, scale before QBUF before infer, normal=1, offset/scale/QBUF/infer failures=0 packets
+PASS worker stop on peer close, SIGTERM during scale/infer, QBUF and capture teardown, no late result
+PASS drain EAGAIN, fixed parity, 100ms age budget, failed skip QBUF, bad next, bounded at 4 slots
+PASS_CHECKED_ALL
+
+[dry01-check | VM, host tests / cross-build / simulated data | exit 1]
+ValueError: argv
+
+[dry02-check | VM, host tests / cross-build / simulated data | exit 0]
+PASS 14 matching A/B commands, 12 injections, 2 normal, production excluded
+PASS reject segment
+PASS reject reopen index
+PASS reject sequence
+PASS reject ownership
+PASS reject accepted generation
+PASS reject restore incomplete
+PASS fake restoration is gated, idempotent, safe if already active or camera is busy

@@ -23,7 +23,9 @@ extern "C" {
 #endif
 int capture_open(struct capture_session *c, const char *dev, int w, int h, int nbufs,
                  int dmabuf, int verbose, capture_ioctl io);
-void capture_close(struct capture_session *c);
+/* Always consume the owner. A failure forbids an early handoff to the
+ * recorder even though the remaining cleanup steps were attempted. */
+int capture_close(struct capture_session *c);
 int capture_take(struct capture_session *c, const struct v4l2_buffer *b, int strict_clock);
 int capture_requeue(struct capture_session *c, struct v4l2_buffer *b);
 #ifdef __cplusplus

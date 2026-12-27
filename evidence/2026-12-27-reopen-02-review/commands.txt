@@ -1,0 +1,20 @@
+set -euo pipefail
+flags='-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -O1 -g -fno-pie -no-pie'
+export ASAN_OPTIONS=halt_on_error=1:detect_leaks=1
+export UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1
+g++ $flags -std=c++17 -O1 -g -Wall -Werror -pthread -Wextra $INCS -c src/capture/device.cpp -o device.o
+gcc $flags -O1 -g -Wall -Werror -ffunction-sections -fdata-sections -pthread -DHAVE_RGA -DHAVE_RKNN $INCS -DENTRANCE_NEXT tests/unit/test_capture_wait.c src/health/progress_guard.c src/event/preroll.c src/event/policy.c src/capture/frame.c src/capture/session.c src/encode/mpp_session.c src/detect/result_match.c src/detect/acceptance.c src/detect/selfpath.c src/health/side_trace.c device.o -lstdc++ -Wl,--gc-sections,--wrap=clock_gettime,--wrap=poll,--wrap=ioctl -lm -o gate-asan
+
+gcc $flags -Wall -Wextra -Werror -pthread tests/unit/test_selfpath_reopen.c src/detect/result_match.c src/detect/acceptance.c src/detect/selfpath.c src/event/policy.c -o child-asan
+for iter in 1 2 3 4 5 6 7 8; do
+ timeout 15 ./gate-asan
+ timeout 15 ./child-asan
+done
+echo SANITIZED_8
+"$cxx" -std=c++17 -O1 -g -Wall -Werror -pthread -Wextra $INCS -c src/capture/device.cpp -o device.o
+"$cc" -O1 -g -Wall -Werror -ffunction-sections -fdata-sections -pthread -DHAVE_RGA -DHAVE_RKNN $INCS -DENTRANCE_NEXT tests/unit/test_capture_wait.c src/health/progress_guard.c src/event/preroll.c src/event/policy.c src/capture/frame.c src/capture/session.c src/encode/mpp_session.c src/detect/result_match.c src/detect/acceptance.c src/detect/selfpath.c src/health/side_trace.c device.o -lstdc++ -Wl,--gc-sections,--wrap=clock_gettime,--wrap=poll,--wrap=ioctl -lm -o gate-arm64
+
+"$cc" -O1 -g -Wall -Wextra -Werror -pthread tests/unit/test_selfpath_reopen.c src/detect/result_match.c src/detect/acceptance.c src/detect/selfpath.c src/event/policy.c -o child-arm64
+file gate-arm64 child-arm64
+timeout 25 qemu-aarch64-static -L "$sysroot" ./gate-arm64
+timeout 25 qemu-aarch64-static -L "$sysroot" ./child-arm64

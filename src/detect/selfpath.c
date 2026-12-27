@@ -1,5 +1,6 @@
 #define _GNU_SOURCE
 #include "selfpath.h"
+#include "release.h"
 #include "../resource/monotonic.h"
 #include <stdlib.h>
 #include <errno.h>
@@ -54,8 +55,10 @@ static int launch(struct side_session *s, const struct side_config *cfg)
     return 0;
 }
 
-static void retire(struct side_session *s, const struct side_config *cfg, const char *why)
+static int retire(struct side_session *s, const struct side_config *cfg, const char *why,
+                  int request_release)
 {
+    int channel=-1;
     if (s->fd >= 0) {
         const struct result_window *w = &s->match;
         fprintf(stderr,"selfpath retire gen=%u pid=%ld reason=%s ns=%llu rx=%llu accepted=%llu positive=%llu",
@@ -65,15 +68,26 @@ static void retire(struct side_session *s, const struct side_config *cfg, const 
         for (int i=MATCH_GENERATION;i<MATCH_DEFER;++i)
             fprintf(stderr," %s=%llu",match_reason(i),(unsigned long long)w->totals[i]);
         fprintf(stderr," pending=%d\n",s->pending);
-        close(s->fd);
+        if (request_release && s->pid>0 && !s->retired_at)
+            channel=s->fd;
+        else
+            close(s->fd);
         s->fd = -1;
     }
     s->online = s->pending = 0;
     cfg->reset();
     if (s->pid > 0 && !s->retired_at) {
         s->retired_at = ep_now();
+        if (channel>=0) {
+            const struct side_release request={SIDE_RELEASE_REQUEST,s->generation,0,0};
+            if (send(channel,&request,sizeof(request),MSG_DONTWAIT|MSG_NOSIGNAL)!=sizeof(request)) {
+                close(channel);
+                channel=-1;
+            }
+        }
         kill(s->pid,SIGTERM);
     }
+    return channel;
 }
 
 static void health(struct side_session *s, const struct side_config *cfg, uint64_t now)
@@ -109,7 +123,7 @@ void selfpath_tick(struct side_session *s, const struct side_config *cfg)
                     (long)s->pid,r<0 ? -1 : status,(unsigned long long)now);
             if (cfg->plan.observe) s->worker_fault=1;
             s->pid=0;
-            retire(s,cfg,"exit");
+            retire(s,cfg,"exit",0);
             s->retry_at=now+500000000;
         }
     }
@@ -130,7 +144,7 @@ void selfpath_tick(struct side_session *s, const struct side_config *cfg)
     int ready = poll(&p,1,0);
     if (ready < 0 && errno == EINTR) return;
     if (ready < 0 || (p.revents & (POLLHUP|POLLERR|POLLNVAL))) {
-        retire(s,cfg,"channel");
+        retire(s,cfg,"channel",0);
         return;
     }
     for (int i=0;i<16;++i) {
@@ -141,7 +155,7 @@ void selfpath_tick(struct side_session *s, const struct side_config *cfg)
         } else {
             ssize_t n=recv(s->fd,&m,sizeof(m),MSG_DONTWAIT|MSG_TRUNC);
             if (n<0 && (errno==EAGAIN || errno==EINTR)) break;
-            if (n!=sizeof(m)) { retire(s,cfg,"packet"); return; }
+            if (n!=sizeof(m)) { retire(s,cfg,"packet",0); return; }
             match_rx(&s->match,ep_now());
         }
         now=ep_now();
@@ -164,12 +178,13 @@ void selfpath_tick(struct side_session *s, const struct side_config *cfg)
         }
     }
     health(s,cfg,ep_now());
-    if (s->health==DETECT_SILENT) retire(s,cfg,"no_messages");
+    if (s->health==DETECT_SILENT) retire(s,cfg,"no_messages",0);
 }
 
 int selfpath_stop(struct side_session *s, const struct side_config *cfg)
 {
-    retire(s,cfg,"stop");
+    if (s->fd>=0 || !s->retired_at) retire(s,cfg,"stop",0);
+    int killed=0;
     for (int i=0;s->pid>0 && i<100;++i) {
         int status;
         pid_t r=waitpid(s->pid,&status,WNOHANG);
@@ -181,8 +196,56 @@ int selfpath_stop(struct side_session *s, const struct side_config *cfg)
             s->pid=0;
             break;
         }
-        if (i==25) kill(s->pid,SIGKILL);
+        /* Time spent waiting for a receipt or reopening the main queue
+         * counts against the existing exit budget. */
+        uint64_t elapsed=ep_now()-s->retired_at;
+        if (!killed && (i==25 || elapsed>=UINT64_C(250000000))) {
+            kill(s->pid,SIGKILL);
+            killed=1;
+        }
+        if (elapsed>=UINT64_C(1000000000)) break;
         usleep(10000);
     }
     return s->pid>0 || s->worker_fault ? -1 : 0;
+}
+
+static int released(int fd, const struct side_session *s)
+{
+    const uint64_t deadline=s->retired_at+UINT64_C(200000000);
+    struct pollfd p={.fd=fd,.events=POLLIN};
+    for (;;) {
+        uint64_t now=ep_now();
+        if (now>=deadline) return 0;
+        int timeout=(int)((deadline-now+999999)/1000000);
+        int rc=poll(&p,1,timeout);
+        if (rc<0 && errno==EINTR) continue;
+        if (rc<=0 || !(p.revents&POLLIN)) return 0;
+        struct side_release ack;
+        ssize_t n=recv(fd,&ack,sizeof(ack),MSG_TRUNC|MSG_DONTWAIT);
+        if (n<0 && errno==EINTR) continue;
+        /* The channel may still hold a final frame. It must never be
+         * applied to the next epoch or mistaken for a release receipt. */
+        if (n==sizeof(struct side_packet)) continue;
+        now=ep_now();
+        if (n!=sizeof(ack) || ack.kind!=SIDE_CAPTURE_RELEASED ||
+            ack.generation!=s->generation || ack.begin_ns<s->retired_at ||
+            ack.end_ns<ack.begin_ns || ack.end_ns>now || now>deadline) return 0;
+        fprintf(stderr,"selfpath released gen=%u begin_ns=%llu end_ns=%llu received_ns=%llu\n",
+                s->generation,(unsigned long long)ack.begin_ns,
+                (unsigned long long)ack.end_ns,(unsigned long long)now);
+        return 1;
+    }
+}
+
+int selfpath_prepare_reopen(struct side_session *s, const struct side_config *cfg)
+{
+    int fd=retire(s,cfg,"stop",1);
+    if (fd>=0) {
+        int safe=released(fd,s);
+        close(fd);
+        if (safe) return 0;
+    }
+    if (s->pid>0)
+        fprintf(stderr,"selfpath synchronous recovery gen=%u\n",s->generation);
+    return selfpath_stop(s,cfg);
 }

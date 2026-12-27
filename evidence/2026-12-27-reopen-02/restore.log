@@ -1,0 +1,96 @@
+[read02]
+4.19.232 #68 SMP Sat Nov 21 03:50:36 UTC 2026
+active
+active
+active
+active
+Restart=no
+MainPID=2171003
+Result=success
+NRestarts=0
+ActiveState=active
+NeedDaemonReload=yes
+production 2171003 2171055 2171102 1009
+pidclock 2171003 3406381
+pidclock 2171055 3406430
+pidclock 2171102 3406466
+pidclock 1009 827
+
+[restored]
+4.19.232 #68 SMP Sat Nov 21 03:50:36 UTC 2026
+active
+active
+active
+active
+Restart=no
+MainPID=2388351
+Result=success
+NRestarts=0
+ActiveState=active
+NeedDaemonReload=yes
+production 2388351 2388410 2388454 1009
+pidclock 2388351 3751466
+pidclock 2388410 3751525
+pidclock 2388454 3751560
+pidclock 1009 827
+
+[livefinal]
+4.19.232 #68 SMP Sat Nov 21 03:50:36 UTC 2026
+active
+active
+active
+active
+Restart=no
+MainPID=2388351
+Result=success
+NRestarts=0
+ActiveState=active
+NeedDaemonReload=yes
+production 2388351 2388410 2388454 1009
+pidclock 2388351 3751466
+pidclock 2388410 3751525
+pidclock 2388454 3751560
+pidclock 1009 827
+
+[pre-arm]
+armed=default
+CURRENT_READY
+VERIFIED
+owner_verified
+old_pair_verified
+analogue_gain: 77 [8, 574]
+
+[idle]
+idle_ok 37129443048707 91942 45969 0
+
+[stop]
+[service] capture exit=0 last_completed=91956
+[service] last sample=5909 opened=0 sealed=0 seal_ns=0 preview_stop_ns=193084 encoder_failures=0 return_failures=0
+[service] peak=0 delivered=0 retries=0 errors=0 scans=2818 failed=1
+[scan] disk=0 admit=0 existing=0 more=0 orphan=1
+[scan] disk=0 admit=0 existing=0 more=0 orphan=1
+prior_digest=cde88109a4e69b01d49c36a1dd1d3d3a8fa8f79ece7523271436a27e5716a9fd
+final_idle_completed=91942 stopped_completed=91956
+[service] capture exit=0 last_completed=91956
+[service] last sample=5909 opened=0 sealed=0 seal_ns=0 preview_stop_ns=193084 encoder_failures=0 return_failures=0
+
+[restore-check]
+old_pair_verified
+fixture check ok
+armed=default
+CURRENT_READY
+VERIFIED
+owner_verified
+ORIGINAL_ORPHAN
+exposure: 2025
+analogue_gain: 77
+no_observer
+proof_live_done
+AFTERCARE_OK
+
+[final]
+test_processes
+original_service_active_no_test_processes
+ready
+default
+37629.96 125178.05

@@ -103,6 +103,8 @@ make -j2 entrance
 
 [主路缺帧诊断](docs/improvement/gap-01-capture.md) 区分序号异常次数、正向缺号量和重开边界。可选内核证据分别提示 ISP 压力与链路错误。[#68 验收](evidence/2026-12-27-gap-01-board/report.md)中，模拟重开只增加一个边界，未将新序列误算成缺号。
 
+[采集重开](docs/improvement/reopen-02-overlap.md)时，侧路先归还采集缓冲区。主路在收到本代释放确认后重开，旧检测进程可同时完成清理。处理新帧前仍须确认旧进程已退出。[r01 在 #68 的六对模拟重开](evidence/2026-12-27-reopen-02/report.md)中，跨代主帧间隔中位数从 530.42 ms 降至 424.03 ms，代内无缺号。[r02 补测](evidence/2026-12-27-reopen-02-review/report.md)覆盖首次打开失败的重试顺序，采用主机和 ARM64 用户态模拟。
+
 | 场景 | 记录 | 条件与限制 |
 | --- | --- | --- |
 | [S21 正式窗口](evidence/2026-12-12-entrance-delivery/README.md) | 源检查 120 帧，30.0008 FPS，缺口 0 | 首次启动因沿用旧归档根被拒，回退后改用独立目录。短窗口不代表长期稳定性 |
