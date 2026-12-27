@@ -1,6 +1,7 @@
 name: media-lab-offline
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - '.github/workflows/media-lab.yml'
@@ -21,12 +22,21 @@ permissions:
 
 jobs:
   host:
-    runs-on: ubuntu-24.04
+    name: ${{ matrix.check }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {runner: ubuntu-24.04, arch: x86_64, check: host}
+          - {runner: ubuntu-24.04-arm, arch: aarch64, check: host-arm64}
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Verify native architecture
+        run: test "$(uname -m)" = "${{ matrix.arch }}"
       - name: Install host headers
         run: |
           sudo apt-get update
