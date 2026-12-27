@@ -33,3 +33,7 @@ struct side_config {
  * tick. Stop waits at most 100 short polls and leaves an unreaped PID set. */
 void selfpath_tick(struct side_session *s, const struct side_config *cfg);
 int selfpath_stop(struct side_session *s, const struct side_config *cfg);
+/* Recovery only. Success permits the main queue to reopen, but a PID
+ * can remain while the old worker destroys its model. Always finish with
+ * selfpath_stop before resuming ticks, including on a failed reopen. */
+int selfpath_prepare_reopen(struct side_session *s, const struct side_config *cfg);

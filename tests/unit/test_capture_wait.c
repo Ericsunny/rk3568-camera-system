@@ -6,6 +6,9 @@
 #undef main
 #include <assert.h>
 #include <stdarg.h>
+#include <sys/socket.h>
+#include <sys/wait.h>
+#include "../../src/detect/release.h"
 
 enum scenario { SILENT, SIDE, INTERRUPTED, AGAIN, ERROR, NORMAL, STOP };
 static enum scenario mode;
@@ -13,6 +16,9 @@ static uint64_t ns;
 static int polls, dqs, opens, starts, fail_idr, notified, fail_qbuf, fail_dq;
 static unsigned stride = 1920;
 static unsigned queues, streamoffs;
+static int inflight_gate=-1;
+
+int __real_poll(struct pollfd *, nfds_t, int);
 
 int __wrap_clock_gettime(clockid_t clock, struct timespec *ts)
 {
@@ -24,6 +30,7 @@ int __wrap_clock_gettime(clockid_t clock, struct timespec *ts)
 
 int __wrap_poll(struct pollfd *fds, nfds_t count, int wait_ms)
 {
+    if (count==1) return __real_poll(fds,count,wait_ms);
     assert(count == 2 && wait_ms > 0 && wait_ms <= 200 && ++polls < 1000);
     ns += (uint64_t)(mode == SILENT || wait_ms < 17 ? wait_ms : 17) * 1000000;
     switch (mode) {
@@ -56,7 +63,14 @@ int __wrap_ioctl(int fd, unsigned long request, ...)
         ((struct v4l2_buffer *)arg)->m.planes->length = stride * 1080 * 3 / 2;
         return 0;
     case VIDIOC_STREAMON: ++starts; return 0;
-    case VIDIOC_STREAMOFF: ++streamoffs; return 0;
+    case VIDIOC_STREAMOFF:
+        if (inflight_gate>=0) {
+            assert(side.pid>0 && side.fd<0 && !g_side_available && !side.match.have_main);
+            assert(waitpid(side.pid,NULL,WNOHANG)==0);
+            assert(write(inflight_gate,"M",1)==1);
+            inflight_gate=-1;
+        }
+        ++streamoffs; return 0;
     case VIDIOC_REQBUFS: return 0;
     case VIDIOC_QBUF:
         ++queues;
@@ -150,6 +164,49 @@ static void repeat_capture(void)
     puts("PASS 100 mmap sessions, 800 initial queues, 800 returns, 0 extra ioctl, 100 closed fds");
 }
 
+static void forget(void) {}
+
+static void recovery_overlap(int reject_idr)
+{
+    int sockets[2],gate[2];
+    stride=1920;
+    assert(!cap_open("/dev/zero",1920,1080,4));
+    assert(!socketpair(AF_UNIX,SOCK_SEQPACKET,0,sockets) && !pipe(gate));
+    pid_t pid=fork();
+    assert(pid>=0);
+    if (!pid) {
+        close(sockets[0]); close(gate[1]);
+        alarm(3);
+        assert(signal(SIGTERM,SIG_IGN)!=SIG_ERR);
+        assert(send(sockets[1],"R",1,MSG_NOSIGNAL)==1);
+        struct side_release msg;
+        assert(recv(sockets[1],&msg,sizeof(msg),0)==sizeof(msg));
+        assert(msg.kind==SIDE_RELEASE_REQUEST && msg.generation==9);
+        msg=(struct side_release){SIDE_CAPTURE_RELEASED,9,ns,ns};
+        assert(send(sockets[1],&msg,sizeof(msg),MSG_NOSIGNAL)==sizeof(msg));
+        char mark;
+        assert(read(gate[0],&mark,1)==1 && mark=='M');
+        _exit(0);
+    }
+    close(sockets[1]); close(gate[0]);
+    char mark;
+    assert(recv(sockets[0],&mark,1,0)==1 && mark=='R');
+    side=(struct side_session){.fd=sockets[0],.pid=pid,.generation=9,.online=1};
+    side.match.have_main=1;
+    side_cfg=(struct side_config){.reset=forget,.plan.observe=1};
+    g_side_dev="fixture"; g_side_available=1;
+    fail_idr=reject_idr;
+    int old=notified;
+    inflight_gate=gate[1];
+    assert(link_recover("/dev/zero",1920,1080,0)==(reject_idr ? -1 : 1));
+    assert(inflight_gate<0 && !side.pid && !side.worker_fault && notified==old+!reject_idr);
+    assert(waitpid(pid,NULL,WNOHANG)<0 && errno==ECHILD);
+    close(gate[1]);
+    cap_release();
+    fail_idr=0;
+    g_side_dev=NULL;
+}
+
 int main(void)
 {
     static struct recorder_media state = {.capture.fd=-1};
@@ -199,5 +256,8 @@ int main(void)
     assert(!g_history.slots[0].data && !g_history.slots[PREROLL_CAPACITY-1].data);
     puts("PASS wait / stop / budget / QBUF / IDR / stride / preroll");
     repeat_capture();
+    recovery_overlap(0);
+    recovery_overlap(1);
+    puts("PASS recorder waits for capture release, overlaps model cleanup and reaps on IDR success/failure");
     return 0;
 }

@@ -1,0 +1,4 @@
+point,owner,recorder,now_ns,orphans,orphan_bytes,pending,queued,errors,delivered,completed,accepted,health,preroll_ready,clients,event,opened,sealed,gaps,stale,recovery_count,encoder_failures,return_failures
+read02,2171003,2171055,36997626862088,1,0,0,0,0,0,87985,43991,1,1,0,0,0,0,0,0,0,0,0
+restored,2388351,2388410,37526466524724,1,0,0,0,0,0,320,158,1,1,0,0,0,0,0,0,0,0,0
+livefinal,2388351,2388410,37627809696531,1,0,0,0,0,0,3356,1676,1,1,0,0,0,0,0,0,0,0,0

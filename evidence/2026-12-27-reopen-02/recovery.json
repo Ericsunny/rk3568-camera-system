@@ -1,0 +1,64 @@
+{
+  "armed": 37129754715114,
+  "stopped": 37130078737813,
+  "finished": 37520921350292,
+  "before": {
+    "gov": [
+      "interactive",
+      "rknpu_ondemand",
+      "dmc_ondemand"
+    ],
+    "cpu": [
+      408000,
+      1992000
+    ],
+    "npu": [
+      200000000,
+      1000000000
+    ],
+    "dmc": [
+      324000000,
+      1560000000
+    ]
+  },
+  "after": {
+    "gov": [
+      "interactive",
+      "rknpu_ondemand",
+      "dmc_ondemand"
+    ],
+    "cpu": [
+      408000,
+      1992000
+    ],
+    "npu": [
+      200000000,
+      1000000000
+    ],
+    "dmc": [
+      324000000,
+      1560000000
+    ]
+  },
+  "media_before": "49a19fd9c7eb933b8678f3a244fe41e72a44212b92c07b257f8ca8885b5a636a",
+  "media_after": "49a19fd9c7eb933b8678f3a244fe41e72a44212b92c07b257f8ca8885b5a636a",
+  "aiq_before": [
+    1009,
+    827
+  ],
+  "aiq_after": [
+    1009,
+    827
+  ],
+  "same_boot": true,
+  "old_pair_before": "f3fd513161e33cdcf048e8c2251eaa02a5e1095e0ea7aefd52c3485374db4e3d",
+  "old_pair_after_stop": "f3fd513161e33cdcf048e8c2251eaa02a5e1095e0ea7aefd52c3485374db4e3d",
+  "archive": "3ba185bee438fe6357a66020512ee8f419445e8e08fecd4234e6fab51b5a5e6d",
+  "package_entries": 12,
+  "diff": [
+    "evrec"
+  ],
+  "kernel": "4.19.232 #68",
+  "controller_inputs": "40f427dc71149c89003755d15b22ce6c5474713569c6741e12ea481b8cbb0fe1",
+  "targets": "e7ae0c3141c1abce85eb354e09280aa6670eff04db793d81e7b1ebe968102dc4"
+}

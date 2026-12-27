@@ -1,5 +1,6 @@
 #define _GNU_SOURCE
 #include "worker.h"
+#include "release.h"
 #include "selection.h"
 #include "../resource/monotonic.h"
 #include "../config/recorder_options.h"
@@ -126,15 +127,15 @@ int selfpath_worker(int argc, char **av, const struct worker_ops *ops)
     if (capture_open(&c,cfg.device,640,360,4,1,0,ops->io)) return 1;
     int status=1;
     while (c.w==640 && c.h==360) {
-        /* The parent closes fd 3 before SIGTERM. Poll its hangup too, so
-         * a stop just before poll cannot cost an extra camera timeout. */
-        struct pollfd p[2]={{.fd=c.fd,.events=POLLIN},{.fd=3}};
+        /* Ordinary stop closes the peer. Recovery keeps it open for a
+         * release receipt. Both must wake a poll racing with SIGTERM. */
+        struct pollfd p[2]={{.fd=c.fd,.events=POLLIN},{.fd=3,.events=POLLIN}};
         struct sample pair[2], *a=NULL;
         if (stopping) { status=0; break; }
         int n=poll(p,2,1000);
         if (n<0 && errno==EINTR) continue;
         if (n<=0 || (p[1].revents&POLLNVAL)) break;
-        if (stopping || (p[1].revents&POLLHUP)) { status=0; break; }
+        if (stopping || (p[1].revents&(POLLHUP|POLLIN))) { status=0; break; }
         if (p[1].revents || !(p[0].revents&POLLIN) ||
             (p[0].revents&(POLLERR|POLLHUP|POLLNVAL))) break;
         int rc=select_frame(&c,&sampler,pair,&a);
@@ -163,6 +164,20 @@ int selfpath_worker(int argc, char **av, const struct worker_ops *ops)
         if (sent<0 && errno==EAGAIN) ++lost;
         else if (sent!=sizeof(msg)) break;
     }
-    capture_close(&c);
+    /* Only a successful stop can hand off capture before SDK destruction.
+     * A regular stop, a stale command or a failed send needs no retry:
+     * the parent will wait for process exit instead. */
+    struct side_release request;
+    int requested=!status &&
+        recv(3,&request,sizeof(request),MSG_TRUNC|MSG_DONTWAIT)==sizeof(request) &&
+        request.kind==SIDE_RELEASE_REQUEST && request.generation==generation;
+    for (int i=0;i<c.nbufs;++i)
+        if (c.slots[i].owner!=DRIVER) status=1;
+    uint64_t begin=ep_now();
+    if (capture_close(&c)) status=1;
+    if (requested && !status) {
+        const struct side_release ack={SIDE_CAPTURE_RELEASED,generation,begin,ep_now()};
+        (void)send(3,&ack,sizeof(ack),MSG_DONTWAIT|MSG_NOSIGNAL);
+    }
     return status;
 }

@@ -1,5 +1,6 @@
 #define _GNU_SOURCE
 #include "../../src/detect/worker.h"
+#include "../../src/detect/release.h"
 #include "../../src/resource/monotonic.h"
 #include <assert.h>
 #include <errno.h>
@@ -11,7 +12,8 @@
 #include <unistd.h>
 
 enum scenario { NORMAL, OFFSET, SCALE_FAIL, REQUEUE_FAIL, INFER_FAIL,
-                STOP_SCALE, STOP_INFER, STOP_CHANNEL, DRAIN, HALF, BUDGET, DROP_FAIL, BAD_NEXT, BOUND };
+                STOP_SCALE, STOP_INFER, STOP_CHANNEL, RECOVER, WRONG_GEN, STOP_FAIL, FREE_FAIL, POOL_FAIL,
+                DRAIN, HALF, BUDGET, DROP_FAIL, BAD_NEXT, BOUND };
 static enum scenario fault;
 static unsigned taken, qmask, empty;
 static int count, queued, scaled, inferred, released, done;
@@ -21,7 +23,7 @@ MPP_RET mpp_buffer_group_get(MppBufferGroup *g, MppBufferType t, MppBufferMode m
                              const char *tag, const char *caller)
 { *g=(MppBufferGroup)&count; return MPP_OK; }
 MPP_RET mpp_buffer_group_put(MppBufferGroup g)
-{ assert(released==4); done=1; return MPP_OK; }
+{ assert(released==4); done=1; return fault==POOL_FAIL ? MPP_NOK : MPP_OK; }
 MPP_RET mpp_buffer_get_with_tag(MppBufferGroup g, MppBuffer *b, size_t n,
                                 const char *tag, const char *caller)
 { assert(n==sizeof(memory[0]) && count<4); *b=(MppBuffer)memory[count++]; return MPP_OK; }
@@ -43,7 +45,10 @@ static int io(int fd,unsigned long cmd,void *arg)
         p->plane_fmt[0].sizeimage=sizeof(memory[0]);
         return 0;
     }
-    case VIDIOC_REQBUFS: case VIDIOC_STREAMON: case VIDIOC_STREAMOFF: return 0;
+    case VIDIOC_REQBUFS:
+        return fault==FREE_FAIL && !((struct v4l2_requestbuffers *)arg)->count ? -1 : 0;
+    case VIDIOC_STREAMON: return 0;
+    case VIDIOC_STREAMOFF: return fault==STOP_FAIL ? -1 : 0;
     case VIDIOC_QUERYBUF: b->m.planes->length=sizeof(memory[0]); return 0;
     case VIDIOC_DQBUF:
         if (fault>=DRAIN) {
@@ -103,6 +108,13 @@ static int scale(const void *p,unsigned w,unsigned h,unsigned stride,int fd)
     } else assert(p==memory[2] && queued==4);
     ++scaled;
     if (fault==STOP_SCALE) assert(!raise(SIGTERM));
+    if (fault>=RECOVER && fault<=POOL_FAIL) {
+        /* Stop while the input is still borrowed. Do not consume the request. */
+        char mark;
+        assert(send(3,"S",1,MSG_NOSIGNAL)==1);
+        assert(recv(3,&mark,1,MSG_PEEK)==1);
+        assert(!raise(SIGTERM));
+    }
     return fault==SCALE_FAIL ? -1 : 0;
 }
 static int infer(struct ep_detection *d)
@@ -151,7 +163,8 @@ int main(void)
             }
             if (fault==NORMAL) { av[9]=NULL; argc=9; }
             struct worker_ops ops={init,scale,infer,io};
-            int stopping=fault==STOP_SCALE || fault==STOP_INFER || fault==STOP_CHANNEL;
+            int stopping=fault==STOP_SCALE || fault==STOP_INFER || fault==STOP_CHANNEL ||
+                         fault==RECOVER || fault==WRONG_GEN;
             assert(selfpath_worker(argc,av,&ops)==!stopping && done);
             if (fault==STOP_CHANNEL) {
                 assert(!taken && !scaled && !inferred && queued==4);
@@ -169,6 +182,22 @@ int main(void)
         }
         close(pair[1]);
         if (fault==STOP_CHANNEL) {
+            close(pair[0]);
+            assert(waitpid(pid,&status,0)==pid && WIFEXITED(status) && !WEXITSTATUS(status));
+            continue;
+        }
+        if (fault>=RECOVER && fault<=POOL_FAIL) {
+            char mark;
+            assert(recv(pair[0],&mark,1,0)==1 && mark=='S');
+            struct side_release request={.kind=SIDE_RELEASE_REQUEST,.generation=fault==WRONG_GEN ? 6 : 7};
+            assert(send(pair[0],&request,sizeof(request),MSG_NOSIGNAL)==sizeof(request));
+            struct side_release ack;
+            ssize_t size=recv(pair[0],&ack,sizeof(ack),MSG_TRUNC);
+            if (fault==RECOVER) {
+                assert(size==sizeof(ack) && ack.kind==SIDE_CAPTURE_RELEASED && ack.generation==7);
+                assert(ack.begin_ns && ack.begin_ns<=ack.end_ns);
+                assert(!recv(pair[0],&mark,1,0));
+            } else assert(!size || (size<0 && errno==ECONNRESET));
             close(pair[0]);
             assert(waitpid(pid,&status,0)==pid && WIFEXITED(status) && !WEXITSTATUS(status));
             continue;
@@ -196,6 +225,7 @@ int main(void)
             fprintf(stderr,"worker scenario %d terminated by signal %d\n",fault,WTERMSIG(status));
         assert(WIFEXITED(status) && !WEXITSTATUS(status));
     }
+    puts("PASS release only after QBUF and teardown, no ACK on wrong generation/STREAMOFF/REQBUFS/pool failure");
     puts("PASS private worker options: 9/10/12 args, SDK/full and NC8/sampled, 4 invalid plans before init");
     puts("PASS worker fd3, scale before QBUF before infer, normal=1, offset/scale/QBUF/infer failures=0 packets");
     puts("PASS worker stop on peer close, SIGTERM during scale/infer, QBUF and capture teardown, no late result");

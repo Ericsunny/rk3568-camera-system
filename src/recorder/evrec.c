@@ -757,7 +757,7 @@ static int capture_matches_encoder(int w, int h, unsigned stride, size_t capacit
 	return 1;
 }
 
-static int link_recover(const char *dev, int w, int h, int used)
+static int reopen_main(const char *dev, int w, int h, int used)
 {
 	int i;
 	unsigned expected_stride = cap.stride;
@@ -772,10 +772,16 @@ static int link_recover(const char *dev, int w, int h, int used)
 		/* SIGTERM 后不再重开: 保证优雅退出的 2s 上限不被坏设备拖长 */
 		if (g_stop)
 			return -1;
+		uint64_t start_ns=ep_now();
 		cap_release();
+		uint64_t released_ns=ep_now();
 		if (g_stop)
 			return -1;
 		r = cap_open(dev, w, h, 4);
+		if (g_frame_metrics.enabled)
+			fprintf(stderr,"capture recovery main_close_ns=%llu released_ns=%llu open_done_ns=%llu rc=%d\n",
+				(unsigned long long)start_ns,(unsigned long long)released_ns,
+				(unsigned long long)ep_now(),r);
 		printf(">>> 恢复 第 %d/%d 次: 重开设备 %s\n", i + 1, g_recover,
 		       r == 0 ? "成功" : "失败");
 		fflush(stdout);
@@ -800,6 +806,33 @@ static int link_recover(const char *dev, int w, int h, int used)
 		return i + 1;
 	}
 	return -1;
+}
+
+/* The previous generation may only own its private detector during
+ * reopen_main. No new frames, matches or worker launches until reaped. */
+static int link_recover(const char *dev, int w, int h, int used)
+{
+#if defined(HAVE_RKNN) && defined(HAVE_RGA)
+	if (g_side_dev) {
+		g_side_available=0;
+		if (selfpath_prepare_reopen(&side,&side_cfg)) {
+			fprintf(stderr,"capture recovery blocked: selfpath stop failed\n");
+			return -1;
+		}
+		match_begin(&side.match,side.generation,ep_now());
+	}
+#endif
+	int result=reopen_main(dev,w,h,used);
+#if defined(HAVE_RKNN) && defined(HAVE_RGA)
+	if (g_side_dev && side.pid>0) {
+		int rc=side_stop();
+		if (g_frame_metrics.enabled)
+			fprintf(stderr,"capture recovery old_gen=%u reap_done_ns=%llu rc=%d\n",
+				side.generation,(unsigned long long)ep_now(),rc);
+		if (rc) return -1;
+	}
+#endif
+	return result;
 }
 
 /* 预览分发由 src/preview/rtsp_hub.c 管理，各连接独立推进。 */
@@ -1274,10 +1307,13 @@ int recorder_run(int argc, char **argv, struct recorder_media *io)
 	if (argc>1 && !strcmp(argv[1],"--selfpath-worker")) {
 		const struct worker_ops ops = {worker_init,rga_scale_to,npu_infer,xioctl};
 		int status = selfpath_worker(argc, argv, &ops);
+		uint64_t cleanup_ns=ep_now();
 		if (detector_finish(&media_io->detection)) {
 			fprintf(stderr,"selfpath worker RKNN cleanup failed\n");
 			status=1;
 		}
+		fprintf(stderr,"selfpath detector cleanup pid=%ld begin_ns=%llu end_ns=%llu status=%d\n",
+			(long)getpid(),(unsigned long long)cleanup_ns,(unsigned long long)ep_now(),status);
 		app_release();
 		return status;
 	}
@@ -2007,16 +2043,6 @@ link_fault:
 				}
 			}
 #if defined(HAVE_RKNN) && defined(HAVE_RGA)
-			if (g_side_dev) {
-				side_stop();
-				g_side_available = 0;
-				if (side.pid > 0) {
-					fprintf(stderr, "capture recovery blocked: selfpath still active\n");
-					rc = 2;
-					break;
-				}
-				match_begin(&side.match, side.generation, ep_now());
-			}
 			if (g_detect)
 				dp_reset_streak();
 #endif

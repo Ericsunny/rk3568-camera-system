@@ -83,7 +83,7 @@ RECORDER_CPP := src/recorder/main.cpp $(SESSION_CPP) $(DETECT_CPP)
 NEXT_RECORDER := src/recorder/evrec.c src/recorder/dispatch.c src/preview/rtsp_hub.c src/health/progress_guard.c src/health/channel.c src/preview/rtsp_policy.c src/storage/volume.c $(EVENT_SRC) $(SESSION_SRC) $(DETECT_SRC) $(WRITER_SRC)
 STORAGE_HEADERS := src/storage/names.h src/storage/volume.h src/storage/journal.h src/config/recorder_options.h
 NEXT_HEADERS := src/preview/rtsp_hub.h src/recorder/evrec_detect_pipeline.h src/health/frame_metrics.h src/detect/pipeline.h src/health/progress_guard.h src/preview/rtsp_policy.h $(WRITER_SRC:.c=.h)
-NEXT_HEADERS += src/detect/selection.h src/detect/acceptance.h \
+NEXT_HEADERS += src/detect/selection.h src/detect/acceptance.h src/detect/release.h \
                 src/resource/monotonic.h src/resource/exclusive_file.h \
                 src/health/detection_stats.h src/health/side_trace.h src/health/result_rate.h \
                 src/event/shadow.h src/detect/run_policy.h src/detect/inference_options.h src/config/observation_model.h src/resource/file_digest.h
@@ -196,6 +196,9 @@ test-selfpath: | $(HOST_NEXT)
 	$(HOST_CC) -O1 -g -Wall -Wextra -Werror -pthread tests/unit/test_selfpath.c $(SIDE_SRC) src/event/policy.c \
 		-Wl,--wrap=clock_gettime -o $(HOST_NEXT)/test_selfpath
 	timeout 15 $(HOST_NEXT)/test_selfpath
+	$(HOST_CC) -O1 -g -Wall -Wextra -Werror -pthread tests/unit/test_selfpath_reopen.c $(SIDE_SRC) src/event/policy.c \
+		-o $(HOST_NEXT)/test_selfpath_reopen
+	timeout 15 $(HOST_NEXT)/test_selfpath_reopen
 
 .PHONY: test-capture-gaps
 test-capture-gaps: | $(HOST_NEXT)
@@ -298,7 +301,7 @@ test-entrance-sdk: test-detector test-media-lifetime | $(HOST_NEXT)
 		grep -x "c,$$mode,2,1,1,1,2,0,0,1,1" || exit 1; done
 	$(HOST_CXX) -std=c++17 $(SDK_HOST_FLAGS) -Wextra -c src/capture/device.cpp -o $(HOST_NEXT)/capture_device.o
 	$(HOST_CC) -O1 -g -Wall -Werror -ffunction-sections -fdata-sections $(PTH) \
-		$(DEFS) $(INCS) -DENTRANCE_NEXT tests/unit/test_capture_wait.c src/health/progress_guard.c $(EVENT_SRC) $(SESSION_SRC) $(HOST_NEXT)/capture_device.o -lstdc++ \
+		$(DEFS) $(INCS) -DENTRANCE_NEXT tests/unit/test_capture_wait.c src/health/progress_guard.c $(EVENT_SRC) $(SESSION_SRC) $(SIDE_SRC) $(HOST_NEXT)/capture_device.o -lstdc++ \
 		-Wl,--gc-sections,--wrap=clock_gettime,--wrap=poll,--wrap=ioctl -lm -o $(HOST_NEXT)/test_capture_wait
 	$(HOST_NEXT)/test_capture_wait
 	$(HOST_CC) -O1 -g -Wall -Werror -ffunction-sections -fdata-sections $(PTH) \
