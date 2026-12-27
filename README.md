@@ -18,6 +18,8 @@
 
 ## 系统架构
 
+[推理与事件分层](docs/improvement/arch-02-camera-inference.md) 将选帧、推理后端、诊断和事件消费分开。[#68 实测](evidence/2026-12-27-arch-02-board/report.md)覆盖默认策略、双客户端和手动录像。定频 NC8 仅用于不触发录像的观测，正式入口仍用 SDK 和 `latest15`。下面是现役服务的运行路径。
+
 ```mermaid
 flowchart LR
   S[IMX415] --> ISP[CSI-2 / ISP]

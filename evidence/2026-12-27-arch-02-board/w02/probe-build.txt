@@ -1,0 +1,4 @@
+"$cxx" -O2 -std=c++17 -Wall -Wextra -Werror -fPIC -pthread $INCS -I"$ac/src/detect" replay1.cpp \
+    "$ac"/build/entrance-next/obj/src/detect/{rknn_session,rga_preprocess,yolo}.o \
+    -Wl,--wrap=rknn_set_io_mem,--wrap=rknn_mem_sync,--wrap=rknn_outputs_get,--wrap=rknn_outputs_release \
+    -L"$d/lib" -Wl,-rpath-link,"$d"/lib/aarch64-linux-gnu -lrga -lrknnrt -lm -o checks1/replay

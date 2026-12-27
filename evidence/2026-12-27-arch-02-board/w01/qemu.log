@@ -1,0 +1,39 @@
+fake_gate.c: OK
+sim_gate.py: OK
+replay1.cpp: OK
+741e5b08ac83bd75700c3e2bc9ff15a29ff8d6d8fd62fb10e1f95dbaf9d6973d  ./probe-qa
+356fbb992b295931fc1c463b7129ccd4575b616d2b7d874a14cca3a23d23c140  librknnrt.so
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+gate ok variant=0 frames=46 tensors=414 boxes=153 hits=5 mean=46 input_sync=46/46 bind=0 sdk=46/46
+synthetic 0 56028000 82af54d993f9ca458f6a06da6dac32487ce109092923bf996999fb8d4d8eafd6 f7a2a40b38889386eace8acaad1e8d320ba6962fa5e6a4641605ad38c5326095
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+gate ok variant=1 frames=46 tensors=414 boxes=153 hits=5 mean=6 input_sync=46/46 bind=0 sdk=46/46
+synthetic 1 56028000 82af54d993f9ca458f6a06da6dac32487ce109092923bf996999fb8d4d8eafd6 f7a2a40b38889386eace8acaad1e8d320ba6962fa5e6a4641605ad38c5326095
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+gate ok variant=2 frames=46 tensors=414 boxes=153 hits=5 mean=46 input_sync=46/46 bind=9 sdk=0/0
+synthetic 2 56028000 82af54d993f9ca458f6a06da6dac32487ce109092923bf996999fb8d4d8eafd6 f7a2a40b38889386eace8acaad1e8d320ba6962fa5e6a4641605ad38c5326095
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+gate ok variant=3 frames=46 tensors=414 boxes=153 hits=5 mean=6 input_sync=46/46 bind=9 sdk=0/0
+synthetic 3 56028000 82af54d993f9ca458f6a06da6dac32487ce109092923bf996999fb8d4d8eafd6 f7a2a40b38889386eace8acaad1e8d320ba6962fa5e6a4641605ad38c5326095
+PASS_SYNTHETIC
+=== qemu diagnostic stream ===
+[npu] in: sz=1228800 mean=49.9 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 1 2 3 4 5 6 7
+[npu] in: sz=1228800 mean=50.4 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 1 2 3 4 5 6 7
+[npu] in: sz=1228800 mean=51.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=49.9 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 1 2 3 4 5 6 7
+[npu] in: sz=1228800 mean=50.4 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 1 2 3 4 5 6 7
+[npu] in: sz=1228800 mean=51.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=49.9 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=50.4 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=51.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=49.9 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=50.4 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=51.0 rgb0=114/114/114 type=UINT8 pass_through=0

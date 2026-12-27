@@ -1,7 +1,9 @@
 #define _GNU_SOURCE
 #include "selfpath.h"
-#include "../../tools/evrec_metrics.h"
+#include "../resource/monotonic.h"
+#include <stdlib.h>
 #include <errno.h>
+#include <stdio.h>
 #include <poll.h>
 #include <signal.h>
 #include <spawn.h>
@@ -9,36 +11,9 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
-int selfpath_log(struct side_session *s, const char *path)
-{
-    if (s->log) {
-        int rc=fclose(s->log);
-        s->log=NULL;
-        if (rc) return -1;
-    }
-    if (s->log_files>=SIDE_FILES) return 0;
-    s->metrics_path=path;
-    char *name=NULL;
-    int n=s->log_files ? asprintf(&name,"%s.side.%u.csv",path,s->log_files)
-                       : asprintf(&name,"%s.side.csv",path);
-    if (n<0) return -1;
-    s->log=evm_exclusive(name);
-    free(name);
-    if (!s->log) return -1;
-    ++s->log_files;
-    s->log_rows=0;
-    setvbuf(s->log,NULL,_IOLBF,0);
-    if (fputs("generation,packet_generation,driver_seq,stamp_ns,epoch,frame_seq,apply_ns,hit,score,result,ready_ns,"
-              "policy,dq_ns,scale_done_ns,qbuf_ns,cpu_ns,serial,skipped,dq_total,q_total,driver_breaks,send_lost,restart\n",s->log)<0) {
-        fclose(s->log);
-        s->log=NULL;
-        return -1;
-    }
-    return 0;
-}
-
 static int launch(struct side_session *s, const struct side_config *cfg)
 {
+    if (!side_plan_allowed(&cfg->plan,s->mode,1,cfg->contiguous)) { errno=EINVAL; return -1; }
     int pair[2];
     char gen[16], parent[24], score[32], obj[32];
     posix_spawn_file_actions_t act;
@@ -49,7 +24,11 @@ static int launch(struct side_session *s, const struct side_config *cfg)
     snprintf(obj,sizeof(obj),"%.9g",cfg->object_threshold);
     char *args[] = {"evrec","--selfpath-worker",gen,(char*)cfg->device,(char*)cfg->model,
                     score,obj,parent,cfg->contiguous ? "contiguous" : "reference",
-                    (char *)side_name(s->mode),NULL};
+                    (char *)side_name(s->mode),NULL,NULL,NULL};
+    if (cfg->plan.observe) {
+        args[10]=(char *)backend_name(cfg->plan.inference.backend);
+        args[11]=(char *)mean_name(cfg->plan.inference.mean);
+    }
     int rc = posix_spawn_file_actions_init(&act);
     if (!rc) {
         rc = posix_spawn_file_actions_adddup2(&act,pair[1],3);
@@ -128,6 +107,7 @@ void selfpath_tick(struct side_session *s, const struct side_config *cfg)
         if (r == s->pid || (r < 0 && errno == ECHILD)) {
             fprintf(stderr,"selfpath exit gen=%u pid=%ld status=%d ns=%llu\n",s->generation,
                     (long)s->pid,r<0 ? -1 : status,(unsigned long long)now);
+            if (cfg->plan.observe) s->worker_fault=1;
             s->pid=0;
             retire(s,cfg,"exit");
             s->retry_at=now+500000000;
@@ -135,6 +115,7 @@ void selfpath_tick(struct side_session *s, const struct side_config *cfg)
     }
     if (!s->pid) {
         if (now >= s->retry_at && launch(s,cfg)) {
+            if (cfg->plan.observe) s->worker_fault=1;
             fprintf(stderr,"selfpath spawn gen=%u ns=%llu errno=%d\n",s->generation,
                     (unsigned long long)now,errno);
             s->retry_at=now+1000000000;
@@ -165,49 +146,21 @@ void selfpath_tick(struct side_session *s, const struct side_config *cfg)
         }
         now=ep_now();
         s->last_key=(struct result_key){m.generation,m.driver_seq,m.driver_ns};
-        int fresh=match_fresh(&s->match,now);
-        struct match_decision d=match_result_for(&s->match,s->last_key,m.detection.hit,cfg->joint,now);
+        struct match_decision d=side_evaluate(&s->match,&s->prior,s->mode,cfg->joint,&m,now);
         s->last_result=d.result;
         if (d.result==MATCH_DEFER) {
             s->pending_packet=m;
             s->pending=1;
             break;
         }
-        if (s->mode==SIDE_FIFO && d.result!=MATCH_ACCEPT) cfg->reset();
-        if (s->mode!=SIDE_FIFO) {
-            if (d.result==MATCH_ACCEPT) {
-                d.restart_streak=!fresh || !side_continues(&s->prior,s->mode,m.driver_seq,
-                    d.source.epoch,m.driver_ns,m.serial,m.skipped,m.breaks);
-                s->prior=(struct side_cadence){m.driver_ns,m.serial,m.breaks,m.driver_seq,d.source.epoch};
-            } else {
-                s->prior=(struct side_cadence){0};
-                cfg->reset();
-            }
-        }
+        if (d.result!=MATCH_ACCEPT || d.restart_streak) cfg->reset();
         if (d.result==MATCH_ACCEPT) {
-            /* Bad diagnostic timestamps must not change the event decision. */
-            if (m.driver_ns<=m.ready_ns && m.ready_ns<=now)
-                s->match.accepted_ready_ns=m.ready_ns;
-            if (d.restart_streak) cfg->reset();
             cfg->accept(&m.detection,&d.source,now);
             s->online=1;
         }
-        if (s->log && s->log_rows>=SIDE_ROWS && selfpath_log(s,s->metrics_path))
-            fprintf(stderr,"side metrics rotation failed, logging stopped\n");
-        if (s->log) {
-            ++s->log_rows;
-            if (fprintf(s->log,"%u,%u,%u,%llu,%u,%u,%llu,%d,%.6f,%s,%llu,"
-                "%s,%" PRIu64 ",%" PRIu64 ",%" PRIu64 ",%" PRIu64 ",%" PRIu64 ",%" PRIu64
-                ",%" PRIu64 ",%" PRIu64 ",%" PRIu64 ",%" PRIu64 ",%d\n",
-            s->generation,m.generation,m.driver_seq,(unsigned long long)m.driver_ns,d.source.epoch,
-            d.source.seq,(unsigned long long)now,m.detection.hit,(double)m.detection.score,
-            match_reason(d.result),(unsigned long long)m.ready_ns,side_name(s->mode),m.dq_ns,
-            m.scale_ns,m.qbuf_ns,m.cpu_ns,m.serial,m.skipped,m.dq_total,m.q_total,m.breaks,m.send_lost,
-            d.restart_streak)<0) {
-                fclose(s->log);
-                s->log=NULL;
-                fprintf(stderr,"side metrics write failed, logging stopped\n");
-            }
+        if (cfg->trace) {
+            const struct side_observation item={&m,&d,now,s->generation,s->mode};
+            cfg->trace(cfg->trace_ctx,&item);
         }
     }
     health(s,cfg,ep_now());
@@ -218,10 +171,18 @@ int selfpath_stop(struct side_session *s, const struct side_config *cfg)
 {
     retire(s,cfg,"stop");
     for (int i=0;s->pid>0 && i<100;++i) {
-        pid_t r=waitpid(s->pid,NULL,WNOHANG);
-        if (r==s->pid || (r<0 && errno==ECHILD)) { s->pid=0; break; }
+        int status;
+        pid_t r=waitpid(s->pid,&status,WNOHANG);
+        if (r==s->pid || (r<0 && errno==ECHILD)) {
+            if (cfg->plan.observe && (r<0 || !WIFEXITED(status) || WEXITSTATUS(status))) {
+                s->worker_fault=1;
+                fprintf(stderr,"observation worker stop gen=%u status=%d\n",s->generation,r<0?-1:status);
+            }
+            s->pid=0;
+            break;
+        }
         if (i==25) kill(s->pid,SIGKILL);
         usleep(10000);
     }
-    return s->pid>0 ? -1 : 0;
+    return s->pid>0 || s->worker_fault ? -1 : 0;
 }

@@ -1,0 +1,2423 @@
+=== candidate2-full.out ===
+BASE_START
+mkdir -p build/host-next
+cc -std=c11 -O2 -g -Wall -Wextra -Werror tests/unit/test_frame.c src/capture/frame.c -o build/host-next/test_frame
+cc -std=c11 -O2 -g -Wall -Wextra -Werror tests/unit/test_result_match.c src/detect/result_match.c -o build/host-next/test_result_match
+build/host-next/test_frame
+PASS 1920x1080 NV12 padded capacity, invalid geometry/length/clock, slot ownership
+PASS 640x360 NV12 padded capacity, invalid geometry/length/clock, slot ownership
+cc -O1 -g -Wall -Werror -ffunction-sections -fdata-sections -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -c tests/unit/test_yolo_equivalence.c -o build/host-next/legacy_yolo.o
+build/host-next/test_result_match
+PASS pending, generation, timestamp, age 200ms inclusive, clock loss, epoch, gap, uint32 wrap
+cc -O1 -g -Wall -Wextra -Werror -pthread tests/unit/test_selfpath.c src/detect/result_match.c src/detect/acceptance.c src/detect/selfpath.c src/health/side_trace.c src/event/policy.c \
+	-Wl,--wrap=clock_gettime -o build/host-next/test_selfpath
+timeout 15 build/host-next/test_selfpath
+PASS side CSV exclusive rotation, 3 x 4096 row limit
+PASS result timestamps: negative, defer, accept, stale reject
+PASS main_samples=109 negative=52 wrong_timestamp=50 accepted_old=0 false_events=0 recovered_events=1 generations=3 children=0
+PASS side log overflow and /dev/full are counted, deferred messages emit once, detection continues
+PASS latest15 sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS latest sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS deadline100 sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS latest sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS selfpath spawn keeps default argv, transports the observation plan on explicit request
+g++ -O2 -std=c++17 -Wall -Wextra -Werror -pthread tests/unit/test_ownership.cpp -o build/host-next/test_ownership
+build/host-next/test_ownership
+PASS 100 fault unwinds, fd zero, release, move, no live mappings
+g++ -O2 -std=c++17 -Wall -Wextra -Werror -pthread -DENTRANCE_NEXT -o build/host-next/camera_demo tools/camera_demo.cpp
+g++ -std=c++17 -O1 -g -Wall -Werror -ffunction-sections -fdata-sections -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include build/host-next/legacy_yolo.o src/detect/yolo.cpp -Wl,--gc-sections -lm -o build/host-next/test_yolo
+build/host-next/test_yolo
+PASS legacy vs standalone: 20 cases, 510 boxes, exact class/coordinates/scores/peak; short and NaN rejected
+cc -O2 -Wall -Wextra -Werror -pthread -c -o build/host-next/channel.o src/health/channel.c
+cc -O2 -Wall -Wextra -Werror -pthread -c -o build/host-next/volume.o src/storage/volume.c
+cc -O2 -Wall -Wextra -Werror -pthread -c -o build/host-next/journal.o src/storage/journal.c
+g++ -O2 -std=c++17 -Wall -Wextra -Werror -pthread -Itools -o build/host-next/test_launcher tests/unit/test_launcher.cpp
+cc -std=c11 -Wall -Wextra -Werror -O2 -Isrc/health -o build/host-next/test_progress_guard tests/unit/test_progress_guard.c src/health/progress_guard.c
+cc -O1 -g -Wall -Wextra -Werror -pthread -DENTRANCE_NEXT \
+	tests/unit/test_rtsp_next.c src/preview/rtsp_policy.c \
+	-Wl,--wrap=send,--wrap=pthread_mutex_lock,--wrap=pthread_cond_wait -o build/host-next/test_rtsp_next
+timeout 90 build/host-next/test_rtsp_next
+cc -O2 -g -Wall -Wextra -Werror -pthread tests/unit/test_volume.c \
+	src/storage/volume.c -Wl,--wrap=fstatvfs,--wrap=statvfs,--wrap=fdatasync -o build/host-next/test_volume
+build/host-next/test_volume
+PASS numeric bounds, UTF-8 and 472/473 prefix limit
+PASS 20 s expiry, 1999 blocked, two confirmed 2000 MiB samples
+PASS first freshly probed sample is immediately usable
+PASS 500 -> lost -> root-only 6000 blocked, readonly/EIO/sync fault, 10000 cached reads
+PASS path replaced, wrong mount identity, owner mode change, original directory recovery
+PASS sampler stop and descriptor release
+PASS exclusive create and no-replace publish
+cc -std=c11 -O2 -g -Wall -Wextra -Werror tests/unit/test_preroll_next.c src/event/preroll.c -o build/host-next/preroll
+build/host-next/preroll
+PASS time/epoch/driver/packet gaps, multi-packet frame, sequence wrap, 3.2 s from IDR, eviction
+cc -std=c11 -O2 -g -Wall -Wextra -Werror tests/unit/test_event_policy.c src/event/policy.c -o build/host-next/test_event_policy
+build/host-next/test_event_policy
+now_ns,phase,ready,writable,request,manual,due,key,action,reason,ended,merged,suppressed
+1000000000,0,0,1,1,1,0,0,5,preroll_gap,0,0,0
+4000000000,1,1,1,0,1,0,0,0,-,0,0,0
+4030000000,1,1,1,0,0,0,0,0,-,0,0,0
+4060000000,1,1,1,0,0,0,0,0,-,0,0,0
+4090000000,1,1,1,0,0,0,0,0,-,0,0,0
+4120000000,1,1,1,0,0,0,0,0,-,0,0,0
+4150000000,1,1,1,0,0,0,0,0,-,0,0,0
+4180000000,1,1,1,1,0,0,0,1,-,0,0,0
+5000000000,2,1,1,1,0,0,0,2,-,0,1,0
+5000000000,2,1,1,1,0,0,0,2,-,0,1,0
+6000000000,2,1,1,0,0,1,0,6,awaiting_idr,0,1,0
+6000000000,2,1,1,0,0,1,0,0,-,0,1,0
+7000000000,2,1,1,0,0,1,1,3,max_duration,0,1,0
+7000000001,2,1,1,0,0,1,1,4,target_left,0,1,0
+9000000000,3,1,1,1,1,0,0,5,cooldown,1,1,1
+9000000001,1,1,1,0,1,0,0,0,-,1,1,1
+9000000001,1,1,1,1,1,0,0,1,-,1,1,1
+10000000001,2,1,1,1,1,0,0,2,-,1,1,1
+12000000001,2,1,1,0,1,0,0,0,-,1,1,1
+12000000002,2,1,0,0,1,1,1,4,disk_low,1,1,1
+12000000002,1,1,0,1,1,1,1,5,disk_low,2,1,1
+12000000002,1,1,1,1,1,1,0,1,-,2,1,1
+12000000002,2,1,1,0,1,1,0,6,awaiting_idr,2,0,1
+14000000002,2,1,1,0,1,1,0,4,idr_timeout,2,0,1
+14000000003,2,1,1,0,1,1,0,4,detection_unavailable,2,0,1
+14000000003,2,1,0,0,1,1,0,4,capture_fault,2,0,1
+14000000003,2,1,0,0,1,1,0,4,sigterm,2,0,1
+14000000003,1,1,0,0,1,1,0,0,sigterm,3,0,1
+PASS three hits, negative, cooldown, same-frame priorities, manual extension, max events, IDR deadline
+cc -O1 -g -Wall -Wextra -Werror -pthread tests/unit/test_segment_writer.c \
+	src/storage/segment_writer.c src/storage/segment_io.c src/storage/journal.c src/storage/volume.c src/event/preroll.c \
+	-Wl,--wrap=fdatasync,--wrap=fwrite,--wrap=malloc -o build/host-next/test_segment_writer
+timeout 15 build/host-next/test_segment_writer
+cc -O1 -g -Wall -Wextra -Werror -pthread -DENTRANCE_NEXT \
+	tools/tests/rtsp_shutdown_test.c src/preview/rtsp_policy.c -o build/host-next/test_fua_next
+timeout 8 build/host-next/test_fua_next
+event=1 segment=0 opened=1 terminal=sealed errno=0
+event=1 segment=1 opened=1 terminal=sealed errno=0
+PASS producer_us=15 total_us=540424 refused_third=1 queued_during_sync=15
+event=2 segment=0 opened=1 terminal=failed errno=28
+event=3 segment=0 opened=1 terminal=failed errno=5
+event=3 segment=1 opened=0 terminal=failed errno=125
+event=4 segment=0 opened=0 terminal=failed errno=71
+event=5 segment=0 opened=0 terminal=failed errno=71
+event=6 segment=0 opened=1 terminal=sealed errno=0
+PASS rkcam-evw-v1 sealed fd, two generations, short write, recovery, closed
+event=7 segment=0 opened=1 terminal=sealed errno=0
+event=7 segment=1 opened=0 terminal=failed errno=105
+PASS atomic batch rollback, short write, ENOSPC, EIO, duplicate, wrong segment, byte/packet limits, timeout retry, no extra ack. dir=/tmp/segment-test-iCYcPK
+cc -std=c11 -O2 -Wall -Wextra -Werror tests/integration/replay_results.c src/detect/result_match.c src/detect/acceptance.c src/event/policy.c -o build/host-next/replay_results
+g++ -O2 -std=c++17 -Wall -Wextra -Werror -pthread -o build/host-next/test_ready tests/unit/test_ready.cpp
+g++ -O2 -std=c++17 -Wall -Wextra -Werror -pthread -o build/host-next/camera_ready tools/camera_ready.cpp
+g++ -std=c++17 -O1 -g -Wall -Werror -ffunction-sections -fdata-sections -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -Wextra tests/unit/test_detector.cpp src/detect/yolo.cpp src/detect/rga_preprocess.cpp src/detect/rknn_session.cpp -o build/host-next/test_detector
+shutdown drain=1 elapsed_ms=66: PASS
+shutdown drain=0 elapsed_ms=2003: PASS
+cc -O1 -g -Wall -Wextra -Werror -pthread -DENTRANCE_NEXT \
+	tools/tests/rtsp_wire_test.c src/preview/rtsp_policy.c -o build/host-next/test_wire_next
+build/host-next/test_wire_next
+RTP single and fragmented NAL bytes: PASS
+g++ -O2 -std=c++17 -Wall -Wextra -Werror -pthread -DENTRANCE_NEXT -o build/host-next/camera_service tools/camera_service.cpp build/host-next/channel.o src/service/supervisor.cpp src/service/backlog.cpp build/host-next/volume.o build/host-next/journal.o
+build/host-next/test_detector
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+PASS 28 malformed attr/buffer cases, no stale hit, exact input sync counts
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+PASS wrong or missing observation model digest fails before SDK init
+PASS SDK/NC8 x full/sampled 31 jobs each, 56 SDK faults, 11 layout/memory faults, 11 cleanup faults
+PASS copy/shared/worker/pipeline: 94 injected failures, 56 scales, 29/29 releases, no live resources
+g++ -O2 -std=c++17 -Wall -Wextra -Werror -pthread -DENTRANCE_NEXT -o build/host-next/camera_retention tools/camera_retention.cpp build/host-next/volume.o build/host-next/journal.o
+cc -std=c11 -O2 -Wall -Wextra -Werror tests/unit/test_run_policy.c -o build/host-next/test_run_policy
+build/host-next/test_run_policy
+PASS acceptance clock: same-tick drain, epoch, generation, reset, invalid clocks and idle interval
+PASS default, 8 observation combinations, invalid plans, sampling schedule, absent vs black
+cc -std=c11 -O2 -Wall -Wextra -Werror tests/unit/test_inference_policy.c \
+	src/detect/result_match.c src/detect/acceptance.c src/event/policy.c -o build/host-next/test_inference_policy
+build/host-next/test_inference_policy
+PASS fixed-phase shadow: intervening negatives, wrap, missing phase, expiry, reset and identity
+PASS pure inference policy: budget, parity, defer, diagnostics, rejected chain and consume once
+g++ -O2 -std=c++17 -Wall -Wextra -Werror -pthread tests/unit/test_yolo_layout.cpp src/detect/yolo.cpp -o build/host-next/test_yolo_layout
+build/host-next/test_yolo_layout
+PASS layouts cases=70 ordered_boxes=14871 rejected=111, peak, tie, padding, person and cap
+g++ -O2 -std=c++17 -Wall -Wextra -Werror -pthread tests/integration/test_ready_exec.cpp -o build/host-next/test_ready_exec
+timeout 10 build/host-next/test_ready_exec build/host-next/camera_ready
+ready owner=1925075 instance=42 recorder=1925075 completed=8 accepted=8 preroll=1 free_mb=2000 rtsp_frames=31
+PASS readiness across same-PID exec, unrelated executable rejected
+make: Nothing to be done for 'test-ready-exec'.
+build/host-next/test_launcher
+PASS manual argv and siblings
+PASS detect argv and siblings
+PASS entrance argv and siblings
+PASS entrance30 alias, wrong FPS, unregistered archive and reserved port
+PASS 30 Hz default, 15 Hz actual source selects all latest frames
+PASS latest15 default only for entrance and reject incompatible evrec
+PASS four sampling policies recorded in argv
+PASS reject CAMERA_ROOT
+PASS reject SELFPATH_POLICY
+PASS reject EVREC_BIN
+PASS reject RTSP_PORT_OVERRIDE
+PASS reject CAMERA_RETENTION_ROOT
+PASS reject FRAME_METRICS
+PASS reject MAX_EVENTS
+PASS reject MAX_EVENTS
+PASS reject CAMERA_SOURCE_FPS
+PASS reject CAMERA_STORAGE
+PASS reject CAMERA_STORAGE
+PASS reject CAMERA_SD_UUID
+PASS strict profile, 486/489 rejected before mkdir, UTF-8 quotes accepted
+PASS S21 unit uses private archive, cross-release retention blocked
+PASS SD missing/wrong/readonly/root, tmpfs one-event limit
+PASS private retention and redirected helper rejection
+build/host-next/test_ready
+PASS result age: 200 ms limit, freshness, clock order, offline, recovery
+PASS readiness: identity, detection, freshness, storage, preroll, progress and 31 frame cadence
+build/host-next/test_progress_guard
+scenario,elapsed_ms,wakeups,result
+first,3000,15,first_timeout
+steady,1000,5,stalled
+side_only,1000,59,stalled
+eintr,3000,429,first_timeout
+eagain,1000,1000,stalled
+healthy,40200,600,stable_once
+qbuf30_failed,990,30,budget_retained
+BASE_HOST_OK
+cc -O1 -g -Wall -Werror -ffunction-sections -fdata-sections -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -c tests/unit/test_yolo_equivalence.c -o build/host-next/legacy_yolo.o
+cc -O1 -g -Wall -Werror -ffunction-sections -fdata-sections -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -c src/capture/frame.c -o build/host-next/layout.o
+cc -O1 -g -Wall -Werror -ffunction-sections -fdata-sections -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -c src/encode/mpp_session.c -o build/host-next/encoder_tasks.o
+g++ -std=c++17 -O1 -g -Wall -Werror -ffunction-sections -fdata-sections -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -Dmain=scoped_main -c src/recorder/main.cpp -o build/host-next/scoped_main.o
+g++ -std=c++17 -O1 -g -Wall -Werror -ffunction-sections -fdata-sections -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -Wextra tests/unit/test_media_lifetime.cpp src/capture/device.cpp src/encode/setup.cpp \
+	build/host-next/scoped_main.o build/host-next/layout.o build/host-next/encoder_tasks.o -Wl,--gc-sections -o build/host-next/test_media_lifetime
+build/host-next/test_media_lifetime
+PASS 83 open faults, copy and DMA-BUF, encoder before STREAMOFF, no auto-QBUF, borrowed fd retained
+g++ -O2 -std=c++17 -Wall -Wextra -Werror -pthread -DENTRANCE_NEXT -o build/host-next/camera_delivery tools/camera_delivery.cpp src/service/reconcile.cpp build/host-next/volume.o build/host-next/journal.o
+g++ -std=c++17 -O1 -g -Wall -Werror -ffunction-sections -fdata-sections -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include build/host-next/legacy_yolo.o src/detect/yolo.cpp -Wl,--gc-sections -lm -o build/host-next/test_yolo
+build/host-next/test_yolo
+PASS legacy vs standalone: 20 cases, 510 boxes, exact class/coordinates/scores/peak; short and NaN rejected
+g++ -O2 -std=c++17 -Wall -Wextra -Werror -pthread -DENTRANCE_NEXT -DENTRANCE_TEST_SUPERVISOR tools/camera_service.cpp src/service/supervisor.cpp src/service/backlog.cpp build/host-next/volume.o build/host-next/journal.o build/host-next/channel.o -o build/host-next/test_service
+g++ -O2 -std=c++17 -Wall -Wextra -Werror -pthread -DENTRANCE_NEXT tests/integration/test_supervisor.cpp build/host-next/volume.o build/host-next/journal.o build/host-next/channel.o -o build/host-next/test_supervisor
+g++ -O2 -std=c++17 -Wall -Wextra -Werror -pthread -o build/host-next/rkcammon tools/rkcammon.cpp
+ffmpeg -nostdin -loglevel error -y -f lavfi -i testsrc2=size=192x128:rate=25 -frames:v 1 -c:v libx264 -preset ultrafast -f h264 build/host-next/queue.h264
+timeout 90 build/host-next/test_supervisor build/host-next/camera_service real
+PASS stale, instance, length, fd4 CLOEXEC, saturation latest
+fixture=/tmp/supervisor-h2P5lX
+cc -O1 -Wall -Wextra -Werror -DENTRANCE_TEST_CRASH -c src/storage/segment_io.c -o build/host-next/test-commit.o
+g++ -O2 -std=c++17 -Wall -Wextra -Werror -pthread -DENTRANCE_NEXT -DENTRANCE_TEST_CRASH tools/camera_delivery.cpp src/service/reconcile.cpp build/host-next/volume.o build/host-next/journal.o -o build/host-next/delivery-crash
+g++ -O2 -std=c++17 -Wall -Wextra -Werror -pthread -DENTRANCE_NEXT -DENTRANCE_TEST_CRASH tools/camera_retention.cpp build/host-next/volume.o build/host-next/journal.o -o build/host-next/retention-crash
+[service] start pid=1925844 recorder=1925845 instance=8076020058942828
+[service] detector instance=8076020058942828 ns=514352178882493 generation=1 health=2 received=1 accepted=0
+[scan] disk=33 admit=32 existing=0 more=1 orphan=0
+[service] detector instance=8076020058942828 ns=514352452565748 generation=1 health=1 received=7 accepted=1
+[scan] disk=32 admit=1 existing=31 more=0 orphan=0
+[scan] disk=30 admit=0 existing=30 more=0 orphan=0
+[scan] disk=28 admit=0 existing=28 more=0 orphan=0
+[scan] disk=25 admit=0 existing=25 more=0 orphan=0
+[scan] disk=22 admit=0 existing=22 more=0 orphan=0
+[scan] disk=20 admit=0 existing=20 more=0 orphan=0
+[scan] disk=17 admit=0 existing=17 more=0 orphan=0
+[scan] disk=15 admit=0 existing=15 more=0 orphan=0
+[scan] disk=13 admit=0 existing=13 more=0 orphan=0
+[scan] disk=11 admit=0 existing=11 more=0 orphan=0
+[scan] disk=8 admit=0 existing=8 more=0 orphan=0
+[scan] disk=5 admit=0 existing=5 more=0 orphan=0
+[scan] disk=3 admit=0 existing=3 more=0 orphan=0
+[service] capture exit=0 last_completed=315
+[scan] disk=0 admit=0 existing=0 more=0 orphan=0
+[service] last sample=316 opened=0 sealed=0 seal_ns=0 preview_stop_ns=0 encoder_failures=0 return_failures=0
+[service] peak=32 delivered=33 retries=0 errors=0 scans=15 failed=0
+PASS real consumer 33 complete, last from prepared, no recorder TERM
+cc -O1 -g -Wall -Wextra -Werror -pthread -DENTRANCE_NEXT \
+	tests/unit/test_rtsp_clients.c src/preview/rtsp_policy.c -Wl,--wrap=send -o build/host-next/test_rtsp_clients
+ffmpeg -nostdin -loglevel error -y -f lavfi -i testsrc2=size=1280x720:rate=15 \
+	-frames:v 1 -c:v libx264 -preset ultrafast -qp 16 -f h264 build/host-next/sample.h264
+timeout 25 build/host-next/test_rtsp_clients build/host-next/sample.h264 build/host-next/decoded.frames
+>>> RTSP 监听 :44423 (多客户端, 上限 2)
+rtsp: SO_SNDBUF=425984 (请求 524288, wmem_max 封顶)
+rtsp: 客户端接入(槽 0)
+rtsp c0: 客户端开始播放(从 tag 0 起)
+rtsp: SO_SNDBUF=425984 (请求 524288, wmem_max 封顶)
+rtsp: 客户端接入(槽 1)
+rtsp c1: 客户端开始播放(从 tag 1 起)
+rtsp c0: 发送判死(why=stall errno=11), 断开
+rtsp c0: 连接关闭
+rtsp c1: 连接关闭
+PASS clients=2 decoded=90 frame_bytes=67562 peak_bytes=2026860 ticks=3000
+g++ -std=c++17 -O1 -g -Wall -Werror -ffunction-sections -fdata-sections -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -Wextra tests/unit/test_detector.cpp src/detect/yolo.cpp src/detect/rga_preprocess.cpp src/detect/rknn_session.cpp -o build/host-next/test_detector
+build/host-next/test_detector
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+PASS 28 malformed attr/buffer cases, no stale hit, exact input sync counts
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+PASS wrong or missing observation model digest fails before SDK init
+PASS SDK/NC8 x full/sampled 31 jobs each, 56 SDK faults, 11 layout/memory faults, 11 cleanup faults
+PASS copy/shared/worker/pipeline: 94 injected failures, 56 scales, 29/29 releases, no live resources
+timeout 60 build/host-next/test_supervisor build/host-next/test_service doubles
+PASS stale, instance, length, fd4 CLOEXEC, saturation latest
+fixture=/tmp/supervisor-9djIAU
+g++ -O2 -std=c++17 -Wall -Wextra -Werror -pthread -DENTRANCE_NEXT -DENTRANCE_TEST_CRASH tests/integration/test_journal.cpp src/service/backlog.cpp build/host-next/test-commit.o build/host-next/volume.o build/host-next/journal.o -o build/host-next/test_journal
+[service] start pid=1926591 recorder=1926592 instance=8081886831219535
+[service] detector instance=8081886831219535 ns=514373500601045 generation=1 health=2 received=1 accepted=0
+[scan] disk=40 admit=32 existing=0 more=1 orphan=0
+[scan] disk=37 admit=1 existing=30 more=1 orphan=0
+[scan] disk=37 admit=1 existing=30 more=1 orphan=0
+[scan] disk=36 admit=1 existing=30 more=1 orphan=0
+[service] detector instance=8081886831219535 ns=514373768431310 generation=1 health=1 received=7 accepted=1
+[scan] disk=34 admit=1 existing=30 more=1 orphan=0
+[scan] disk=33 admit=1 existing=30 more=1 orphan=0
+[scan] disk=32 admit=1 existing=30 more=1 orphan=0
+[scan] disk=32 admit=1 existing=30 more=1 orphan=0
+[scan] disk=30 admit=1 existing=30 more=0 orphan=0
+[scan] disk=8 admit=0 existing=8 more=0 orphan=0
+[scan] disk=0 admit=0 existing=0 more=0 orphan=0
+[service] capture exit=0 last_completed=67
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-001 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-002 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-003 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-004 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-005 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-006 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-007 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-008 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-009 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-010 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-011 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-012 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-013 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-014 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-015 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-016 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-017 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-018 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-019 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-020 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-021 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-022 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-023 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-024 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-025 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-026 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-027 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-028 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-029 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-030 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-031 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-032 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-033 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-034 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-035 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-036 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-037 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-038 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-039 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/load" stem=event-040 invalid_receipt missing JSON field: schema
+[audit] invalid_receipts=40 invalid_media=0 failed_receipts=0
+[service] last sample=68 opened=0 sealed=0 seal_ns=0 preview_stop_ns=0 encoder_failures=0 return_failures=0
+[service] peak=32 delivered=40 retries=0 errors=0 scans=12 failed=0
+PASS 40 jobs including disk overflow without recorder TERM
+[service] start pid=1926665 recorder=1926666 instance=8081254302835738
+[service] detector instance=8081254302835738 ns=514376626967691 generation=1 health=2 received=1 accepted=0
+[service] capture exit=0 last_completed=1
+[scan] disk=1 admit=1 existing=0 more=0 orphan=0
+[delivery] retry=1 key=event-001 ns=514377212405608
+[audit] "/tmp/supervisor-9djIAU/transient" stem=event-001 invalid_receipt missing JSON field: schema
+[audit] invalid_receipts=1 invalid_media=0 failed_receipts=0
+[scan] disk=0 admit=0 existing=0 more=0 orphan=0
+[service] last sample=2 opened=0 sealed=0 seal_ns=0 preview_stop_ns=0 encoder_failures=0 return_failures=0
+[service] peak=1 delivered=1 retries=1 errors=0 scans=2 failed=0
+[service] start pid=1927000 recorder=1927005 instance=8079807699760458
+[service] detector instance=8079807699760458 ns=514377428253139 generation=1 health=2 received=1 accepted=0
+[service] capture exit=0 last_completed=1
+[scan] disk=1 admit=1 existing=0 more=0 orphan=0
+[delivery] hold key=event-001 code=1
+[scan] bytes=0 conflicts=1 admission_block=0
+[service] last sample=2 opened=0 sealed=0 seal_ns=0 preview_stop_ns=0 encoder_failures=0 return_failures=0
+[service] peak=1 delivered=0 retries=0 errors=1 scans=3 failed=1
+[service] cannot publish producer.pid
+[service] last sample=0 opened=0 sealed=0 seal_ns=0 preview_stop_ns=0 encoder_failures=0 return_failures=0
+[service] peak=0 delivered=0 retries=0 errors=0 scans=0 failed=1
+PASS temporary retry, permanent hold survives restart
+[service] start pid=1927783 recorder=1927790 instance=8085482606445424
+[service] detector instance=8085482606445424 ns=514378682910583 generation=1 health=2 received=1 accepted=0
+[scan] disk=1 admit=1 existing=0 more=0 orphan=0
+[service] detector instance=8085482606445424 ns=514378961769822 generation=1 health=1 received=7 accepted=1
+[delivery] timeout group=1927849
+[delivery] retry=1 key=event-001 ns=514380643741476
+[scan] disk=0 admit=0 existing=0 more=0 orphan=0
+[service] capture exit=0 last_completed=62
+[audit] "/tmp/supervisor-9djIAU/timeout" stem=event-001 invalid_receipt missing JSON field: schema
+[audit] invalid_receipts=1 invalid_media=0 failed_receipts=0
+[service] last sample=63 opened=0 sealed=0 seal_ns=0 preview_stop_ns=0 encoder_failures=0 return_failures=0
+[service] peak=1 delivered=1 retries=1 errors=0 scans=5 failed=0
+PASS timeout reaped delivery group before retry
+[service] start pid=1928829 recorder=1928830 instance=8089857841763344
+[service] detector instance=8089857841763344 ns=514381641535682 generation=1 health=2 received=1 accepted=0
+[service] detector instance=8089857841763344 ns=514381913037652 generation=1 health=1 received=7 accepted=1
+[service] writer admission=2 ns=514382184811238
+[service] writer admission=0 ns=514382735322982
+[service] capture exit=0 last_completed=39
+[service] last sample=40 opened=0 sealed=0 seal_ns=0 preview_stop_ns=0 encoder_failures=0 return_failures=0
+[service] peak=0 delivered=0 retries=0 errors=0 scans=3 failed=0
+[service] start pid=1928860 recorder=1928861 instance=8089417340905229
+[service] detector instance=8089417340905229 ns=514383522495225 generation=1 health=2 received=1 accepted=0
+[scan] bytes=1074790400 conflicts=0 admission_block=1
+[scan] disk=1 admit=1 existing=0 more=0 orphan=0
+[service] detector instance=8089417340905229 ns=514383794861110 generation=1 health=1 received=7 accepted=1
+[scan] bytes=0 conflicts=0 admission_block=0
+[scan] disk=0 admit=0 existing=0 more=0 orphan=0
+[service] capture exit=0 last_completed=38
+[audit] "/tmp/supervisor-9djIAU/budget" stem=event-001 invalid_receipt missing JSON field: schema
+[audit] invalid_receipts=1 invalid_media=0 failed_receipts=0
+[service] last sample=39 opened=0 sealed=0 seal_ns=0 preview_stop_ns=0 encoder_failures=0 return_failures=0
+[service] peak=1 delivered=1 retries=0 errors=0 scans=3 failed=0
+PASS backlog byte limit paused new segments then resumed
+[service] start pid=1928866 recorder=1928867 instance=8089616771372622
+[service] detector instance=8089616771372622 ns=514385384541561 generation=1 health=2 received=1 accepted=0
+[service] detector instance=8089616771372622 ns=514385668440968 generation=1 health=1 received=7 accepted=1
+[service] progress timeout instance=8089616771372622 ns=514386022756331 phase=2 completed=1 epoch=1
+[service] capture exit=0 last_completed=1
+[service] last sample=15 opened=0 sealed=0 seal_ns=0 preview_stop_ns=0 encoder_failures=0 return_failures=0
+[service] peak=0 delivered=0 retries=0 errors=0 scans=2 failed=1
+ffmpeg -nostdin -loglevel error -y -f lavfi -i testsrc2=size=192x128:rate=25 -frames:v 1 -c:v libx264 -preset ultrafast -f h264 build/host-next/tiny.h264
+timeout 180 build/host-next/test_journal build/host-next/delivery-crash build/host-next/retention-crash build/host-next/tiny.h264
+PASS repeated snapshots cannot refresh completion, writer resumes
+[service] start pid=1928870 recorder=1928871 instance=8089600392040377
+[service] detector instance=8089600392040377 ns=514386185121135 generation=1 health=2 received=1 accepted=0
+[service] capture exit=0 last_completed=1
+[scan] disk=2 admit=2 existing=0 more=0 orphan=0
+[audit] "/tmp/supervisor-9djIAU/recordings/run-00000001" stem=event-001 invalid_receipt missing JSON field: schema
+[audit] "/tmp/supervisor-9djIAU/recordings/run-00000001" stem=event-002 invalid_receipt missing JSON field: schema
+[audit] invalid_receipts=2 invalid_media=0 failed_receipts=0
+[scan] disk=0 admit=0 existing=0 more=0 orphan=0
+[service] last sample=2 opened=0 sealed=0 seal_ns=0 preview_stop_ns=0 encoder_failures=0 return_failures=0
+[service] peak=2 delivered=2 retries=0 errors=0 scans=2 failed=0
+PASS inactive orphan group bytes=22867
+PASS managed restart found previous enrolled run
+PASS v4 managed audit and unchanged v1/v2/v3 readers
+PASS v1 prefix and v2 matched result ages via supervisor JSON
+PASS status version, length, pid, unread client, JSON progress and exit
+[service] candidate already owns capture
+[service] last sample=0 opened=0 sealed=0 seal_ns=0 preview_stop_ns=0 encoder_failures=0 return_failures=0
+[service] peak=0 delivered=0 retries=0 errors=0 scans=0 failed=1
+PASS duplicate rejected, SIGTERM drained in-flight delivery
+[service] start pid=1928986 recorder=1928987 instance=8088898298278479
+[service] progress timeout instance=8088898298278479 ns=514389967027675 phase=0 completed=0 epoch=0
+[service] recorder not released
+[service] last sample=0 opened=0 sealed=0 seal_ns=0 preview_stop_ns=0 encoder_failures=0 return_failures=0
+[service] needs maintenance, no restart. groups=1928987,-1,-1,-1
+[service] peak=0 delivered=0 retries=0 errors=0 scans=2 failed=1
+PASS receipt audit, failed, damaged, digest, packet count, closed copies, locks and retirement
+PASS recovery empty
+PASS recovery held
+PASS recovery archived-empty
+PASS recovery archived-hold
+PASS recovery missing-raw
+PASS recovery missing-output
+PASS recovery wrong-hash
+PASS recovery bad-receipt
+PASS recovery retiring
+PASS recovery busy
+PASS recovery archive-collision
+PASS recovery foreign-hold
+fixture="/tmp/journal-check-DIZQPu"
+[service] needs maintenance, launch blocked
+[service] last sample=0 opened=0 sealed=0 seal_ns=0 preview_stop_ns=0 encoder_failures=0 return_failures=0
+[service] peak=0 delivered=0 retries=0 errors=0 scans=0 failed=1
+PASS unreleased recorder prevents new instance
+g++ -std=c++17 -O1 -g -Wall -Werror -ffunction-sections -fdata-sections -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -Wextra -c src/capture/device.cpp -o build/host-next/capture_device.o
+PASS raw raw-files
+cc -O1 -g -Wall -Werror -ffunction-sections -fdata-sections -pthread \
+	-DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -DENTRANCE_NEXT tests/unit/test_capture_wait.c src/health/progress_guard.c src/event/preroll.c src/event/policy.c src/capture/frame.c src/capture/session.c src/encode/mpp_session.c build/host-next/capture_device.o -lstdc++ \
+	-Wl,--gc-sections,--wrap=clock_gettime,--wrap=poll,--wrap=ioctl -lm -o build/host-next/test_capture_wait
+PASS raw prepared
+build/host-next/test_capture_wait
+case=0 ms=3000 polls=15 dq=0 result=2
+case=0 ms=1000 polls=5 dq=0 result=2
+case=1 ms=1000 polls=59 dq=0 result=2
+case=2 ms=3000 polls=177 dq=0 result=2
+case=3 ms=1000 polls=59 dq=58 result=2
+case=4 ms=17 polls=1 dq=0 result=2
+case=5 ms=17 polls=1 dq=1 result=1
+case=6 ms=17 polls=1 dq=0 result=3
+>>> 恢复 第 1/1 次: 重开设备 成功
+>>> 恢复 第 1/1 次: 重开设备 失败
+>>> 恢复 第 1/1 次: 重开设备 成功
+>>> 恢复 第 1/1 次: 重开设备 成功
+PASS wait / stop / budget / QBUF / IDR / stride / preroll
+PASS 100 mmap sessions, 800 initial queues, 800 returns, 0 extra ioctl, 100 closed fds
+cc -O1 -g -Wall -Werror -ffunction-sections -fdata-sections -pthread \
+	-DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -DENTRANCE_NEXT tests/unit/test_frame_dispatch.c src/recorder/dispatch.c src/capture/frame.c src/capture/session.c src/encode/mpp_session.c src/event/preroll.c \
+	-Wl,--gc-sections -lm -o build/host-next/test_frame_dispatch
+build/host-next/test_frame_dispatch
+PASS reject short input, prepare NV12 1920x1080 stride 2048 pts 900
+case=0 returned=0 qbuf_attempts=0 completed=0 preview=0 history=0
+case=1 returned=0 qbuf_attempts=0 completed=0 preview=0 history=0
+case=2 returned=0 qbuf_attempts=0 completed=0 preview=0 history=0
+case=3 returned=0 qbuf_attempts=0 completed=0 preview=0 history=0
+case=4 returned=0 qbuf_attempts=0 completed=0 preview=0 history=0
+case=5 returned=1 qbuf_attempts=1 completed=0 preview=0 history=0
+case=6 returned=1 qbuf_attempts=1 completed=1 preview=2 history=2
+case=7 returned=0 qbuf_attempts=1 completed=1 preview=2 history=2
+PASS exact MPP input, no premature/double QBUF, failed return drops both packets, copy and shared paths
+cc -O1 -g -Wall -Werror -pthread -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include tests/unit/test_selfpath_worker.c \
+	src/detect/worker.c src/capture/session.c src/capture/frame.c build/host-next/capture_device.o -lstdc++ -o build/host-next/test_selfpath_worker
+PASS raw video
+timeout 15 build/host-next/test_selfpath_worker
+PASS private worker options: 9/10/12 args, SDK/full and NC8/sampled, 4 invalid plans before init
+PASS worker fd3, scale before QBUF before infer, normal=1, offset/scale/QBUF/infer failures=0 packets
+PASS worker stop on peer close, SIGTERM during scale/infer, QBUF and capture teardown, no late result
+PASS drain EAGAIN, fixed parity, 100ms age budget, failed skip QBUF, bad next, bounded at 4 slots
+cc -O1 -g -Wall -Werror -ffunction-sections -fdata-sections -pthread \
+	-DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -DENTRANCE_NEXT tests/unit/test_event_output.c src/storage/volume.c src/event/preroll.c src/event/policy.c src/storage/segment_writer.c src/storage/segment_io.c src/storage/journal.c \
+	-Wl,--gc-sections,--wrap=fdatasync -lm -o build/host-next/test_event_output
+PASS raw index
+g++ -O2 -std=c++17 -Wall -Wextra -Werror -pthread -Itools tests/unit/test_event_json.cpp -o build/host-next/test_event_json
+PASS raw payload-sync
+PASS raw metadata
+build/host-next/test_event_json
+PASS raw sealed
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+>>> 分段 1 (event_id=4, IDR 边界)
+>>> 事件 4 结束(末段索引 1, target_left)
+PASS sync_delay_ms=500 rotate_us=2 append_31_us=19 queued_until_frame=91
+>>> 检测连击开始 streak=1 score=0.900 (阈值 0.45, 需连续 3 帧)
+>>> 检测连击结束 streak=2 (最近命中 0.0s 前)
+>>> 检测连击开始 streak=1 score=0.900 (阈值 0.45, 需连续 3 帧)
+>>> 检测触发 streak=3 score=0.900
+PASS 92 frames, 1 event, 2 segments, no deferred early request, serial gap refused after 60s
+PASS source 0..60 then 60..91, overlap exactly once, original trigger retained
+PASS schema 2 path/reason round trip, two segments, existing .part and racing .json untouched
+ffmpeg -nostdin -loglevel error -y -f lavfi -i testsrc2=size=1280x720:rate=15 \
+	-frames:v 1 -c:v libx264 -preset ultrafast -qp 16 -f h264 build/host-next/event-idr.h264
+build/host-next/test_event_json build/host-next/event-idr.h264
+PASS delivery mp4-temp
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+>>> 分段 1 (event_id=4, IDR 边界)
+>>> 事件 4 结束(末段索引 1, target_left)
+PASS sync_delay_ms=500 rotate_us=10 append_31_us=319 queued_until_frame=91
+>>> 检测连击开始 streak=1 score=0.900 (阈值 0.45, 需连续 3 帧)
+>>> 检测连击结束 streak=2 (最近命中 0.0s 前)
+>>> 检测连击开始 streak=1 score=0.900 (阈值 0.45, 需连续 3 帧)
+>>> 检测触发 streak=3 score=0.900
+PASS 92 frames, 1 event, 2 segments, no deferred early request, serial gap refused after 60s
+PASS event-04 frames=61 complete
+PASS delivery output-intent
+PASS media-only salvage, bad packets rejected, immutable source and copy
+PASS event-04-s1 frames=32 complete
+PASS source 0..60 then 60..91, overlap exactly once, original trigger retained
+PASS schema 2 path/reason round trip, two segments, existing .part and racing .json untouched
+cc -O1 -g -Wall -Werror -ffunction-sections -fdata-sections -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -DENTRANCE_NEXT tests/unit/test_confirmation.c src/storage/volume.c \
+	src/event/preroll.c src/event/policy.c src/storage/segment_writer.c src/storage/segment_io.c src/storage/journal.c src/detect/result_match.c src/detect/acceptance.c src/detect/selfpath.c src/health/side_trace.c \
+	-Wl,--gc-sections,--wrap=clock_gettime -lm -o build/host-next/test_confirmation
+PASS delivery mp4
+for mode in 0 1 2 3 4 5 6 7 8 9 10 11 12; do timeout 10 build/host-next/test_confirmation build/host-next/event-idr.h264 $mode || exit 1; done
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+>>> 检测连击开始 streak=1 score=0.910 (阈值 0.45, 需连续 3 帧)
+>>> 检测触发 streak=3 score=0.910
+>>> 检测连击结束 streak=3 (最近命中 0.0s 前)
+case=0 opened=1 sealed=1 failed=0
+>>> 检测触发 streak=3 score=0.000
+>>> 检测统计 514398s: 命中 4/5 帧 (80%), 峰值 0.000, 输入均值 0.0, streak=3, 最近命中 0.0s 前
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+>>> 检测连击开始 streak=1 score=0.910 (阈值 0.45, 需连续 3 帧)
+>>> 检测触发 streak=3 score=0.910
+>>> 检测连击结束 streak=3 (最近命中 0.0s 前)
+case=1 opened=1 sealed=1 failed=0
+>>> 检测触发 streak=3 score=0.000
+>>> 检测统计 514398s: 命中 4/5 帧 (80%), 峰值 0.000, 输入均值 0.0, streak=3, 最近命中 0.0s 前
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+>>> 检测连击开始 streak=1 score=0.910 (阈值 0.45, 需连续 3 帧)
+>>> 检测触发 streak=3 score=0.910
+>>> 检测连击结束 streak=3 (最近命中 0.0s 前)
+case=2 opened=1 sealed=1 failed=0
+>>> 检测触发 streak=3 score=0.000
+>>> 检测统计 514399s: 命中 4/5 帧 (80%), 峰值 0.000, 输入均值 0.0, streak=3, 最近命中 0.0s 前
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+>>> 检测连击开始 streak=1 score=0.910 (阈值 0.45, 需连续 3 帧)
+>>> 检测触发 streak=3 score=0.910
+>>> 检测连击结束 streak=3 (最近命中 0.0s 前)
+case=3 opened=0 sealed=0 failed=0
+>>> 检测触发 streak=3 score=0.000
+>>> 检测统计 514399s: 命中 4/5 帧 (80%), 峰值 0.000, 输入均值 0.0, streak=3, 最近命中 0.0s 前
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+>>> 检测连击开始 streak=1 score=0.910 (阈值 0.45, 需连续 3 帧)
+>>> 检测触发 streak=3 score=0.910
+>>> 检测连击结束 streak=3 (最近命中 0.0s 前)
+case=4 opened=0 sealed=0 failed=0
+>>> 检测触发 streak=3 score=0.000
+>>> 检测统计 514399s: 命中 4/5 帧 (80%), 峰值 0.000, 输入均值 0.0, streak=3, 最近命中 0.0s 前
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+>>> 检测连击开始 streak=1 score=0.910 (阈值 0.45, 需连续 3 帧)
+>>> 检测触发 streak=3 score=0.910
+case=5 opened=0 sealed=0 failed=0
+>>> 检测触发 streak=3 score=0.000
+>>> 检测统计 514399s: 命中 4/4 帧 (100%), 峰值 0.000, 输入均值 0.0, streak=3, 最近命中 0.0s 前
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+>>> 检测连击开始 streak=1 score=0.910 (阈值 0.45, 需连续 3 帧)
+>>> 检测触发 streak=3 score=0.910
+case=6 opened=0 sealed=0 failed=0
+>>> 检测触发 streak=3 score=0.000
+>>> 检测统计 514399s: 命中 4/4 帧 (100%), 峰值 0.000, 输入均值 0.0, streak=3, 最近命中 0.0s 前
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+>>> 检测连击开始 streak=1 score=0.910 (阈值 0.45, 需连续 3 帧)
+>>> 检测触发 streak=3 score=0.910
+case=7 opened=0 sealed=0 failed=0
+>>> 检测触发 streak=3 score=0.000
+>>> 检测统计 514399s: 命中 4/5 帧 (80%), 峰值 0.000, 输入均值 0.0, streak=3, 最近命中 0.0s 前
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+>>> 检测连击开始 streak=1 score=0.910 (阈值 0.45, 需连续 3 帧)
+>>> 检测触发 streak=3 score=0.910
+case=8 opened=1 sealed=1 failed=0
+>>> 检测触发 streak=3 score=0.000
+>>> 检测统计 514399s: 命中 5/5 帧 (100%), 峰值 0.000, 输入均值 0.0, streak=3, 最近命中 0.0s 前
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+>>> 检测连击开始 streak=1 score=0.910 (阈值 0.45, 需连续 3 帧)
+>>> 检测触发 streak=3 score=0.910
+>>> 检测连击结束 streak=3 (最近命中 0.0s 前)
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+case=9 opened=0 sealed=0 failed=0
+>>> 检测触发 streak=3 score=0.000
+>>> 检测统计 514399s: 命中 4/5 帧 (80%), 峰值 0.000, 输入均值 0.0, streak=3, 最近命中 0.0s 前
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+PASS observed mode=latest15 output=nc8 accepted=4 samples=1 selected=4 confirmations=1 business_hits=0 opens=0
+case=10 opened=0 sealed=0 failed=0
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+PASS observed mode=latest output=nc8 accepted=7 samples=1 selected=4 confirmations=1 business_hits=0 opens=0
+case=11 opened=0 sealed=0 failed=0
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+PASS observed mode=latest15 output=sdk accepted=4 samples=4 selected=4 confirmations=1 business_hits=0 opens=0
+case=12 opened=0 sealed=0 failed=0
+PASS delivery receipt-temp
+PASS delivery complete
+PASS delivery clear-raw
+PASS delivery clean
+PASS protect raw-hash
+PASS protect output-hash
+PASS protect collision
+PASS protect unknown-schema
+PASS protect linked
+PASS protect unproven
+PASS manual retry preserves history
+PASS invalid bitstream produces failed receipt without auto retry
+PASS keep, unknown, hardlink, symlink, hash, failed, unproven retiring, pending, lease
+PASS retire retire-proof
+PASS retire retiring
+PASS retire .json
+PASS retire .h264
+PASS retire .mp4
+PASS retire .packets.csv
+PASS 14 commit interruptions, 6 conflicts, 6 reclaim interruptions, repeat repair
+BASE_REGRESSIONS_OK
+mkdir -p build/entrance-next
+mkdir -p build/entrance-next/config
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-g++ -O2 -Wall -Wextra -std=c++17 -pthread -DENTRANCE_NEXT -o build/entrance-next/camera_demo tools/camera_demo.cpp
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-g++ -O2 -Wall -Wextra -std=c++17 -pthread -DENTRANCE_NEXT -o build/entrance-next/resolve_camera tools/resolve_camera.cpp
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-gcc -O2 -Wall -pthread -c -o build/entrance-next/volume.o src/storage/volume.c
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-gcc -O2 -Wall -pthread -c -o build/entrance-next/journal.o src/storage/journal.c
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-gcc -O2 -Wall -pthread -c -o build/entrance-next/channel.o src/health/channel.c
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-g++ -O2 -Wall -Wextra -std=c++17 -pthread -DENTRANCE_NEXT -o build/entrance-next/camera_delivery tools/camera_delivery.cpp build/entrance-next/volume.o build/entrance-next/journal.o src/service/reconcile.cpp
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-g++ -O2 -Wall -Wextra -std=c++17 -pthread -DENTRANCE_NEXT -o build/entrance-next/camera_retention tools/camera_retention.cpp build/entrance-next/volume.o build/entrance-next/journal.o
+mkdir -p build/entrance-next/obj/src/recorder
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-gcc -O2 -Wall -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -DENTRANCE_NEXT -c src/recorder/evrec.c -o build/entrance-next/obj/src/recorder/evrec.o
+mkdir -p build/entrance-next/obj/src/recorder
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-gcc -O2 -Wall -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -DENTRANCE_NEXT -c src/recorder/dispatch.c -o build/entrance-next/obj/src/recorder/dispatch.o
+mkdir -p build/entrance-next/obj/src/preview
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-gcc -O2 -Wall -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -DENTRANCE_NEXT -c src/preview/rtsp_hub.c -o build/entrance-next/obj/src/preview/rtsp_hub.o
+mkdir -p build/entrance-next/obj/src/health
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-gcc -O2 -Wall -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -DENTRANCE_NEXT -c src/health/progress_guard.c -o build/entrance-next/obj/src/health/progress_guard.o
+mkdir -p build/entrance-next/obj/src/health
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-gcc -O2 -Wall -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -DENTRANCE_NEXT -c src/health/channel.c -o build/entrance-next/obj/src/health/channel.o
+mkdir -p build/entrance-next/obj/src/preview
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-gcc -O2 -Wall -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -DENTRANCE_NEXT -c src/preview/rtsp_policy.c -o build/entrance-next/obj/src/preview/rtsp_policy.o
+mkdir -p build/entrance-next/obj/src/storage
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-gcc -O2 -Wall -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -DENTRANCE_NEXT -c src/storage/volume.c -o build/entrance-next/obj/src/storage/volume.o
+mkdir -p build/entrance-next/obj/src/event
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-gcc -O2 -Wall -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -DENTRANCE_NEXT -c src/event/preroll.c -o build/entrance-next/obj/src/event/preroll.o
+mkdir -p build/entrance-next/obj/src/event
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-gcc -O2 -Wall -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -DENTRANCE_NEXT -c src/event/policy.c -o build/entrance-next/obj/src/event/policy.o
+mkdir -p build/entrance-next/obj/src/capture
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-gcc -O2 -Wall -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -DENTRANCE_NEXT -c src/capture/frame.c -o build/entrance-next/obj/src/capture/frame.o
+mkdir -p build/entrance-next/obj/src/capture
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-gcc -O2 -Wall -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -DENTRANCE_NEXT -c src/capture/session.c -o build/entrance-next/obj/src/capture/session.o
+mkdir -p build/entrance-next/obj/src/encode
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-gcc -O2 -Wall -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -DENTRANCE_NEXT -c src/encode/mpp_session.c -o build/entrance-next/obj/src/encode/mpp_session.o
+mkdir -p build/entrance-next/obj/src/detect
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-gcc -O2 -Wall -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -DENTRANCE_NEXT -c src/detect/result_match.c -o build/entrance-next/obj/src/detect/result_match.o
+mkdir -p build/entrance-next/obj/src/detect
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-gcc -O2 -Wall -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -DENTRANCE_NEXT -c src/detect/acceptance.c -o build/entrance-next/obj/src/detect/acceptance.o
+mkdir -p build/entrance-next/obj/src/detect
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-gcc -O2 -Wall -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -DENTRANCE_NEXT -c src/detect/selfpath.c -o build/entrance-next/obj/src/detect/selfpath.o
+mkdir -p build/entrance-next/obj/src/health
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-gcc -O2 -Wall -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -DENTRANCE_NEXT -c src/health/side_trace.c -o build/entrance-next/obj/src/health/side_trace.o
+mkdir -p build/entrance-next/obj/src/detect
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-gcc -O2 -Wall -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -DENTRANCE_NEXT -c src/detect/worker.c -o build/entrance-next/obj/src/detect/worker.o
+mkdir -p build/entrance-next/obj/src/storage
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-gcc -O2 -Wall -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -DENTRANCE_NEXT -c src/storage/segment_writer.c -o build/entrance-next/obj/src/storage/segment_writer.o
+mkdir -p build/entrance-next/obj/src/storage
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-gcc -O2 -Wall -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -DENTRANCE_NEXT -c src/storage/segment_io.c -o build/entrance-next/obj/src/storage/segment_io.o
+mkdir -p build/entrance-next/obj/src/storage
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-gcc -O2 -Wall -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -DENTRANCE_NEXT -c src/storage/journal.c -o build/entrance-next/obj/src/storage/journal.o
+mkdir -p build/entrance-next/obj/src/recorder
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-g++ -O2 -Wall -Wextra -std=c++17 -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -DENTRANCE_NEXT -c src/recorder/main.cpp -o build/entrance-next/obj/src/recorder/main.o
+mkdir -p build/entrance-next/obj/src/capture
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-g++ -O2 -Wall -Wextra -std=c++17 -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -DENTRANCE_NEXT -c src/capture/device.cpp -o build/entrance-next/obj/src/capture/device.o
+mkdir -p build/entrance-next/obj/src/encode
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-g++ -O2 -Wall -Wextra -std=c++17 -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -DENTRANCE_NEXT -c src/encode/setup.cpp -o build/entrance-next/obj/src/encode/setup.o
+mkdir -p build/entrance-next/obj/src/detect
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-g++ -O2 -Wall -Wextra -std=c++17 -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -DENTRANCE_NEXT -c src/detect/yolo.cpp -o build/entrance-next/obj/src/detect/yolo.o
+mkdir -p build/entrance-next/obj/src/detect
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-g++ -O2 -Wall -Wextra -std=c++17 -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -DENTRANCE_NEXT -c src/detect/rga_preprocess.cpp -o build/entrance-next/obj/src/detect/rga_preprocess.o
+mkdir -p build/entrance-next/obj/src/detect
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-g++ -O2 -Wall -Wextra -std=c++17 -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -DENTRANCE_NEXT -c src/detect/rknn_session.cpp -o build/entrance-next/obj/src/detect/rknn_session.o
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-g++ -O2 -Wall -Wextra -std=c++17 -o build/entrance-next/rkcammon tools/rkcammon.cpp
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-g++ -O2 -Wall -Wextra -std=c++17 -pthread -o build/entrance-next/camera_ready tools/camera_ready.cpp
+cp --remove-destination config/final-demo.env build/entrance-next/config/final-demo.env
+cp --remove-destination config/imx415-isp.env build/entrance-next/config/imx415-isp.env
+cp --remove-destination config/imx415-isp-30.env build/entrance-next/config/imx415-isp-30.env
+cp --remove-destination config/ov8858-isp.env build/entrance-next/config/ov8858-isp.env
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-g++ -O2 -Wall -Wextra -std=c++17 -pthread -DENTRANCE_NEXT -o build/entrance-next/camera_service tools/camera_service.cpp build/entrance-next/volume.o build/entrance-next/journal.o build/entrance-next/channel.o src/service/supervisor.cpp src/service/backlog.cpp
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-g++ -O2 -Wall -Wextra -std=c++17 -pthread  -L$DEPS/lib -Wl,-rpath-link,$DEPS/lib/aarch64-linux-gnu -o build/entrance-next/evrec build/entrance-next/obj/src/recorder/evrec.o build/entrance-next/obj/src/recorder/dispatch.o build/entrance-next/obj/src/preview/rtsp_hub.o build/entrance-next/obj/src/health/progress_guard.o build/entrance-next/obj/src/health/channel.o build/entrance-next/obj/src/preview/rtsp_policy.o build/entrance-next/obj/src/storage/volume.o build/entrance-next/obj/src/event/preroll.o build/entrance-next/obj/src/event/policy.o build/entrance-next/obj/src/capture/frame.o build/entrance-next/obj/src/capture/session.o build/entrance-next/obj/src/encode/mpp_session.o build/entrance-next/obj/src/detect/result_match.o build/entrance-next/obj/src/detect/acceptance.o build/entrance-next/obj/src/detect/selfpath.o build/entrance-next/obj/src/health/side_trace.o build/entrance-next/obj/src/detect/worker.o build/entrance-next/obj/src/storage/segment_writer.o build/entrance-next/obj/src/storage/segment_io.o build/entrance-next/obj/src/storage/journal.o build/entrance-next/obj/src/recorder/main.o build/entrance-next/obj/src/capture/device.o build/entrance-next/obj/src/encode/setup.o build/entrance-next/obj/src/detect/yolo.o build/entrance-next/obj/src/detect/rga_preprocess.o build/entrance-next/obj/src/detect/rknn_session.o -lrockchip_mpp -lrga -lrknnrt -lm
+sha256sum config/final-demo.env config/imx415-isp.env config/imx415-isp-30.env config/ov8858-isp.env > build/entrance-next/config.sha256
+cd build/entrance-next && sha256sum -c config.sha256
+config/final-demo.env: OK
+config/imx415-isp.env: OK
+config/imx415-isp-30.env: OK
+config/ov8858-isp.env: OK
+cd build/entrance-next && sha256sum camera_demo resolve_camera camera_service camera_delivery camera_retention evrec rkcammon camera_ready config/final-demo.env config/imx415-isp.env config/imx415-isp-30.env config/ov8858-isp.env > SHA256SUMS
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-gcc --version > build/entrance-next/build.txt
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-g++ --version >> build/entrance-next/build.txt
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-gcc -print-sysroot >> build/entrance-next/build.txt
+cd build/entrance-next && readelf -h -d camera_demo resolve_camera camera_service camera_delivery camera_retention evrec rkcammon camera_ready >> build.txt
+camera_demo: OK
+resolve_camera: OK
+camera_service: OK
+camera_delivery: OK
+camera_retention: OK
+evrec: OK
+rkcammon: OK
+camera_ready: OK
+config/final-demo.env: OK
+config/imx415-isp.env: OK
+config/imx415-isp-30.env: OK
+config/ov8858-isp.env: OK
+ed7831ca85dab5e20fc14fe2b9709b0d7fddc5acc2e784ad8c25bc78a560330c  camera_demo
+10d86b783b53abbe617d28d29e7069e5fdace011c4a6e5451c843b1a4054540c  resolve_camera
+bcddf4398690e3ac54893a088a5e2fe8932c3ba166f98f7880d0c3e841497dd6  camera_service
+fc0bd8bea906bd79dd69fced1444a766eb9945bca34784549bfc2f697bf7f633  camera_delivery
+a114bbb5a0696d98c80eef821b64b623c026b816a44a4cd558eba2ead7540913  camera_retention
+2fb3b39435b5293ba66a16e4be62a6e50541af4bfc3b71ac26b6589e811deab0  evrec
+67a8cf553e3ceec3b23a0212a5cb0dbcd277f61bca7e65941ece2b8e13031b32  rkcammon
+b29096d4b3ac3aa31ca198f584679e4871f95cde57612c6fb6d30f96cd366d2b  camera_ready
+3e2862fd124c6db25fc132c9314682a46248165ef14f5865ec1cc155856e866d  config/final-demo.env
+ef48bc3b999a7eacfb3b20c46a7e522ac4c5d1c709edc787ef21cd97ff7c938f  config/imx415-isp.env
+49778b69eb37dc9c77cdef2d92ae73b06c9081e87e4dd62c0ddcd99fd567d4ec  config/imx415-isp-30.env
+8475e56d262c644344726964f75fb45526ece42ce094791af470e99253c5ebc4  config/ov8858-isp.env
+BASE_ARM_OK
+help: rc=0 ['            evict=被环逐出(被动丢), skip=等 IDR 主动跳帧, dead=发送判死']
+bad-private-count: rc=1 []
+observe-only: rc=1 ['observation requires --selfpath-observe, contiguous and latest15 or latest']
+noncontiguous: rc=1 ['observation requires --selfpath-observe, contiguous and latest15 or latest']
+explicit-fifo: rc=1 ['observation requires --selfpath-observe, contiguous and latest15 or latest']
+age-policy: rc=1 ['observation requires --selfpath-observe, contiguous and latest15 or latest']
+double-observe: rc=1 ['duplicate observation option']
+manual: rc=1 ['pipeline requires detect, NPU dmabuf, every=1 and no manual trigger']
+every-two: rc=1 ['pipeline requires detect, NPU dmabuf, every=1 and no manual trigger']
+two-slots: rc=1 []
+output-missing: rc=1 ['--selfpath-output 缺少参数值']
+output-invalid: rc=1 ['invalid or duplicate selfpath output']
+output-twice: rc=1 ['invalid or duplicate selfpath output']
+sdk-recording: rc=1 ['observation requires --selfpath-observe, contiguous and latest15 or latest']
+nc8-recording: rc=1 ['observation requires --selfpath-observe, contiguous and latest15 or latest']
+mean-missing: rc=1 ['--selfpath-mean 缺少参数值']
+mean-invalid: rc=1 ['invalid or duplicate selfpath mean']
+mean-twice: rc=1 ['invalid or duplicate selfpath mean']
+full-recording: rc=1 ['observation requires --selfpath-observe, contiguous and latest15 or latest']
+sampled-recording: rc=1 ['observation requires --selfpath-observe, contiguous and latest15 or latest']
+policy=latest output=sdk mean=full recording=disabled: rc=1 ['observation model missing or digest mismatch']
+policy=latest output=sdk mean=sampled recording=disabled: rc=1 ['observation model missing or digest mismatch']
+policy=latest output=nc8 mean=full recording=disabled: rc=1 ['observation model missing or digest mismatch']
+policy=latest output=nc8 mean=sampled recording=disabled: rc=1 ['observation model missing or digest mismatch']
+policy=latest15 output=sdk mean=full recording=disabled: rc=1 ['observation model missing or digest mismatch']
+policy=latest15 output=sdk mean=sampled recording=disabled: rc=1 ['observation model missing or digest mismatch']
+policy=latest15 output=nc8 mean=full recording=disabled: rc=1 ['observation model missing or digest mismatch']
+policy=latest15 output=nc8 mean=sampled recording=disabled: rc=1 ['observation model missing or digest mismatch']
+reference: rc=1 ['observation model missing or digest mismatch']
+duplicate-policy: rc=1 ['duplicate selfpath policy']
+duplicate-device: rc=1 ['duplicate selfpath device']
+empty-device: rc=1 ['observation requires --selfpath-observe, contiguous and latest15 or latest']
+PASS observation CLI, no camera or output files
+  Machine:                           AArch64
+PASS fixed-phase shadow: intervening negatives, wrap, missing phase, expiry, reset and identity
+PASS pure inference policy: budget, parity, defer, diagnostics, rejected chain and consume once
+  Machine:                           AArch64
+PASS acceptance clock: same-tick drain, epoch, generation, reset, invalid clocks and idle interval
+PASS default, 8 observation combinations, invalid plans, sampling schedule, absent vs black
+  Machine:                           AArch64
+PASS layouts cases=70 ordered_boxes=14871 rejected=111, peak, tie, padding, person and cap
+  Machine:                           AArch64
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+PASS 28 malformed attr/buffer cases, no stale hit, exact input sync counts
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+PASS wrong or missing observation model digest fails before SDK init
+PASS SDK/NC8 x full/sampled 31 jobs each, 56 SDK faults, 11 layout/memory faults, 11 cleanup faults
+PASS copy/shared/worker/pipeline: 94 injected failures, 56 scales, 29/29 releases, no live resources
+  Machine:                           AArch64
+PASS legacy vs standalone: 20 cases, 510 boxes, exact class/coordinates/scores/peak; short and NaN rejected
+31df4582b1a4e3984a82834e6187ebaf734968da8f2d3d5beca92d38b9b035e3  arm-check/accept
+9bf63e66be15a6c58c8a46bdabafde99fd4373aaa260da5189dc7b30d8335f5d  arm-check/plan
+20de451714901de70fe57ad0052a3a8e0dab7021ac5bdb22b9398b5991b94769  arm-check/layout
+0f37591424dd06dce8c3f9a4c9528030d8ede2f2402f014b4bb12c65f7fe46ed  arm-check/detector
+c68d8ce7105d497dcf6cc4cb204335c98079d41138e7f1fddb89f0f09b7ffb53  arm-check/historical
+0120b275b57ebe6d489125fba5c624b8f6b93ef1e929a122820eda9122d919df  arm-check/replay
+ARM_CHECK_PASS
+make: 'build/host-next/replay_results' is up to date.
+{
+  "full_segments": {
+    "DB1": {
+      "accepted": 3436,
+      "main": 3487,
+      "restarts": 1,
+      "skipped": 46
+    },
+    "DB2": {
+      "accepted": 3460,
+      "main": 3489,
+      "restarts": 1,
+      "skipped": 23
+    },
+    "DF1": {
+      "accepted": 3482,
+      "main": 3487,
+      "restarts": 1,
+      "skipped": 0
+    },
+    "DF2": {
+      "accepted": 3482,
+      "main": 3487,
+      "restarts": 1,
+      "skipped": 0
+    },
+    "SB1": {
+      "accepted": 3481,
+      "main": 3487,
+      "restarts": 1,
+      "skipped": 2
+    },
+    "SB2": {
+      "accepted": 3481,
+      "main": 3488,
+      "restarts": 1,
+      "skipped": 2
+    },
+    "SB3": {
+      "accepted": 3480,
+      "main": 3488,
+      "restarts": 1,
+      "skipped": 3
+    },
+    "SB4": {
+      "accepted": 3477,
+      "main": 3488,
+      "restarts": 1,
+      "skipped": 6
+    },
+    "SF1": {
+      "accepted": 3483,
+      "main": 3487,
+      "restarts": 1,
+      "skipped": 0
+    },
+    "SF2": {
+      "accepted": 3483,
+      "main": 3487,
+      "restarts": 1,
+      "skipped": 0
+    },
+    "SF3": {
+      "accepted": 3483,
+      "main": 3487,
+      "restarts": 1,
+      "skipped": 0
+    },
+    "SF4": {
+      "accepted": 3483,
+      "main": 3487,
+      "restarts": 1,
+      "skipped": 0
+    }
+  },
+  "historical_decisions": {
+    "clock": "synthetic",
+    "hits": [
+      292,
+      294,
+      296,
+      298,
+      300
+    ],
+    "samples": 46,
+    "three_hits": [
+      296
+    ]
+  },
+  "s12_manifest": "bb28d8d91c31130a07c04e0c13c0351426236b6468d9e8840e7d755402cd7598",
+  "totals": {
+    "accepted": 41711,
+    "main": 41849,
+    "restarts": 12,
+    "skipped": 82
+  }
+}
+PASS_REVISION_r02
+{
+  "full_phase_fixture": {
+    "all_result_max_streak": 1,
+    "clock": "synthetic",
+    "inserted_negatives": 45,
+    "phase_confirmation": 296,
+    "selected": 46
+  },
+  "full_segments": {
+    "DB1": {
+      "accepted": 3481,
+      "main": 3487,
+      "phase_samples": 1741,
+      "rate_windows": 23,
+      "restarts": 1,
+      "skipped": 1
+    },
+    "DB2": {
+      "accepted": 3480,
+      "main": 3487,
+      "phase_samples": 1740,
+      "rate_windows": 23,
+      "restarts": 1,
+      "skipped": 1
+    },
+    "DF1": {
+      "accepted": 3482,
+      "main": 3487,
+      "phase_samples": 1741,
+      "rate_windows": 23,
+      "restarts": 1,
+      "skipped": 0
+    },
+    "DF2": {
+      "accepted": 3482,
+      "main": 3487,
+      "phase_samples": 1741,
+      "rate_windows": 23,
+      "restarts": 1,
+      "skipped": 0
+    },
+    "SB1": {
+      "accepted": 3481,
+      "main": 3487,
+      "phase_samples": 1740,
+      "rate_windows": 23,
+      "restarts": 1,
+      "skipped": 1
+    },
+    "SB2": {
+      "accepted": 3481,
+      "main": 3487,
+      "phase_samples": 1740,
+      "rate_windows": 23,
+      "restarts": 1,
+      "skipped": 1
+    },
+    "SB3": {
+      "accepted": 3482,
+      "main": 3487,
+      "phase_samples": 1741,
+      "rate_windows": 23,
+      "restarts": 1,
+      "skipped": 1
+    },
+    "SB4": {
+      "accepted": 3483,
+      "main": 3488,
+      "phase_samples": 1742,
+      "rate_windows": 23,
+      "restarts": 1,
+      "skipped": 0
+    },
+    "SF1": {
+      "accepted": 3483,
+      "main": 3487,
+      "phase_samples": 1742,
+      "rate_windows": 23,
+      "restarts": 1,
+      "skipped": 0
+    },
+    "SF2": {
+      "accepted": 3483,
+      "main": 3487,
+      "phase_samples": 1742,
+      "rate_windows": 23,
+      "restarts": 1,
+      "skipped": 0
+    },
+    "SF3": {
+      "accepted": 3483,
+      "main": 3487,
+      "phase_samples": 1742,
+      "rate_windows": 23,
+      "restarts": 1,
+      "skipped": 0
+    },
+    "SF4": {
+      "accepted": 3483,
+      "main": 3487,
+      "phase_samples": 1742,
+      "rate_windows": 23,
+      "restarts": 1,
+      "skipped": 0
+    },
+    "XDB": {
+      "accepted": 3439,
+      "main": 3488,
+      "phase_samples": 1718,
+      "rate_windows": 23,
+      "restarts": 1,
+      "skipped": 43
+    },
+    "XSB": {
+      "accepted": 3479,
+      "main": 3488,
+      "phase_samples": 1739,
+      "rate_windows": 23,
+      "restarts": 1,
+      "skipped": 5
+    },
+    "XSF": {
+      "accepted": 3483,
+      "main": 3487,
+      "phase_samples": 1742,
+      "rate_windows": 23,
+      "restarts": 1,
+      "skipped": 0
+    }
+  },
+  "historical_decisions": {
+    "clock": "synthetic",
+    "hits": [
+      292,
+      294,
+      296,
+      298,
+      300
+    ],
+    "samples": 46,
+    "three_hits": [
+      296
+    ]
+  },
+  "s12_manifest": "9664acee0cad403de402f1729bd4be0e9367122209ae6e5f778cefd15dabd670",
+  "totals": {
+    "accepted": 52185,
+    "main": 52308,
+    "phase_samples": 26093,
+    "rate_windows": 345,
+    "restarts": 15,
+    "skipped": 53
+  }
+}
+PASS_REVISION_r03
+    require(sha(data) == digest, 'not the frozen S12 ' + revision + ' manifest')
+ValueError: not the frozen S12 r03 manifest
+    require(sha(data) == digest, 'not the frozen S12 ' + revision + ' manifest')
+ValueError: not the frozen S12 r02 manifest
+PASS_REVISION_GUARDS
+PASS 1920x1080 NV12 padded capacity, invalid geometry/length/clock, slot ownership
+PASS 640x360 NV12 padded capacity, invalid geometry/length/clock, slot ownership
+PASS_EXTRA_ARM
+
+=== candidate2-full.err ===
+selfpath start gen=1 pid=1922765 ns=11000000000
+selfpath health=ok gen=1 pid=1922765 ns=11000000000 epoch=7 driver=10 packet_ns=11000000000 main_ns=11000000000 result=accepted last_rx=11000000000 last_valid=11000000000 accepted=1
+side metrics write failed, logging stopped
+selfpath health=no_valid_result gen=1 pid=1922765 ns=13069000000 epoch=7 driver=48 packet_ns=13068999999 main_ns=13069000000 result=timestamp last_rx=13069000000 last_valid=11035000000 accepted=2
+selfpath health=ok gen=1 pid=1922765 ns=13802000000 epoch=7 driver=63 packet_ns=13802000000 main_ns=13802000000 result=accepted last_rx=13802000000 last_valid=13802000000 accepted=3
+selfpath retire gen=1 pid=1922765 reason=channel ns=16302000000 rx=106 accepted=53 positive=1 generation=0 age=1 order=2 unmatched=0 timestamp=50 clock=0 pending=0
+selfpath exit gen=1 pid=1922765 status=4864 ns=16302000000
+selfpath start gen=2 pid=1922766 ns=16803000000
+selfpath health=ok gen=2 pid=1922766 ns=16803000000 epoch=7 driver=115 packet_ns=16803000000 main_ns=16803000000 result=accepted last_rx=16803000000 last_valid=16803000000 accepted=1
+selfpath health=silent gen=2 pid=1922766 ns=18923000000 epoch=7 driver=119 packet_ns=16923000000 main_ns=16923000000 result=accepted last_rx=16923000000 last_valid=16923000000 accepted=4
+selfpath retire gen=2 pid=1922766 reason=no_messages ns=18923000000 rx=6 accepted=4 positive=4 generation=1 age=1 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+selfpath exit gen=2 pid=1922766 status=15 ns=18923000000
+selfpath start gen=3 pid=1922767 ns=19424000000
+selfpath retire gen=3 pid=1922767 reason=stop ns=19424000000 rx=0 accepted=0 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+selfpath start gen=1 pid=1922768 ns=19424000000
+selfpath health=ok gen=1 pid=1922768 ns=19457000000 epoch=7 driver=4294967295 packet_ns=19457000000 main_ns=19457000000 result=accepted last_rx=19457000000 last_valid=19457000000 accepted=1
+selfpath retire gen=1 pid=1922768 reason=stop ns=20086000000 rx=12 accepted=10 positive=9 generation=1 age=1 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+selfpath start gen=1 pid=1922769 ns=20086000000
+selfpath health=ok gen=1 pid=1922769 ns=20119000000 epoch=7 driver=4294967295 packet_ns=20119000000 main_ns=20119000000 result=accepted last_rx=20119000000 last_valid=20119000000 accepted=1
+selfpath retire gen=1 pid=1922769 reason=stop ns=20715000000 rx=12 accepted=10 positive=9 generation=1 age=1 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+selfpath start gen=1 pid=1922770 ns=20715000000
+selfpath health=ok gen=1 pid=1922770 ns=20748000000 epoch=7 driver=4294967295 packet_ns=20748000000 main_ns=20748000000 result=accepted last_rx=20748000000 last_valid=20748000000 accepted=1
+selfpath retire gen=1 pid=1922770 reason=stop ns=21344000000 rx=12 accepted=10 positive=9 generation=1 age=1 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+selfpath start gen=1 pid=1922771 ns=21344000000
+selfpath health=ok gen=1 pid=1922771 ns=21377000000 epoch=7 driver=4294967295 packet_ns=21377000000 main_ns=21377000000 result=accepted last_rx=21377000000 last_valid=21377000000 accepted=1
+selfpath retire gen=1 pid=1922771 reason=stop ns=21973000000 rx=12 accepted=10 positive=9 generation=1 age=1 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+PASS two RTP wraps, exact byte limit, oversized rejection, IPv4 validation
+PASS concurrent DESCRIBE, 10000 paired snapshots and controlled URLs
+volume transition=1->2 mb=500 sample_ms=514316548
+volume transition=2->0 mb=-1 sample_ms=514316548
+volume transition=0->3 mb=-1 sample_ms=514316548
+volume transition=3->1 mb=2000 sample_ms=514316554
+volume transition=1->0 mb=-1 sample_ms=514316555
+volume transition=0->1 mb=2000 sample_ms=514316557
+volume transition=1->0 mb=-1 sample_ms=514316558
+PASS 500 empty late-lock and 500 caught-up wait shutdowns, fd delta 0
+[npu] in: sz=1228800 mean=73.5 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RGA failed: test failure
+[npu] in: sz=1228800 mean=73.5 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=73.5 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=73.5 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=73.5 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=73.5 rgb0=114/114/114 type=UINT8 pass_through=0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+[npu] in: sz=1228800 mean=73.5 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=73.5 rgb0=114/114/114 type=UINT8 pass_through=0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RGA failed: test failure
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RGA failed: test failure
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RGA failed: test failure
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+RGA failed: test failure
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RGA failed: test failure
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+[ready] supervisor package mismatch
+S_FMT: Bad file descriptor
+REQBUFS: Bad file descriptor
+QUERYBUF: Bad file descriptor
+QBUF: Bad file descriptor
+QUERYBUF: Bad file descriptor
+QBUF: Bad file descriptor
+QUERYBUF: Bad file descriptor
+QBUF: Bad file descriptor
+QUERYBUF: Bad file descriptor
+QBUF: Bad file descriptor
+STREAMON: Bad file descriptor
+mpp init 失败
+mpp init 失败
+设置 MPP 输出超时失败
+MPP 编码配置分配失败
+SET_CFG 失败
+设置 IDR 参数集模式失败
+MPP buffer group 分配失败
+buffer_get 失败
+S_FMT: Bad file descriptor
+REQBUFS: Bad file descriptor
+MPP 采集缓冲池分配失败
+QUERYBUF: Bad file descriptor
+共享采集缓冲 0 分配失败
+QBUF: Bad file descriptor
+QUERYBUF: Bad file descriptor
+共享采集缓冲 1 分配失败
+QBUF: Bad file descriptor
+QUERYBUF: Bad file descriptor
+共享采集缓冲 2 分配失败
+QBUF: Bad file descriptor
+QUERYBUF: Bad file descriptor
+共享采集缓冲 3 分配失败
+QBUF: Bad file descriptor
+STREAMON: Bad file descriptor
+mpp init 失败
+mpp init 失败
+设置 MPP 输出超时失败
+MPP 编码配置分配失败
+SET_CFG 失败
+设置 IDR 参数集模式失败
+MPP buffer group 分配失败
+MPP 共享输入任务初始化失败
+MPP 共享输入任务初始化失败
+MPP 共享输入任务初始化失败
+marker=38 tick=4294964294
+marker=39 tick=4294967294
+marker=40 tick=2998
+marker=41 tick=5998
+wire markers=91 wraps=1 step=3000
+[npu] in: sz=1228800 mean=73.5 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RGA failed: test failure
+[npu] in: sz=1228800 mean=73.5 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=73.5 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=73.5 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=73.5 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=73.5 rgb0=114/114/114 type=UINT8 pass_through=0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+[npu] in: sz=1228800 mean=73.5 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=73.5 rgb0=114/114/114 type=UINT8 pass_through=0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RGA failed: test failure
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RGA failed: test failure
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RGA failed: test failure
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+RGA failed: test failure
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RGA failed: test failure
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+[orphan] review with camera_delivery --plan "/tmp/journal-check-DIZQPu/audit/recordings/run-00000001" stem=event_20261212-120000-01
+[orphan] review with camera_delivery --plan "/tmp/journal-check-DIZQPu/audit/recordings/run-00000001" stem=event_20261212-120000-01
+[service] start pid=1928900 recorder=1928902 instance=8089179771790646
+[audit] "/tmp/supervisor-9djIAU/recordings/run-00000001" stem=event-001 invalid_receipt empty or oversized JSON
+[service] detector instance=8089179771790646 ns=514386472419077 generation=1 health=2 received=1 accepted=0
+[audit] invalid_receipts=1 invalid_media=0 failed_receipts=0
+[service] detector instance=8089179771790646 ns=514386742518232 generation=1 health=1 received=7 accepted=1
+[audit] "/tmp/journal-check-DIZQPu/integrity/recordings/run-00000001" stem=event_20261212-120000-01 invalid_receipt empty or oversized JSON
+[audit] "/tmp/journal-check-DIZQPu/integrity/recordings/run-00000001" stem=event_20261212-120000-01 invalid_receipt invalid JSON at byte 1
+[audit] "/tmp/journal-check-DIZQPu/integrity/recordings/run-00000001" stem=event_20261212-120000-01 invalid_receipt missing JSON field: schema
+[audit] "/tmp/journal-check-DIZQPu/integrity/recordings/run-00000001" stem=event_20261212-120000-01 invalid_receipt receipt identity mismatch
+[audit] "/tmp/journal-check-DIZQPu/integrity/recordings/run-00000001" stem=event_20261212-120000-01 invalid_receipt empty or oversized JSON
+[audit] "/tmp/journal-check-DIZQPu/integrity/recordings/run-00000001" stem=event_20261212-120000-01 failed explicit failure
+[audit] "/tmp/journal-check-DIZQPu/integrity/recordings/run-00000001" stem=event_20261212-120000-01 invalid_media empty or inconsistent payload
+[service] capture exit=0 last_completed=28
+[audit] "/tmp/supervisor-9djIAU/recordings/run-00000001" stem=event-001 invalid_receipt empty or oversized JSON
+[service] last sample=29 opened=0 sealed=0 seal_ns=0 preview_stop_ns=0 encoder_failures=0 return_failures=0
+[service] peak=0 delivered=0 retries=0 errors=0 scans=3 failed=0
+[service] start pid=1928967 recorder=1928968 instance=8088910634168496
+[service] detector instance=8088910634168496 ns=514387917336224 generation=1 health=2 received=1 accepted=0
+[scan] disk=1 admit=1 existing=0 more=0 orphan=0
+[service] capture exit=0 last_completed=3
+[audit] "/tmp/supervisor-9djIAU/grace" stem=event-001 invalid_receipt missing JSON field: schema
+[audit] invalid_receipts=1 invalid_media=0 failed_receipts=0
+[scan] disk=0 admit=0 existing=0 more=0 orphan=0
+[service] last sample=4 opened=0 sealed=0 seal_ns=0 preview_stop_ns=0 encoder_failures=0 return_failures=0
+[service] peak=1 delivered=1 retries=0 errors=0 scans=2 failed=0
+capture timeout=first epoch=0 now_ns=3000000000 stream_on_ns=0 last_dq_ns=0 last_complete_ns=0
+capture timeout=steady epoch=0 now_ns=1000000000 stream_on_ns=0 last_dq_ns=0 last_complete_ns=0
+capture timeout=steady epoch=0 now_ns=1000000000 stream_on_ns=0 last_dq_ns=0 last_complete_ns=0
+capture timeout=first epoch=0 now_ns=3000000000 stream_on_ns=0 last_dq_ns=0 last_complete_ns=0
+capture timeout=steady epoch=0 now_ns=1000000000 stream_on_ns=0 last_dq_ns=0 last_complete_ns=0
+capture poll error=0 revents=0x8
+capture recovery refused: MPP still owns input
+QBUF: Input/output error
+>>> 恢复格式与编码器不一致: 1920x1080 stride=1920, 原为 1920x1080 stride=0; 停止恢复
+>>> 恢复格式与编码器不一致: 1920x1080 stride=2048, 原为 1920x1080 stride=0; 停止恢复
+frame dispatch failed status=1 epoch=7 seq=20 driver=317 packets=2
+frame dispatch failed status=1 epoch=7 seq=20 driver=317 packets=2
+frame dispatch failed status=1 epoch=7 seq=20 driver=317 packets=2
+frame dispatch failed status=1 epoch=7 seq=20 driver=317 packets=2
+frame dispatch failed status=1 epoch=7 seq=20 driver=317 packets=2
+frame dispatch failed status=2 epoch=7 seq=20 driver=317 packets=2
+selfpath worker scan=contiguous policy=fifo
+selfpath worker scan=contiguous policy=fifo
+selfpath worker scan=contiguous policy=fifo
+selfpath worker scan=contiguous policy=fifo
+selfpath worker scan=contiguous policy=fifo
+selfpath worker scan=contiguous policy=fifo
+selfpath worker scan=contiguous policy=fifo
+selfpath worker scan=contiguous policy=fifo
+selfpath worker scan=contiguous policy=latest
+selfpath worker scan=contiguous policy=latest15
+latest15 gen=7 phase=1
+selfpath worker scan=contiguous policy=deadline100
+selfpath worker scan=contiguous policy=latest
+selfpath worker scan=contiguous policy=latest
+selfpath worker scan=contiguous policy=latest
+event rejected reason=preroll_gap epoch=1 driver=10 pre=duration_or_idr
+[evw] open event_id=4 trigger=45 pre_seq=0 epoch=1
+preroll_timeout gaps=0 rejected=1
+preroll_gap epoch=1 driver=2 cause=sequence
+event rejected reason=preroll_gap epoch=1 driver=10 pre=sequence
+event rejected reason=preroll_gap epoch=1 driver=10 pre=duration_or_idr
+[evw] open event_id=4 trigger=45 pre_seq=0 epoch=1
+preroll_timeout gaps=0 rejected=1
+preroll_gap epoch=1 driver=2 cause=sequence
+event rejected reason=preroll_gap epoch=1 driver=10 pre=sequence
+[delivery] complete event-04.json frames=61
+[salvage] media_only "/dev/shm/media-test-Sz55T9/history-event-04.salvaged.mp4" frames=61
+[delivery] complete event-04-s1.json frames=32
+selfpath health=ok gen=1 pid=1930050 ns=13389633000 epoch=7 driver=100 packet_ns=13333300000 main_ns=13333300000 result=accepted last_rx=13389633000 last_valid=13389633000 accepted=1
+[evw] open event_id=1 trigger=106 pre_seq=15 epoch=7
+selfpath retire gen=1 pid=1930050 reason=stop ns=13622964000 rx=4 accepted=4 positive=3 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+selfpath health=ok gen=1 pid=1930065 ns=13389633000 epoch=7 driver=100 packet_ns=13333300000 main_ns=13333300000 result=accepted last_rx=13389633000 last_valid=13389633000 accepted=1
+[evw] open event_id=1 trigger=106 pre_seq=15 epoch=7
+selfpath retire gen=1 pid=1930065 reason=stop ns=13622964000 rx=4 accepted=4 positive=3 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+selfpath health=ok gen=1 pid=1930075 ns=13389633000 epoch=7 driver=100 packet_ns=13333300000 main_ns=13333300000 result=accepted last_rx=13389633000 last_valid=13389633000 accepted=1
+[evw] open event_id=1 trigger=106 pre_seq=15 epoch=7
+selfpath retire gen=1 pid=1930075 reason=stop ns=13622964000 rx=4 accepted=4 positive=3 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+selfpath health=ok gen=1 pid=1930085 ns=13389633000 epoch=7 driver=100 packet_ns=13333300000 main_ns=13333300000 result=accepted last_rx=13389633000 last_valid=13389633000 accepted=1
+event rejected reason=cooldown epoch=7 driver=106 pre=ready
+selfpath retire gen=1 pid=1930085 reason=stop ns=13622964000 rx=4 accepted=4 positive=3 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+selfpath health=ok gen=1 pid=1930090 ns=13389633000 epoch=7 driver=100 packet_ns=13333300000 main_ns=13333300000 result=accepted last_rx=13389633000 last_valid=13389633000 accepted=1
+event rejected reason=admission flags=1 seq=106
+selfpath retire gen=1 pid=1930090 reason=stop ns=13622964000 rx=4 accepted=4 positive=3 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+selfpath health=ok gen=1 pid=1930096 ns=13389633000 epoch=7 driver=100 packet_ns=13333300000 main_ns=13333300000 result=accepted last_rx=13389633000 last_valid=13389633000 accepted=1
+selfpath retire gen=1 pid=1930096 reason=stop ns=13622964000 rx=4 accepted=3 positive=3 generation=1 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+selfpath health=ok gen=1 pid=1930102 ns=13389633000 epoch=7 driver=100 packet_ns=13333300000 main_ns=13333300000 result=accepted last_rx=13389633000 last_valid=13389633000 accepted=1
+selfpath retire gen=1 pid=1930102 reason=stop ns=13622964000 rx=4 accepted=3 positive=3 generation=0 age=0 order=0 unmatched=0 timestamp=1 clock=0 pending=0
+selfpath health=ok gen=1 pid=1930109 ns=13389633000 epoch=7 driver=100 packet_ns=13333300000 main_ns=13333300000 result=accepted last_rx=13389633000 last_valid=13389633000 accepted=1
+selfpath retire gen=1 pid=1930109 reason=stop ns=13622964000 rx=4 accepted=4 positive=3 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+selfpath health=ok gen=1 pid=1930115 ns=13389633000 epoch=7 driver=100 packet_ns=13333300000 main_ns=13333300000 result=accepted last_rx=13389633000 last_valid=13389633000 accepted=1
+[evw] open event_id=1 trigger=106 pre_seq=15 epoch=7
+selfpath retire gen=1 pid=1930115 reason=stop ns=13622964000 rx=4 accepted=4 positive=4 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+selfpath health=ok gen=1 pid=1930126 ns=13389633000 epoch=7 driver=100 packet_ns=13333300000 main_ns=13333300000 result=accepted last_rx=13389633000 last_valid=13389633000 accepted=1
+preroll_gap epoch=7 driver=106 cause=duration_or_idr
+event rejected reason=preroll_gap epoch=7 driver=106 pre=duration_or_idr
+selfpath retire gen=1 pid=1930126 reason=stop ns=13622964000 rx=4 accepted=4 positive=3 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+selfpath health=ok gen=1 pid=1930132 ns=13389633000 epoch=7 driver=100 packet_ns=13333300000 main_ns=13333300000 result=accepted last_rx=13389633000 last_valid=13389633000 accepted=1
+selfpath retire gen=1 pid=1930132 reason=stop ns=13622964000 rx=4 accepted=4 positive=3 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+observation worker stop gen=1 status=15
+selfpath health=ok gen=1 pid=1930140 ns=13389633000 epoch=7 driver=100 packet_ns=13333300000 main_ns=13333300000 result=accepted last_rx=13389633000 last_valid=13389633000 accepted=1
+selfpath retire gen=1 pid=1930140 reason=stop ns=13622964000 rx=7 accepted=7 positive=3 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+observation worker stop gen=1 status=15
+selfpath health=ok gen=1 pid=1930145 ns=13389633000 epoch=7 driver=100 packet_ns=13333300000 main_ns=13333300000 result=accepted last_rx=13389633000 last_valid=13389633000 accepted=1
+selfpath retire gen=1 pid=1930145 reason=stop ns=13622964000 rx=4 accepted=4 positive=3 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+observation worker stop gen=1 status=15
+[npu] in: sz=1228800 mean=73.5 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RGA failed: test failure
+[npu] in: sz=1228800 mean=73.5 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=73.5 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=73.5 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=73.5 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=73.5 rgb0=114/114/114 type=UINT8 pass_through=0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+[npu] in: sz=1228800 mean=73.5 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=73.5 rgb0=114/114/114 type=UINT8 pass_through=0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RGA failed: test failure
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RGA failed: test failure
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RGA failed: test failure
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+RGA failed: test failure
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] out0 size=409600 b0..b7=0 0 0 0 0 0 0 0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RGA failed: test failure
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+[npu] in: sz=1228800 mean=114.0 rgb0=114/114/114 type=UINT8 pass_through=0
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+RKNN model, tensor layout or input binding failed
+
+=== candidate2-compat.out ===
+frame-metrics: enabled=0 seen=0 stored=0 completed=0 cpu_user_ms=2.463 cpu_system_ms=0.000
+PASS bounded observations, exclusive output, time ordering and write failure
+PASS: running input immutable; pending replacement; timeout ownership; callback error; result overflow
+PASS: three hits, stale/duplicate/old epoch rejection, gaps reset, worker error propagation
+$VM_HOME/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-linux-gcc -O2 -Wall -pthread -DHAVE_RGA -DHAVE_RKNN    -I$DEPS/usr/include -I$DEPS/usr/include/rga -I$DEPS/root/npu/3rdparty/rknpu2/include -L$DEPS/lib -Wl,-rpath-link,$DEPS/lib/aarch64-linux-gnu -o evrec legacy/tools/evrec.c legacy/tools/rtsp_hub.c -lrockchip_mpp -lrga -lrknnrt -lm
+  Machine:                           AArch64
+f543d4ba2869a3cae79d7a65855e42d3e2ff6cbf330b626a88b24fd814143799  evrec
+PASS_COMPAT
+
+=== candidate2-compat.err ===
+

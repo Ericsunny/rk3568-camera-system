@@ -1,0 +1,33 @@
+=== candidate2-abi2.out ===
+progress_version=3 bytes=448 packet=144 detection=40
+progress_sample.gaps=72/8
+progress_sample.accepted=144/8
+progress_sample.valid_ns=160/8
+ep_detection.hit=0/4
+ep_detection.nd=4/4
+ep_detection.score=8/4
+ep_detection.maxscore=12/4
+ep_detection.mean=16/8
+ep_detection.input_hash=24/8
+ep_detection.output_hash=32/8
+side_packet.generation=0/4
+side_packet.driver_seq=4/4
+side_packet.driver_ns=8/8
+side_packet.detection=16/40
+side_packet.ready_ns=56/8
+side_packet.dq_ns=64/8
+side_packet.scale_ns=72/8
+side_packet.qbuf_ns=80/8
+side_packet.cpu_ns=88/8
+side_packet.serial=96/8
+side_packet.skipped=104/8
+side_packet.dq_total=112/8
+side_packet.q_total=120/8
+side_packet.breaks=128/8
+side_packet.send_lost=136/8
+d753a2dbce8d35b2b937d0a8b66769b8ff468618eae6ca44de56dfbdc3ba6164  wire-check2/base.host
+d753a2dbce8d35b2b937d0a8b66769b8ff468618eae6ca44de56dfbdc3ba6164  wire-check2/base.arm
+d753a2dbce8d35b2b937d0a8b66769b8ff468618eae6ca44de56dfbdc3ba6164  wire-check2/next.host
+d753a2dbce8d35b2b937d0a8b66769b8ff468618eae6ca44de56dfbdc3ba6164  wire-check2/next.arm
+PASS_MESSAGE_LAYOUTS
+

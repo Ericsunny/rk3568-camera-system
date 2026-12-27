@@ -1,0 +1,233 @@
+=== R00 ===
+selfpath retire gen=1 pid=1446207 reason=stop ns=23034609333045 rx=1777 accepted=1777 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+event summary ended=0 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=0 failed=0 refused=0 peak_bytes=0 peak_packets=0
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=3557
+frame-metrics: enabled=1 seen=3557 stored=3557 completed=3557 cpu_user_ms=2997.426 cpu_system_ms=5482.134
+>>> 收到 SIGTERM, 已停止
+[service] capture exit=0 last_completed=3557
+[service] last sample=232 opened=0 sealed=0 seal_ns=0 preview_stop_ns=300125 encoder_failures=0 return_failures=0
+[service] peak=0 delivered=0 retries=0 errors=0 scans=115 failed=0
+=== R01 ===
+selfpath retire gen=1 pid=1454204 reason=stop ns=23155306905631 rx=1776 accepted=1776 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+event summary ended=0 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=0 failed=0 refused=0 peak_bytes=0 peak_packets=0
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=3557
+frame-metrics: enabled=1 seen=3557 stored=3557 completed=3557 cpu_user_ms=3421.229 cpu_system_ms=5324.837
+>>> 收到 SIGTERM, 已停止
+[service] capture exit=0 last_completed=3557
+[service] last sample=232 opened=0 sealed=0 seal_ns=0 preview_stop_ns=152250 encoder_failures=0 return_failures=0
+[service] peak=0 delivered=0 retries=0 errors=0 scans=115 failed=0
+=== M01 ===
+event summary ended=1 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=1 failed=0 refused=0 peak_bytes=1644202 peak_packets=95
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=864
+frame-metrics: enabled=1 seen=864 stored=864 completed=864 cpu_user_ms=651.608 cpu_system_ms=1528.774
+>>> 收到 SIGTERM, 已停止
+[service] capture exit=0 last_completed=864
+[service] last sample=59 opened=1 sealed=1 seal_ns=77597050 preview_stop_ns=412708 encoder_failures=0 return_failures=0
+[service] peak=1 delivered=1 retries=0 errors=0 scans=30 failed=0
+=== D00 ===
+selfpath observe policy=latest15 output=sdk mean=full recording=disabled
+selfpath retire gen=1 pid=1465844 reason=stop ns=23326492583539 rx=1774 accepted=1774 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+observation accepted=1774 samples=1774 selected=1774 confirmations=0 worker_fault=0
+event summary ended=0 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=0 failed=0 refused=0 peak_bytes=0 peak_packets=0
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=3554
+frame-metrics: enabled=1 seen=3554 stored=3554 completed=3554 cpu_user_ms=2623.114 cpu_system_ms=3122.584
+>>> 收到 SIGTERM, 已停止
+[service] capture exit=0 last_completed=3554
+[service] last sample=233 opened=0 sealed=0 seal_ns=0 preview_stop_ns=126875 encoder_failures=0 return_failures=0
+[service] peak=0 delivered=0 retries=0 errors=0 scans=115 failed=0
+=== D01 ===
+selfpath observe policy=latest15 output=sdk mean=sampled recording=disabled
+selfpath retire gen=1 pid=1473704 reason=stop ns=23447278360175 rx=1775 accepted=1775 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+observation accepted=1775 samples=121 selected=1775 confirmations=0 worker_fault=0
+event summary ended=0 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=0 failed=0 refused=0 peak_bytes=0 peak_packets=0
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=3555
+frame-metrics: enabled=1 seen=3555 stored=3555 completed=3555 cpu_user_ms=2703.218 cpu_system_ms=3018.244
+>>> 收到 SIGTERM, 已停止
+[service] capture exit=0 last_completed=3555
+[service] last sample=232 opened=0 sealed=0 seal_ns=0 preview_stop_ns=135625 encoder_failures=0 return_failures=0
+[service] peak=0 delivered=0 retries=0 errors=0 scans=115 failed=0
+=== D02 ===
+selfpath observe policy=latest15 output=nc8 mean=sampled recording=disabled
+selfpath retire gen=1 pid=1481540 reason=stop ns=23567993509721 rx=1774 accepted=1774 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+observation accepted=1774 samples=121 selected=1774 confirmations=0 worker_fault=0
+event summary ended=0 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=0 failed=0 refused=0 peak_bytes=0 peak_packets=0
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=3553
+frame-metrics: enabled=1 seen=3553 stored=3553 completed=3553 cpu_user_ms=2652.701 cpu_system_ms=2836.350
+>>> 收到 SIGTERM, 已停止
+[service] capture exit=0 last_completed=3553
+[service] last sample=231 opened=0 sealed=0 seal_ns=0 preview_stop_ns=119292 encoder_failures=0 return_failures=0
+[service] peak=0 delivered=0 retries=0 errors=0 scans=115 failed=0
+=== W00 ===
+selfpath observe policy=latest output=sdk mean=sampled recording=disabled
+selfpath retire gen=1 pid=1489342 reason=stop ns=23692553060986 rx=3369 accepted=3369 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+observation accepted=3369 samples=227 selected=1696 confirmations=0 worker_fault=0
+event summary ended=0 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=0 failed=0 refused=0 peak_bytes=0 peak_packets=0
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=3639
+frame-metrics: enabled=0 seen=0 stored=0 completed=3639 cpu_user_ms=2852.105 cpu_system_ms=3603.673
+>>> 收到 SIGTERM, 已停止
+[service] capture exit=0 last_completed=3639
+[service] last sample=242 opened=0 sealed=0 seal_ns=0 preview_stop_ns=140291 encoder_failures=0 return_failures=0
+[service] peak=0 delivered=0 retries=0 errors=0 scans=118 failed=0
+=== SB1 ===
+selfpath observe policy=latest output=sdk mean=sampled recording=disabled
+selfpath retire gen=1 pid=1497689 reason=stop ns=23812327978563 rx=3289 accepted=3289 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+observation accepted=3289 samples=222 selected=1653 confirmations=0 worker_fault=0
+event summary ended=0 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=0 failed=0 refused=0 peak_bytes=0 peak_packets=0
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=3549
+frame-metrics: enabled=1 seen=3549 stored=3549 completed=3549 cpu_user_ms=3176.763 cpu_system_ms=3428.439
+>>> 收到 SIGTERM, 已停止
+[service] capture exit=0 last_completed=3549
+[service] last sample=236 opened=0 sealed=0 seal_ns=0 preview_stop_ns=158375 encoder_failures=0 return_failures=0
+[service] peak=0 delivered=0 retries=0 errors=0 scans=115 failed=0
+=== SF1 ===
+selfpath observe policy=latest output=nc8 mean=sampled recording=disabled
+selfpath retire gen=1 pid=1505745 reason=stop ns=23932730449410 rx=3542 accepted=3542 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+observation accepted=3542 samples=239 selected=1771 confirmations=0 worker_fault=0
+event summary ended=0 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=0 failed=0 refused=0 peak_bytes=0 peak_packets=0
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=3548
+frame-metrics: enabled=1 seen=3548 stored=3548 completed=3548 cpu_user_ms=2921.377 cpu_system_ms=3885.402
+>>> 收到 SIGTERM, 已停止
+[service] capture exit=0 last_completed=3548
+[service] last sample=235 opened=0 sealed=0 seal_ns=0 preview_stop_ns=360500 encoder_failures=0 return_failures=0
+[service] peak=0 delivered=0 retries=0 errors=0 scans=115 failed=0
+=== SF2 ===
+selfpath observe policy=latest output=nc8 mean=sampled recording=disabled
+selfpath retire gen=1 pid=1513819 reason=stop ns=24053138392800 rx=3542 accepted=3542 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+observation accepted=3542 samples=239 selected=1771 confirmations=0 worker_fault=0
+event summary ended=0 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=0 failed=0 refused=0 peak_bytes=0 peak_packets=0
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=3548
+frame-metrics: enabled=1 seen=3548 stored=3548 completed=3548 cpu_user_ms=2980.315 cpu_system_ms=3833.065
+>>> 收到 SIGTERM, 已停止
+[service] capture exit=0 last_completed=3548
+[service] last sample=236 opened=0 sealed=0 seal_ns=0 preview_stop_ns=342709 encoder_failures=0 return_failures=0
+[service] peak=0 delivered=0 retries=0 errors=0 scans=115 failed=0
+=== SB2 ===
+selfpath observe policy=latest output=sdk mean=sampled recording=disabled
+selfpath retire gen=1 pid=1521753 reason=stop ns=24173588046861 rx=3294 accepted=3294 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+observation accepted=3294 samples=222 selected=1651 confirmations=0 worker_fault=0
+event summary ended=0 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=0 failed=0 refused=0 peak_bytes=0 peak_packets=0
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=3549
+frame-metrics: enabled=1 seen=3549 stored=3549 completed=3549 cpu_user_ms=3310.126 cpu_system_ms=3297.128
+>>> 收到 SIGTERM, 已停止
+[service] capture exit=0 last_completed=3549
+[service] last sample=236 opened=0 sealed=0 seal_ns=0 preview_stop_ns=152250 encoder_failures=0 return_failures=0
+[service] peak=0 delivered=0 retries=0 errors=0 scans=115 failed=0
+=== CB1 ===
+selfpath observe policy=latest output=sdk mean=sampled recording=disabled
+selfpath retire gen=1 pid=1529806 reason=stop ns=24294035217963 rx=3287 accepted=3287 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+observation accepted=3287 samples=222 selected=1629 confirmations=0 worker_fault=0
+event summary ended=0 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=0 failed=0 refused=0 peak_bytes=0 peak_packets=0
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=3549
+frame-metrics: enabled=0 seen=0 stored=0 completed=3549 cpu_user_ms=2326.950 cpu_system_ms=4013.403
+>>> 收到 SIGTERM, 已停止
+[service] capture exit=0 last_completed=3549
+[service] last sample=236 opened=0 sealed=0 seal_ns=0 preview_stop_ns=141459 encoder_failures=0 return_failures=0
+[service] peak=0 delivered=0 retries=0 errors=0 scans=115 failed=0
+=== CF1 ===
+selfpath observe policy=latest output=nc8 mean=sampled recording=disabled
+selfpath retire gen=1 pid=1537668 reason=stop ns=24413716046488 rx=3542 accepted=3542 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+observation accepted=3542 samples=239 selected=1771 confirmations=0 worker_fault=0
+event summary ended=0 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=0 failed=0 refused=0 peak_bytes=0 peak_packets=0
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=3548
+frame-metrics: enabled=0 seen=0 stored=0 completed=3548 cpu_user_ms=2610.182 cpu_system_ms=3890.634
+>>> 收到 SIGTERM, 已停止
+[service] capture exit=0 last_completed=3548
+[service] last sample=236 opened=0 sealed=0 seal_ns=0 preview_stop_ns=161875 encoder_failures=0 return_failures=0
+[service] peak=0 delivered=0 retries=0 errors=0 scans=115 failed=0
+=== CF2 ===
+selfpath observe policy=latest output=nc8 mean=sampled recording=disabled
+selfpath retire gen=1 pid=1545697 reason=stop ns=24533456440061 rx=3542 accepted=3542 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+observation accepted=3542 samples=239 selected=1771 confirmations=0 worker_fault=0
+event summary ended=0 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=0 failed=0 refused=0 peak_bytes=0 peak_packets=0
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=3548
+frame-metrics: enabled=0 seen=0 stored=0 completed=3548 cpu_user_ms=2405.681 cpu_system_ms=3988.694
+>>> 收到 SIGTERM, 已停止
+[service] capture exit=0 last_completed=3548
+[service] last sample=235 opened=0 sealed=0 seal_ns=0 preview_stop_ns=140000 encoder_failures=0 return_failures=0
+[service] peak=0 delivered=0 retries=0 errors=0 scans=115 failed=0
+=== CB2 ===
+selfpath observe policy=latest output=sdk mean=sampled recording=disabled
+selfpath retire gen=1 pid=1553593 reason=stop ns=24653217797178 rx=3288 accepted=3288 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+observation accepted=3288 samples=222 selected=1637 confirmations=0 worker_fault=0
+event summary ended=0 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=0 failed=0 refused=0 peak_bytes=0 peak_packets=0
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=3549
+frame-metrics: enabled=0 seen=0 stored=0 completed=3549 cpu_user_ms=2616.479 cpu_system_ms=3786.450
+>>> 收到 SIGTERM, 已停止
+[service] capture exit=0 last_completed=3549
+[service] last sample=236 opened=0 sealed=0 seal_ns=0 preview_stop_ns=154875 encoder_failures=0 return_failures=0
+[service] peak=0 delivered=0 retries=0 errors=0 scans=115 failed=0
+=== SF3 ===
+selfpath observe policy=latest output=nc8 mean=sampled recording=disabled
+selfpath retire gen=1 pid=1561596 reason=stop ns=24772908727870 rx=3542 accepted=3542 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+observation accepted=3542 samples=239 selected=1771 confirmations=0 worker_fault=0
+event summary ended=0 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=0 failed=0 refused=0 peak_bytes=0 peak_packets=0
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=3548
+frame-metrics: enabled=1 seen=3548 stored=3548 completed=3548 cpu_user_ms=3098.020 cpu_system_ms=3746.518
+>>> 收到 SIGTERM, 已停止
+[service] capture exit=0 last_completed=3548
+[service] last sample=235 opened=0 sealed=0 seal_ns=0 preview_stop_ns=137375 encoder_failures=0 return_failures=0
+[service] peak=0 delivered=0 retries=0 errors=0 scans=115 failed=0
+=== SB3 ===
+selfpath observe policy=latest output=sdk mean=sampled recording=disabled
+selfpath retire gen=1 pid=1569541 reason=stop ns=24893439469939 rx=3284 accepted=3284 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+observation accepted=3284 samples=221 selected=1638 confirmations=0 worker_fault=0
+event summary ended=0 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=0 failed=0 refused=0 peak_bytes=0 peak_packets=0
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=3549
+frame-metrics: enabled=1 seen=3549 stored=3549 completed=3549 cpu_user_ms=2808.605 cpu_system_ms=3840.169
+>>> 收到 SIGTERM, 已停止
+[service] capture exit=0 last_completed=3549
+[service] last sample=236 opened=0 sealed=0 seal_ns=0 preview_stop_ns=166833 encoder_failures=0 return_failures=0
+[service] peak=0 delivered=0 retries=0 errors=0 scans=115 failed=0
+=== SB4 ===
+selfpath observe policy=latest output=sdk mean=sampled recording=disabled
+selfpath retire gen=1 pid=1577455 reason=stop ns=25013868758665 rx=3279 accepted=3279 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+observation accepted=3279 samples=221 selected=1651 confirmations=0 worker_fault=0
+event summary ended=0 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=0 failed=0 refused=0 peak_bytes=0 peak_packets=0
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=3548
+frame-metrics: enabled=1 seen=3548 stored=3548 completed=3548 cpu_user_ms=2661.974 cpu_system_ms=3950.027
+>>> 收到 SIGTERM, 已停止
+[service] capture exit=0 last_completed=3548
+[service] last sample=235 opened=0 sealed=0 seal_ns=0 preview_stop_ns=131833 encoder_failures=0 return_failures=0
+[service] peak=0 delivered=0 retries=0 errors=0 scans=115 failed=0
+=== SF4 ===
+selfpath observe policy=latest output=nc8 mean=sampled recording=disabled
+selfpath retire gen=1 pid=1585495 reason=stop ns=25134293487181 rx=3542 accepted=3542 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+observation accepted=3542 samples=239 selected=1771 confirmations=0 worker_fault=0
+event summary ended=0 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=0 failed=0 refused=0 peak_bytes=0 peak_packets=0
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=3548
+frame-metrics: enabled=1 seen=3548 stored=3548 completed=3548 cpu_user_ms=2954.793 cpu_system_ms=3850.295
+>>> 收到 SIGTERM, 已停止
+[service] capture exit=0 last_completed=3548
+[service] last sample=236 opened=0 sealed=0 seal_ns=0 preview_stop_ns=370417 encoder_failures=0 return_failures=0
+[service] peak=0 delivered=0 retries=0 errors=0 scans=115 failed=0
+=== LF1 ===
+selfpath observe policy=latest output=nc8 mean=sampled recording=disabled
+selfpath retire gen=1 pid=1593432 reason=stop ns=25764906901335 rx=18848 accepted=18848 positive=0 generation=0 age=0 order=0 unmatched=0 timestamp=0 clock=0 pending=0
+observation accepted=18848 samples=1259 selected=9424 confirmations=0 worker_fault=0
+event summary ended=0 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=0 failed=0 refused=0 peak_bytes=0 peak_packets=0
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=18854
+frame-metrics: enabled=0 seen=0 stored=0 completed=18854 cpu_user_ms=15277.866 cpu_system_ms=18713.126
+>>> 收到 SIGTERM, 已停止
+[service] capture exit=0 last_completed=18854
+[service] last sample=1236 opened=0 sealed=0 seal_ns=0 preview_stop_ns=155750 encoder_failures=0 return_failures=0
+[service] peak=0 delivered=0 retries=0 errors=0 scans=602 failed=0

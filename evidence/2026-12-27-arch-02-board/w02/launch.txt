@@ -1,0 +1,128 @@
+## R00
+cwd $RUN/base
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C HOME=/root CAMERA_STORAGE=local CAMERA_SOURCE_FPS=30 unshare --net bash -ec 'ip link set dev lo up; exec "$@"' test '$RUN/base/camera_service' '$RECORDS/R00' -- '$RUN/base/evrec' -d /dev/video5 -w 1920 -h 1080 --fps 30 --gop 15 --pre 3 --post 2 --ring-mb 64 --kbps 4000 --max-event-sec 30 --cooldown 2 --disk-min-mb 1000 --recover 1 --max-events 0 --rtsp 18596 --rtsp-clients 2 --rtsp-deadline-s 5 --osd -o '$RECORDS/R00/event' --encoder-input dmabuf --detect --model '$MODEL' --det-score 0.45 --det-frames 3 --detect-selfpath /dev/video6 --selfpath-contiguous --selfpath-poll --selfpath-policy latest15 --npu-input dmabuf --frame-metrics '$RUN/R00/main.csv'
+nsenter -t 1446158 -n '$RUN/base/rkcammon' --supervisor 1446158 --interval 1
+client 0 rc=0 nsenter -t 1446158 -n ffmpeg -nostdin -hide_banner -loglevel error -xerror -err_detect explode -rtsp_transport tcp -probesize 32768 -analyzeduration 0 -threads 1 -i rtsp://127.0.0.1:18596/live -an -frames:v 180 -filter_threads 1 -vf scale=16:16 -threads:v 1 -vsync 0 -enc_time_base 1:90000 -f framemd5 -
+client 1 rc=0 nsenter -t 1446158 -n ffmpeg -nostdin -hide_banner -loglevel error -xerror -err_detect explode -rtsp_transport tcp -probesize 32768 -analyzeduration 0 -threads 1 -i rtsp://127.0.0.1:18596/live -an -frames:v 180 -filter_threads 1 -vf scale=16:16 -threads:v 1 -vsync 0 -enc_time_base 1:90000 -f framemd5 -
+SIGTERM to run owner, rc=0
+
+## R01
+cwd $RUN/arch
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C HOME=/root CAMERA_STORAGE=local CAMERA_SOURCE_FPS=30 unshare --net bash -ec 'ip link set dev lo up; exec "$@"' test '$RUN/arch/camera_service' '$RECORDS/R01' -- '$RUN/arch/evrec' -d /dev/video5 -w 1920 -h 1080 --fps 30 --gop 15 --pre 3 --post 2 --ring-mb 64 --kbps 4000 --max-event-sec 30 --cooldown 2 --disk-min-mb 1000 --recover 1 --max-events 0 --rtsp 18596 --rtsp-clients 2 --rtsp-deadline-s 5 --osd -o '$RECORDS/R01/event' --encoder-input dmabuf --detect --model '$MODEL' --det-score 0.45 --det-frames 3 --detect-selfpath /dev/video6 --selfpath-contiguous --selfpath-poll --selfpath-policy latest15 --npu-input dmabuf --frame-metrics '$RUN/R01/main.csv'
+nsenter -t 1454152 -n '$RUN/arch/rkcammon' --supervisor 1454152 --interval 1
+client 0 rc=0 nsenter -t 1454152 -n ffmpeg -nostdin -hide_banner -loglevel error -xerror -err_detect explode -rtsp_transport tcp -probesize 32768 -analyzeduration 0 -threads 1 -i rtsp://127.0.0.1:18596/live -an -frames:v 180 -filter_threads 1 -vf scale=16:16 -threads:v 1 -vsync 0 -enc_time_base 1:90000 -f framemd5 -
+client 1 rc=0 nsenter -t 1454152 -n ffmpeg -nostdin -hide_banner -loglevel error -xerror -err_detect explode -rtsp_transport tcp -probesize 32768 -analyzeduration 0 -threads 1 -i rtsp://127.0.0.1:18596/live -an -frames:v 180 -filter_threads 1 -vf scale=16:16 -threads:v 1 -vsync 0 -enc_time_base 1:90000 -f framemd5 -
+SIGTERM to run owner, rc=0
+
+## M01
+cwd $RUN/arch
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C HOME=/root CAMERA_STORAGE=local CAMERA_SOURCE_FPS=30 unshare --net bash -ec 'ip link set dev lo up; exec "$@"' test '$RUN/arch/camera_service' '$RECORDS/M01' -- '$RUN/arch/evrec' -d /dev/video5 -w 1920 -h 1080 --fps 30 --gop 15 --pre 3 --post 2 --ring-mb 64 --kbps 4000 --max-event-sec 30 --cooldown 2 --disk-min-mb 1000 --recover 1 --max-events 0 --rtsp 18596 --rtsp-clients 2 --rtsp-deadline-s 5 --osd -o '$RECORDS/M01/event' --encoder-input dmabuf --frame-metrics '$RUN/M01/main.csv'
+nsenter -t 1462020 -n '$RUN/arch/rkcammon' --supervisor 1462020 --interval 1
+SIGUSR1 to the recorder after 6 s with two clients and preroll ready
+client 0 rc=0 nsenter -t 1462020 -n ffmpeg -nostdin -hide_banner -loglevel error -xerror -err_detect explode -rtsp_transport tcp -probesize 32768 -analyzeduration 0 -threads 1 -i rtsp://127.0.0.1:18596/live -an -frames:v 180 -filter_threads 1 -vf scale=16:16 -threads:v 1 -vsync 0 -enc_time_base 1:90000 -f framemd5 -
+client 1 rc=0 nsenter -t 1462020 -n ffmpeg -nostdin -hide_banner -loglevel error -xerror -err_detect explode -rtsp_transport tcp -probesize 32768 -analyzeduration 0 -threads 1 -i rtsp://127.0.0.1:18596/live -an -frames:v 180 -filter_threads 1 -vf scale=16:16 -threads:v 1 -vsync 0 -enc_time_base 1:90000 -f framemd5 -
+SIGTERM to run owner, rc=0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=codec_name,width,height,nb_read_packets,duration -of json '$RECORDS/M01/event_REDACTED.mp4'
+decode rc=0 ffmpeg -nostdin -loglevel error -xerror -err_detect explode -threads 2 -i '$RECORDS/M01/event_REDACTED.mp4' -an -vsync 0 -progress pipe:1 -f null -
+
+## D00
+cwd $RUN/arch
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C HOME=/root CAMERA_STORAGE=local CAMERA_SOURCE_FPS=30 '$RUN/arch/camera_service' '$RECORDS/D00' -- '$RUN/arch/evrec' -d /dev/video5 -w 1920 -h 1080 --fps 30 --gop 15 --pre 3 --post 2 --ring-mb 64 --kbps 4000 --max-event-sec 30 --cooldown 2 --disk-min-mb 1000 --recover 0 --max-events 0 -o '$RECORDS/D00/event' --encoder-input dmabuf --detect --model '$MODEL' --det-score 0.45 --det-frames 3 --detect-selfpath /dev/video6 --selfpath-contiguous --selfpath-poll --selfpath-policy latest15 --npu-input dmabuf --selfpath-observe --selfpath-output sdk --selfpath-mean full --frame-metrics '$RUN/D00/main.csv'
+'$RUN/arch/rkcammon' --supervisor 1465796 --interval 1
+SIGTERM to run owner, rc=0
+
+## D01
+cwd $RUN/arch
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C HOME=/root CAMERA_STORAGE=local CAMERA_SOURCE_FPS=30 '$RUN/arch/camera_service' '$RECORDS/D01' -- '$RUN/arch/evrec' -d /dev/video5 -w 1920 -h 1080 --fps 30 --gop 15 --pre 3 --post 2 --ring-mb 64 --kbps 4000 --max-event-sec 30 --cooldown 2 --disk-min-mb 1000 --recover 0 --max-events 0 -o '$RECORDS/D01/event' --encoder-input dmabuf --detect --model '$MODEL' --det-score 0.45 --det-frames 3 --detect-selfpath /dev/video6 --selfpath-contiguous --selfpath-poll --selfpath-policy latest15 --npu-input dmabuf --selfpath-observe --selfpath-output sdk --selfpath-mean sampled --frame-metrics '$RUN/D01/main.csv'
+'$RUN/arch/rkcammon' --supervisor 1473656 --interval 1
+SIGTERM to run owner, rc=0
+
+## D02
+cwd $RUN/arch
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C HOME=/root CAMERA_STORAGE=local CAMERA_SOURCE_FPS=30 '$RUN/arch/camera_service' '$RECORDS/D02' -- '$RUN/arch/evrec' -d /dev/video5 -w 1920 -h 1080 --fps 30 --gop 15 --pre 3 --post 2 --ring-mb 64 --kbps 4000 --max-event-sec 30 --cooldown 2 --disk-min-mb 1000 --recover 0 --max-events 0 -o '$RECORDS/D02/event' --encoder-input dmabuf --detect --model '$MODEL' --det-score 0.45 --det-frames 3 --detect-selfpath /dev/video6 --selfpath-contiguous --selfpath-poll --selfpath-policy latest15 --npu-input dmabuf --selfpath-observe --selfpath-output nc8 --selfpath-mean sampled --frame-metrics '$RUN/D02/main.csv'
+'$RUN/arch/rkcammon' --supervisor 1481492 --interval 1
+SIGTERM to run owner, rc=0
+
+## W00
+cwd $RUN/arch
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C HOME=/root CAMERA_STORAGE=local CAMERA_SOURCE_FPS=30 unshare --net bash -ec 'ip link set dev lo up; exec "$@"' test '$RUN/arch/camera_service' '$RECORDS/W00' -- '$RUN/arch/evrec' -d /dev/video5 -w 1920 -h 1080 --fps 30 --gop 15 --pre 3 --post 2 --ring-mb 64 --kbps 4000 --max-event-sec 30 --cooldown 2 --disk-min-mb 1000 --recover 0 --max-events 0 --rtsp 18596 --rtsp-clients 2 --rtsp-deadline-s 5 --osd -o '$RECORDS/W00/event' --encoder-input dmabuf --detect --model '$MODEL' --det-score 0.45 --det-frames 3 --detect-selfpath /dev/video6 --selfpath-contiguous --selfpath-poll --selfpath-policy latest --npu-input dmabuf --selfpath-observe --selfpath-output sdk --selfpath-mean sampled
+nsenter -t 1489290 -n '$RUN/arch/rkcammon' --supervisor 1489290 --interval 1
+SIGTERM to run owner, rc=0
+
+## SB1
+cwd $RUN/arch
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C HOME=/root CAMERA_STORAGE=local CAMERA_SOURCE_FPS=30 unshare --net bash -ec 'ip link set dev lo up; exec "$@"' test '$RUN/arch/camera_service' '$RECORDS/SB1' -- '$RUN/arch/evrec' -d /dev/video5 -w 1920 -h 1080 --fps 30 --gop 15 --pre 3 --post 2 --ring-mb 64 --kbps 4000 --max-event-sec 30 --cooldown 2 --disk-min-mb 1000 --recover 0 --max-events 0 --rtsp 18596 --rtsp-clients 2 --rtsp-deadline-s 5 --osd -o '$RECORDS/SB1/event' --encoder-input dmabuf --detect --model '$MODEL' --det-score 0.45 --det-frames 3 --detect-selfpath /dev/video6 --selfpath-contiguous --selfpath-poll --selfpath-policy latest --npu-input dmabuf --selfpath-observe --selfpath-output sdk --selfpath-mean sampled --frame-metrics '$RUN/SB1/main.csv'
+nsenter -t 1497634 -n '$RUN/arch/rkcammon' --supervisor 1497634 --interval 1
+SIGTERM to run owner, rc=0
+
+## SF1
+cwd $RUN/arch
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C HOME=/root CAMERA_STORAGE=local CAMERA_SOURCE_FPS=30 unshare --net bash -ec 'ip link set dev lo up; exec "$@"' test '$RUN/arch/camera_service' '$RECORDS/SF1' -- '$RUN/arch/evrec' -d /dev/video5 -w 1920 -h 1080 --fps 30 --gop 15 --pre 3 --post 2 --ring-mb 64 --kbps 4000 --max-event-sec 30 --cooldown 2 --disk-min-mb 1000 --recover 0 --max-events 0 --rtsp 18596 --rtsp-clients 2 --rtsp-deadline-s 5 --osd -o '$RECORDS/SF1/event' --encoder-input dmabuf --detect --model '$MODEL' --det-score 0.45 --det-frames 3 --detect-selfpath /dev/video6 --selfpath-contiguous --selfpath-poll --selfpath-policy latest --npu-input dmabuf --selfpath-observe --selfpath-output nc8 --selfpath-mean sampled --frame-metrics '$RUN/SF1/main.csv'
+nsenter -t 1505693 -n '$RUN/arch/rkcammon' --supervisor 1505693 --interval 1
+SIGTERM to run owner, rc=0
+
+## SF2
+cwd $RUN/arch
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C HOME=/root CAMERA_STORAGE=local CAMERA_SOURCE_FPS=30 unshare --net bash -ec 'ip link set dev lo up; exec "$@"' test '$RUN/arch/camera_service' '$RECORDS/SF2' -- '$RUN/arch/evrec' -d /dev/video5 -w 1920 -h 1080 --fps 30 --gop 15 --pre 3 --post 2 --ring-mb 64 --kbps 4000 --max-event-sec 30 --cooldown 2 --disk-min-mb 1000 --recover 0 --max-events 0 --rtsp 18596 --rtsp-clients 2 --rtsp-deadline-s 5 --osd -o '$RECORDS/SF2/event' --encoder-input dmabuf --detect --model '$MODEL' --det-score 0.45 --det-frames 3 --detect-selfpath /dev/video6 --selfpath-contiguous --selfpath-poll --selfpath-policy latest --npu-input dmabuf --selfpath-observe --selfpath-output nc8 --selfpath-mean sampled --frame-metrics '$RUN/SF2/main.csv'
+nsenter -t 1513767 -n '$RUN/arch/rkcammon' --supervisor 1513767 --interval 1
+SIGTERM to run owner, rc=0
+
+## SB2
+cwd $RUN/arch
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C HOME=/root CAMERA_STORAGE=local CAMERA_SOURCE_FPS=30 unshare --net bash -ec 'ip link set dev lo up; exec "$@"' test '$RUN/arch/camera_service' '$RECORDS/SB2' -- '$RUN/arch/evrec' -d /dev/video5 -w 1920 -h 1080 --fps 30 --gop 15 --pre 3 --post 2 --ring-mb 64 --kbps 4000 --max-event-sec 30 --cooldown 2 --disk-min-mb 1000 --recover 0 --max-events 0 --rtsp 18596 --rtsp-clients 2 --rtsp-deadline-s 5 --osd -o '$RECORDS/SB2/event' --encoder-input dmabuf --detect --model '$MODEL' --det-score 0.45 --det-frames 3 --detect-selfpath /dev/video6 --selfpath-contiguous --selfpath-poll --selfpath-policy latest --npu-input dmabuf --selfpath-observe --selfpath-output sdk --selfpath-mean sampled --frame-metrics '$RUN/SB2/main.csv'
+nsenter -t 1521701 -n '$RUN/arch/rkcammon' --supervisor 1521701 --interval 1
+SIGTERM to run owner, rc=0
+
+## CB1
+cwd $RUN/arch
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C HOME=/root CAMERA_STORAGE=local CAMERA_SOURCE_FPS=30 unshare --net bash -ec 'ip link set dev lo up; exec "$@"' test '$RUN/arch/camera_service' '$RECORDS/CB1' -- '$RUN/arch/evrec' -d /dev/video5 -w 1920 -h 1080 --fps 30 --gop 15 --pre 3 --post 2 --ring-mb 64 --kbps 4000 --max-event-sec 30 --cooldown 2 --disk-min-mb 1000 --recover 0 --max-events 0 --rtsp 18596 --rtsp-clients 2 --rtsp-deadline-s 5 --osd -o '$RECORDS/CB1/event' --encoder-input dmabuf --detect --model '$MODEL' --det-score 0.45 --det-frames 3 --detect-selfpath /dev/video6 --selfpath-contiguous --selfpath-poll --selfpath-policy latest --npu-input dmabuf --selfpath-observe --selfpath-output sdk --selfpath-mean sampled
+nsenter -t 1529751 -n '$RUN/arch/rkcammon' --supervisor 1529751 --interval 1
+SIGTERM to run owner, rc=0
+
+## CF1
+cwd $RUN/arch
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C HOME=/root CAMERA_STORAGE=local CAMERA_SOURCE_FPS=30 unshare --net bash -ec 'ip link set dev lo up; exec "$@"' test '$RUN/arch/camera_service' '$RECORDS/CF1' -- '$RUN/arch/evrec' -d /dev/video5 -w 1920 -h 1080 --fps 30 --gop 15 --pre 3 --post 2 --ring-mb 64 --kbps 4000 --max-event-sec 30 --cooldown 2 --disk-min-mb 1000 --recover 0 --max-events 0 --rtsp 18596 --rtsp-clients 2 --rtsp-deadline-s 5 --osd -o '$RECORDS/CF1/event' --encoder-input dmabuf --detect --model '$MODEL' --det-score 0.45 --det-frames 3 --detect-selfpath /dev/video6 --selfpath-contiguous --selfpath-poll --selfpath-policy latest --npu-input dmabuf --selfpath-observe --selfpath-output nc8 --selfpath-mean sampled
+nsenter -t 1537616 -n '$RUN/arch/rkcammon' --supervisor 1537616 --interval 1
+SIGTERM to run owner, rc=0
+
+## CF2
+cwd $RUN/arch
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C HOME=/root CAMERA_STORAGE=local CAMERA_SOURCE_FPS=30 unshare --net bash -ec 'ip link set dev lo up; exec "$@"' test '$RUN/arch/camera_service' '$RECORDS/CF2' -- '$RUN/arch/evrec' -d /dev/video5 -w 1920 -h 1080 --fps 30 --gop 15 --pre 3 --post 2 --ring-mb 64 --kbps 4000 --max-event-sec 30 --cooldown 2 --disk-min-mb 1000 --recover 0 --max-events 0 --rtsp 18596 --rtsp-clients 2 --rtsp-deadline-s 5 --osd -o '$RECORDS/CF2/event' --encoder-input dmabuf --detect --model '$MODEL' --det-score 0.45 --det-frames 3 --detect-selfpath /dev/video6 --selfpath-contiguous --selfpath-poll --selfpath-policy latest --npu-input dmabuf --selfpath-observe --selfpath-output nc8 --selfpath-mean sampled
+nsenter -t 1545641 -n '$RUN/arch/rkcammon' --supervisor 1545641 --interval 1
+SIGTERM to run owner, rc=0
+
+## CB2
+cwd $RUN/arch
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C HOME=/root CAMERA_STORAGE=local CAMERA_SOURCE_FPS=30 unshare --net bash -ec 'ip link set dev lo up; exec "$@"' test '$RUN/arch/camera_service' '$RECORDS/CB2' -- '$RUN/arch/evrec' -d /dev/video5 -w 1920 -h 1080 --fps 30 --gop 15 --pre 3 --post 2 --ring-mb 64 --kbps 4000 --max-event-sec 30 --cooldown 2 --disk-min-mb 1000 --recover 0 --max-events 0 --rtsp 18596 --rtsp-clients 2 --rtsp-deadline-s 5 --osd -o '$RECORDS/CB2/event' --encoder-input dmabuf --detect --model '$MODEL' --det-score 0.45 --det-frames 3 --detect-selfpath /dev/video6 --selfpath-contiguous --selfpath-poll --selfpath-policy latest --npu-input dmabuf --selfpath-observe --selfpath-output sdk --selfpath-mean sampled
+nsenter -t 1553537 -n '$RUN/arch/rkcammon' --supervisor 1553537 --interval 1
+SIGTERM to run owner, rc=0
+
+## SF3
+cwd $RUN/arch
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C HOME=/root CAMERA_STORAGE=local CAMERA_SOURCE_FPS=30 unshare --net bash -ec 'ip link set dev lo up; exec "$@"' test '$RUN/arch/camera_service' '$RECORDS/SF3' -- '$RUN/arch/evrec' -d /dev/video5 -w 1920 -h 1080 --fps 30 --gop 15 --pre 3 --post 2 --ring-mb 64 --kbps 4000 --max-event-sec 30 --cooldown 2 --disk-min-mb 1000 --recover 0 --max-events 0 --rtsp 18596 --rtsp-clients 2 --rtsp-deadline-s 5 --osd -o '$RECORDS/SF3/event' --encoder-input dmabuf --detect --model '$MODEL' --det-score 0.45 --det-frames 3 --detect-selfpath /dev/video6 --selfpath-contiguous --selfpath-poll --selfpath-policy latest --npu-input dmabuf --selfpath-observe --selfpath-output nc8 --selfpath-mean sampled --frame-metrics '$RUN/SF3/main.csv'
+nsenter -t 1561544 -n '$RUN/arch/rkcammon' --supervisor 1561544 --interval 1
+SIGTERM to run owner, rc=0
+
+## SB3
+cwd $RUN/arch
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C HOME=/root CAMERA_STORAGE=local CAMERA_SOURCE_FPS=30 unshare --net bash -ec 'ip link set dev lo up; exec "$@"' test '$RUN/arch/camera_service' '$RECORDS/SB3' -- '$RUN/arch/evrec' -d /dev/video5 -w 1920 -h 1080 --fps 30 --gop 15 --pre 3 --post 2 --ring-mb 64 --kbps 4000 --max-event-sec 30 --cooldown 2 --disk-min-mb 1000 --recover 0 --max-events 0 --rtsp 18596 --rtsp-clients 2 --rtsp-deadline-s 5 --osd -o '$RECORDS/SB3/event' --encoder-input dmabuf --detect --model '$MODEL' --det-score 0.45 --det-frames 3 --detect-selfpath /dev/video6 --selfpath-contiguous --selfpath-poll --selfpath-policy latest --npu-input dmabuf --selfpath-observe --selfpath-output sdk --selfpath-mean sampled --frame-metrics '$RUN/SB3/main.csv'
+nsenter -t 1569485 -n '$RUN/arch/rkcammon' --supervisor 1569485 --interval 1
+SIGTERM to run owner, rc=0
+
+## SB4
+cwd $RUN/arch
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C HOME=/root CAMERA_STORAGE=local CAMERA_SOURCE_FPS=30 unshare --net bash -ec 'ip link set dev lo up; exec "$@"' test '$RUN/arch/camera_service' '$RECORDS/SB4' -- '$RUN/arch/evrec' -d /dev/video5 -w 1920 -h 1080 --fps 30 --gop 15 --pre 3 --post 2 --ring-mb 64 --kbps 4000 --max-event-sec 30 --cooldown 2 --disk-min-mb 1000 --recover 0 --max-events 0 --rtsp 18596 --rtsp-clients 2 --rtsp-deadline-s 5 --osd -o '$RECORDS/SB4/event' --encoder-input dmabuf --detect --model '$MODEL' --det-score 0.45 --det-frames 3 --detect-selfpath /dev/video6 --selfpath-contiguous --selfpath-poll --selfpath-policy latest --npu-input dmabuf --selfpath-observe --selfpath-output sdk --selfpath-mean sampled --frame-metrics '$RUN/SB4/main.csv'
+nsenter -t 1577402 -n '$RUN/arch/rkcammon' --supervisor 1577402 --interval 1
+SIGTERM to run owner, rc=0
+
+## SF4
+cwd $RUN/arch
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C HOME=/root CAMERA_STORAGE=local CAMERA_SOURCE_FPS=30 unshare --net bash -ec 'ip link set dev lo up; exec "$@"' test '$RUN/arch/camera_service' '$RECORDS/SF4' -- '$RUN/arch/evrec' -d /dev/video5 -w 1920 -h 1080 --fps 30 --gop 15 --pre 3 --post 2 --ring-mb 64 --kbps 4000 --max-event-sec 30 --cooldown 2 --disk-min-mb 1000 --recover 0 --max-events 0 --rtsp 18596 --rtsp-clients 2 --rtsp-deadline-s 5 --osd -o '$RECORDS/SF4/event' --encoder-input dmabuf --detect --model '$MODEL' --det-score 0.45 --det-frames 3 --detect-selfpath /dev/video6 --selfpath-contiguous --selfpath-poll --selfpath-policy latest --npu-input dmabuf --selfpath-observe --selfpath-output nc8 --selfpath-mean sampled --frame-metrics '$RUN/SF4/main.csv'
+nsenter -t 1585442 -n '$RUN/arch/rkcammon' --supervisor 1585442 --interval 1
+SIGTERM to run owner, rc=0
+
+## LF1
+cwd $RUN/arch
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C HOME=/root CAMERA_STORAGE=local CAMERA_SOURCE_FPS=30 unshare --net bash -ec 'ip link set dev lo up; exec "$@"' test '$RUN/arch/camera_service' '$RECORDS/LF1' -- '$RUN/arch/evrec' -d /dev/video5 -w 1920 -h 1080 --fps 30 --gop 15 --pre 3 --post 2 --ring-mb 64 --kbps 4000 --max-event-sec 30 --cooldown 2 --disk-min-mb 1000 --recover 0 --max-events 0 --rtsp 18596 --rtsp-clients 2 --rtsp-deadline-s 5 --osd -o '$RECORDS/LF1/event' --encoder-input dmabuf --detect --model '$MODEL' --det-score 0.45 --det-frames 3 --detect-selfpath /dev/video6 --selfpath-contiguous --selfpath-poll --selfpath-policy latest --npu-input dmabuf --selfpath-observe --selfpath-output nc8 --selfpath-mean sampled
+nsenter -t 1593382 -n '$RUN/arch/rkcammon' --supervisor 1593382 --interval 1
+SIGTERM to run owner, rc=0

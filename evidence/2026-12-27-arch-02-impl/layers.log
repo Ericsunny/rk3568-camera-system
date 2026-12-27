@@ -1,0 +1,100 @@
+=== candidate2-neon.cmd ===
+set -euo pipefail
+umask 077
+ulimit -c 0
+export LC_ALL=C.UTF-8 PYTHONDONTWRITEBYTECODE=1
+cd $RUN
+test "$(pwd -P)" = $RUN
+test "$(stat -c %u:%a .)" = "$(id -u):700"
+d=$DEPS
+export RGA_INC=$d/usr/include/rga RKNN_INC=$d/root/npu/3rdparty/rknpu2/include
+export INCS="-I$d/usr/include -I$RGA_INC -I$RKNN_INC"
+cxx=$(echo ~/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-*/bin/aarch64-linux-g++)
+cc=$(echo ~/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-*/bin/aarch64-linux-gcc)
+arm() (
+ export LD_LIBRARY_PATH="$(dirname "$cxx")/../lib"
+ make -j2 CC="$cc" CXX="$cxx" INCS="$INCS" LDFLAGS="-L$d/lib -Wl,-rpath-link,$d/lib/aarch64-linux-gnu" "$@"
+)
+export LD_LIBRARY_PATH="$(dirname "$cxx")/../lib"
+sysroot=$("$cc" -print-sysroot)
+cd candidate2
+
+"$cxx" -dM -E -x c++ /dev/null | grep -E '^#define (__ARM_NEON|__aarch64__) '
+dump=$(dirname "$cxx")/aarch64-linux-objdump
+"$dump" -dC arm-check/layout >arm-check/layout.S
+"$dump" -dC build/entrance-next/evrec >arm-check/evrec.S
+for f in arm-check/{layout,evrec}.S; do
+  echo "$f"
+  grep -m1 -E 'camera::yolo::Nc8Reader' "$f" | cut -c1-140
+  grep -m1 'smaxp' "$f"
+done
+(cd build/entrance-next && sha256sum --strict -c SHA256SUMS)
+sha256sum --strict --quiet -c source.sha256
+echo PASS_NEON_CODEGEN
+
+
+=== candidate2-neon.out ===
+#define __aarch64__ 1
+#define __ARM_NEON 1
+arm-check/layout.S
+  400afc:	9400044d 	bl	401c30 <int camera::yolo::decode<camera::yolo::Nc8Reader>(camera::yolo::Nc8Reader&, camera::yolo::Nc8Reader::View con
+  401eac:	4e28a400 	smaxp	v0.16b, v0.16b, v8.16b
+arm-check/evrec.S
+  4047c4:	d00000a1 	adrp	x1, 41a000 <int camera::yolo::decode<camera::yolo::Nc8Reader>(camera::yolo::Nc8Reader&, camera::yolo::Nc8Reader::Vi
+  41a01c:	4e28a400 	smaxp	v0.16b, v0.16b, v8.16b
+camera_demo: OK
+resolve_camera: OK
+camera_service: OK
+camera_delivery: OK
+camera_retention: OK
+evrec: OK
+rkcammon: OK
+camera_ready: OK
+config/final-demo.env: OK
+config/imx415-isp.env: OK
+config/imx415-isp-30.env: OK
+config/ov8858-isp.env: OK
+PASS_NEON_CODEGEN
+
+=== candidate2-neon.err ===
+
+=== candidate2-deps.cmd ===
+set -euo pipefail
+umask 077
+ulimit -c 0
+export LC_ALL=C.UTF-8 PYTHONDONTWRITEBYTECODE=1
+cd $RUN
+test "$(pwd -P)" = $RUN
+test "$(stat -c %u:%a .)" = "$(id -u):700"
+d=$DEPS
+export RGA_INC=$d/usr/include/rga RKNN_INC=$d/root/npu/3rdparty/rknpu2/include
+export INCS="-I$d/usr/include -I$RGA_INC -I$RKNN_INC"
+cxx=$(echo ~/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-*/bin/aarch64-linux-g++)
+cc=$(echo ~/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-*/bin/aarch64-linux-gcc)
+arm() (
+ export LD_LIBRARY_PATH="$(dirname "$cxx")/../lib"
+ make -j2 CC="$cc" CXX="$cxx" INCS="$INCS" LDFLAGS="-L$d/lib -Wl,-rpath-link,$d/lib/aarch64-linux-gnu" "$@"
+)
+export LD_LIBRARY_PATH="$(dirname "$cxx")/../lib"
+sysroot=$("$cc" -print-sysroot)
+cd candidate2
+
+set -e
+if grep -nr -E '#include ".*tools/' src/recorder src/detect src/event src/health; then exit 2; fi
+if grep -n -E 'rknn_|<rknn|rknn_api' src/detect/rga_preprocess.{cpp,hpp}; then exit 3; fi
+if grep -ni -E '#include .*(rknn|rga|socket|time\.h|stdio\.h)' src/detect/{selection.h,acceptance.c,acceptance.h,sampling.h,inference_options.h} src/event/{shadow.h,policy.c} src/health/{result_rate.h,detection_stats.h}; then exit 4; fi
+echo PASS_LAYER_INCLUDES
+for f in arm-check/{layout,evrec}.S; do
+  awk '/^[0-9a-f]+ <.*>:/ {nc=($0 ~ /decode<camera::yolo::Nc8Reader>/)} nc && /[[:space:]]smaxp[[:space:]]/ {sum++} END { if (!sum) exit 5; print FILENAME, "NC8 smaxp", sum }' "$f"
+done
+echo PASS_NEON_IN_READER
+
+
+=== candidate2-deps.out ===
+PASS_LAYER_INCLUDES
+arm-check/layout.S NC8 smaxp 7
+arm-check/evrec.S NC8 smaxp 7
+PASS_NEON_IN_READER
+
+=== candidate2-deps.err ===
+

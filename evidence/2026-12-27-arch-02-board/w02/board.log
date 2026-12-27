@@ -1,0 +1,106 @@
+=== precheck ===
+Linux 4.19.232 #68 SMP Sat Nov 21 03:50:36 UTC 2026 aarch64
+armed=default
+{"frames": 120, "fps": 30.00061765976066, "sequence_gaps": 0, "median_ms": 33.331999999063555, "max_ms": 33.43799999856856}
+CURRENT_READY
+decoded 31
+{"frames": 120, "fps": 30.00061765976066, "sequence_gaps": 0, "median_ms": 33.331999999063555, "max_ms": 33.43799999856856}
+latest15 gen=1 phase=1
+latest15 gen=1 phase=1
+session=1403848:1403898:1403945
+tick=1403848 2227237
+tick=1403898 2227289
+tick=1403945 2227324
+tick=1009 827
+tick=1368 1062
+tick=1397 1072
+{"schema_version":3,"owner":1403848,"recorder":1403898,"instance":6051204390615673,"now_ns":22832240628045,"pending":0,"pending_bytes":0,"oldest_s":0,"conflicts":0,"queued":0,"peak":0,"delivered":0,"errors":0,"retries":0,"closing":0,"admission":0,"blocked_ms":0,"orphans":1,"orphan_bytes":0,"orphan_oldest_s":0,"scanning":0,"rss_kib":92960,"fds":24,"max_temp_mc":55000,"frame":{"serial":1077,"sent_ns":22831791781583,"completed":16758,"dq_ns":22831777982540,"complete_ns":22831791734333,"phase":2,"epoch":1,"driver_seq":16759,"recovery_count":0,"gaps":0,"writer_progress":0,"queue_bytes":0,"queue_peak":0,"sealed":0,"failed":0,"busy":0,"generation":1,"health":1,"streak":0,"received":8377,"accepted":8377,"positive":0,"valid_ns":22831757620705,"stale":0,"result_age":{"source_ns":22831705578000,"ready_ns":22831755053455,"accept_ns":22831757620705,"src_to_ready_ns":49475455,"src_to_accept_ns":52042705,"ready_to_accept_ns":2567250},"event":0,"segment":0,"trigger_seq":0,"admission":0,"cooldown":0,"throttled":0,"open_reject":[0,0,0,0,0,0],"free_mb":1833,"preroll_ready":1,"admitted":0,"opened":0,"refused":0,"first_us":0,"last_us":0,"seal_ns":0,"preview_stop_ns":0,"skipped":0,"lag_packets":0,"volume_sample_ms":22823474,"preview_ns":22831791781583,"writer_ns":22831791781583,"clients":0,"preview_alloc_failures":0,"trigger_kind":0,"volume_state":1,"encoder_failures":0,"return_failures":0,"packet_alloc_failures":0,"reject":[0,0,0,0,0,0]}}
+VERIFIED
+npu_1g_opp_available
+MainPID=1403848
+Result=success
+NRestarts=0
+ActiveState=active
+NeedDaemonReload=yes
+boot_health_ok
+owner_verified
+=== recovery ===
+old_pair_verified
+fixture check ok
+Linux 4.19.232 #68 SMP Sat Nov 21 03:50:36 UTC 2026 aarch64
+armed=default
+{"frames": 120, "fps": 30.00116222987521, "sequence_gaps": 0, "median_ms": 33.33299999940209, "max_ms": 33.416999998735264}
+CURRENT_READY
+decoded 31
+{"frames": 120, "fps": 30.00116222987521, "sequence_gaps": 0, "median_ms": 33.33299999940209, "max_ms": 33.416999998735264}
+latest15 gen=1 phase=1
+latest15 gen=1 phase=1
+session=1635336:1635417:1635483
+tick=1635336 2577136
+tick=1635417 2577181
+tick=1635483 2577214
+tick=1009 827
+tick=1368 1062
+tick=1397 1072
+{"schema_version":3,"owner":1635336,"recorder":1635417,"instance":7005505986596778,"now_ns":25796927197636,"pending":0,"pending_bytes":0,"oldest_s":0,"conflicts":0,"queued":0,"peak":0,"delivered":0,"errors":0,"retries":0,"closing":0,"admission":0,"blocked_ms":0,"orphans":1,"orphan_bytes":0,"orphan_oldest_s":903,"scanning":0,"rss_kib":34664,"fds":24,"max_temp_mc":57777,"frame":{"serial":50,"sent_ns":25796841056794,"completed":742,"dq_ns":25796826830750,"complete_ns":25796841006627,"phase":2,"epoch":1,"driver_seq":743,"recovery_count":0,"gaps":0,"writer_progress":0,"queue_bytes":0,"queue_peak":0,"sealed":0,"failed":0,"busy":0,"generation":1,"health":1,"streak":0,"received":369,"accepted":369,"positive":0,"valid_ns":25796805182082,"stale":0,"result_age":{"source_ns":25796752418000,"ready_ns":25796804349082,"accept_ns":25796805182082,"src_to_ready_ns":51931082,"src_to_accept_ns":52764082,"ready_to_accept_ns":833000},"event":0,"segment":0,"trigger_seq":0,"admission":0,"cooldown":0,"throttled":0,"open_reject":[0,0,0,0,0,0],"free_mb":1828,"preroll_ready":1,"admitted":0,"opened":0,"refused":0,"first_us":0,"last_us":0,"seal_ns":0,"preview_stop_ns":0,"skipped":0,"lag_packets":0,"volume_sample_ms":25791848,"preview_ns":25796841056794,"writer_ns":25796841056794,"clients":0,"preview_alloc_failures":0,"trigger_kind":0,"volume_state":1,"encoder_failures":0,"return_failures":0,"packet_alloc_failures":0,"reject":[0,0,0,0,0,0]}}
+VERIFIED
+npu_1g_opp_available
+MainPID=1635336
+Result=success
+NRestarts=0
+ActiveState=active
+NeedDaemonReload=yes
+boot_health_ok
+owner_verified
+ORIGINAL_ORPHAN
+latest15
+exposure: 2025
+analogue_gain: 76
+no_observer
+proof_live_done
+=== old-before.log ===
+recordings/run-00000043/event_REDACTED-s107.packets.part 0 52917 600 0 1 1718681045.6658318510
+recordings/run-00000043/event_REDACTED-s107.part 0 52914 600 0 1 1718681047.8991654090
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  recordings/run-00000043/event_REDACTED-s107.packets.part
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  recordings/run-00000043/event_REDACTED-s107.part
+old_pair_verified
+
+=== after_stop.log ===
+[service] capture exit=0 last_completed=16910
+[service] last sample=1088 opened=0 sealed=0 seal_ns=0 preview_stop_ns=497292 encoder_failures=0 return_failures=0
+[service] peak=0 delivered=0 retries=0 errors=0 scans=520 failed=1
+[scan] disk=0 admit=0 existing=0 more=0 orphan=1
+[scan] disk=0 admit=0 existing=0 more=0 orphan=1
+prior_digest=cde88109a4e69b01d49c36a1dd1d3d3a8fa8f79ece7523271436a27e5716a9fd
+
+=== old-after-stop.log ===
+recordings/run-00000043/event_REDACTED-s107.packets.part 0 52917 600 0 1 1718681045.6658318510
+recordings/run-00000043/event_REDACTED-s107.part 0 52914 600 0 1 1718681047.8991654090
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  recordings/run-00000043/event_REDACTED-s107.packets.part
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  recordings/run-00000043/event_REDACTED-s107.part
+old_pair_verified
+
+=== recovery.old ===
+recordings/run-00000043/event_REDACTED-s107.packets.part 0 52917 600 0 1 1718681045.6658318510
+recordings/run-00000043/event_REDACTED-s107.part 0 52914 600 0 1 1718681047.8991654090
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  recordings/run-00000043/event_REDACTED-s107.packets.part
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  recordings/run-00000043/event_REDACTED-s107.part
+
+=== watchdog unit and end of recovery ===
+ActiveState=inactive
+SubState=dead
+2024-06-18T11:40:42+08:00
+25866.50 86223.31
+[25771.875352] rkisp rkisp-vir0: first params buf queue
+[25771.875518] rockchip-csi2-dphy1: dphy1, data_rate_mbps 891
+[25771.875552] rockchip-csi2-dphy csi2-dphy1: csi2_dphy_s_stream stream on:1, dphy1
+[25771.875560] imx415 1-001a: s_stream: 1. 1944x1097, hdr: 0, bpp: 12
+[25771.966707] imx415 1-001a: write reg array, sleep 30ms
+[25771.968062] imx415 1-001a: set vblank 0x481 vts 2250
+[25771.969400] imx415 1-001a: set exposure(shr0) 225 = cur_vts(2250) - val(2025)
+[25771.970375] imx415 1-001a: set analog gain 0x4c
+[25772.053322] rkisp-vir0: tx stream:4 lose frame:0, isp state:0x201 frame:122
+[25772.226027] rga2: unknown ioctl cmd!
+[25776.146968] rga2: unknown ioctl cmd!
+[25800.977588] rga2: unknown ioctl cmd!
+AFTERCARE_OK

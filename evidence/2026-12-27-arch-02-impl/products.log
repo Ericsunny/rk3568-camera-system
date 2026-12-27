@@ -1,0 +1,57 @@
+=== recheck2-products.cmd ===
+set -euo pipefail
+umask 077
+ulimit -c 0
+export LC_ALL=C.UTF-8 PYTHONDONTWRITEBYTECODE=1
+cd $RUN
+test "$(pwd -P)" = $RUN
+test "$(stat -c %u:%a .)" = "$(id -u):700"
+d=$DEPS
+export RGA_INC=$d/usr/include/rga RKNN_INC=$d/root/npu/3rdparty/rknpu2/include
+export INCS="-I$d/usr/include -I$RGA_INC -I$RKNN_INC"
+cxx=$(echo ~/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-*/bin/aarch64-linux-g++)
+cc=$(echo ~/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-*/bin/aarch64-linux-gcc)
+arm() (
+ export LD_LIBRARY_PATH="$(dirname "$cxx")/../lib"
+ make -j2 CC="$cc" CXX="$cxx" INCS="$INCS" LDFLAGS="-L$d/lib -Wl,-rpath-link,$d/lib/aarch64-linux-gnu" "$@"
+)
+export LD_LIBRARY_PATH="$(dirname "$cxx")/../lib"
+sysroot=$("$cc" -print-sysroot)
+
+cmp candidate2/build/entrance-next/SHA256SUMS recheck2/build/entrance-next/SHA256SUMS
+( cd recheck2/build/entrance-next; sha256sum --strict -c SHA256SUMS; cat SHA256SUMS )
+while read -r digest f; do
+    cmp "candidate2/build/entrance-next/$f" "recheck2/build/entrance-next/$f"
+done <candidate2/build/entrance-next/SHA256SUMS
+echo PASS_12_BYTE_IDENTICAL
+
+
+=== recheck2-products.out ===
+camera_demo: OK
+resolve_camera: OK
+camera_service: OK
+camera_delivery: OK
+camera_retention: OK
+evrec: OK
+rkcammon: OK
+camera_ready: OK
+config/final-demo.env: OK
+config/imx415-isp.env: OK
+config/imx415-isp-30.env: OK
+config/ov8858-isp.env: OK
+ed7831ca85dab5e20fc14fe2b9709b0d7fddc5acc2e784ad8c25bc78a560330c  camera_demo
+10d86b783b53abbe617d28d29e7069e5fdace011c4a6e5451c843b1a4054540c  resolve_camera
+bcddf4398690e3ac54893a088a5e2fe8932c3ba166f98f7880d0c3e841497dd6  camera_service
+fc0bd8bea906bd79dd69fced1444a766eb9945bca34784549bfc2f697bf7f633  camera_delivery
+a114bbb5a0696d98c80eef821b64b623c026b816a44a4cd558eba2ead7540913  camera_retention
+2fb3b39435b5293ba66a16e4be62a6e50541af4bfc3b71ac26b6589e811deab0  evrec
+67a8cf553e3ceec3b23a0212a5cb0dbcd277f61bca7e65941ece2b8e13031b32  rkcammon
+b29096d4b3ac3aa31ca198f584679e4871f95cde57612c6fb6d30f96cd366d2b  camera_ready
+3e2862fd124c6db25fc132c9314682a46248165ef14f5865ec1cc155856e866d  config/final-demo.env
+ef48bc3b999a7eacfb3b20c46a7e522ac4c5d1c709edc787ef21cd97ff7c938f  config/imx415-isp.env
+49778b69eb37dc9c77cdef2d92ae73b06c9081e87e4dd62c0ddcd99fd567d4ec  config/imx415-isp-30.env
+8475e56d262c644344726964f75fb45526ece42ce094791af470e99253c5ebc4  config/ov8858-isp.env
+PASS_12_BYTE_IDENTICAL
+
+=== recheck2-products.err ===
+
