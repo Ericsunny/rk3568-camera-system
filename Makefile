@@ -99,7 +99,8 @@ $(NEXT)/journal.o: src/storage/journal.c $(STORAGE_HEADERS) FORCE | $(NEXT)
 
 $(NEXT)/camera_service $(NEXT)/camera_retention $(NEXT)/camera_delivery: $(NEXT)/volume.o $(NEXT)/journal.o
 SUPERVISION := src/service/supervisor.cpp src/service/backlog.cpp
-SUPERVISION_HEADERS := src/storage/target.h src/resource/unique.h src/service/supervisor.h src/service/backlog.h src/service/lease.h src/service/receipt.h src/health/channel.h src/health/status.h
+SUPERVISION_HEADERS := src/service/recovery.h src/health/product.h src/health/readiness.h src/health/result_age.h src/detect/result_match.h src/storage/volume.h
+SUPERVISION_HEADERS += src/storage/target.h src/resource/unique.h src/service/supervisor.h src/service/backlog.h src/service/lease.h src/service/receipt.h src/health/channel.h src/health/status.h
 $(NEXT)/channel.o: src/health/channel.c src/health/channel.h FORCE | $(NEXT)
 	$(CC) $(CFLAGS) $(PTH) -c -o $@ $<
 $(HOST_NEXT)/channel.o: src/health/channel.c src/health/channel.h | $(HOST_NEXT)

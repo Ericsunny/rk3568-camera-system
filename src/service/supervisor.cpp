@@ -1,6 +1,7 @@
 // Single-threaded owner of four private process groups. File enumeration,
 // decoding, hash verification and reclamation all run outside this loop.
 #include "supervisor.h"
+#include "recovery.h"
 #include "backlog.h"
 #include "lease.h"
 #include "../resource/unique.h"
@@ -103,6 +104,9 @@ struct Group {
 struct Supervisor {
     fs::path bin,dir,root;
     bool once=false;
+    bool guarded=false, timed_out=false, retry_veto=false;
+    unsigned stable_epoch=0;
+    uint64_t epoch_base=0;
     bool managed=false, failed=false, closing=false, finished=false, final_scan=false;
     uint64_t instance=0,last_frame=0,writer_at=0,stop_at=0,drain_until=0;
     uint64_t next_scan=0,next_sweep=0,freeze_until=0,retention_budget=0;
@@ -159,6 +163,8 @@ struct Supervisor {
             archive.reset(retention::enroll(root,dir));
             retention_budget=limits.high*retention::mib;
         } else retention_budget=1024*retention::mib;
+        const char *policy=getenv("CAMERA_RECOVERY");
+        guarded=managed && !once && policy && !strcmp(policy,"guarded");
         status.open_pair();
         if (!publisher.open_local()) std::cerr<<"[service] local status unavailable\n";
         instance=now_ns()^(uint64_t(service_pid)<<32);
@@ -193,10 +199,21 @@ struct Supervisor {
             auto n=recv(status.parent.get(),&p,sizeof p,MSG_DONTWAIT|MSG_TRUNC);
             if (n<=0) break;
             if (n!=sizeof p || !channel_valid(&sample,&p,instance,now_ns())) {
+                retry_veto=true;
                 std::cerr<<"[service] invalid progress instance="<<instance<<"\n";
                 continue;
             }
             if (p.completed>sample.completed) last_frame=p.complete_ns;
+            if (guarded) {
+                if (p.phase==REOPENING || p.epoch!=sample.epoch) {
+                    stable_epoch=0;
+                    epoch_base=p.completed;
+                }
+                if (p.phase==CAPTURING && sample.phase==CAPTURING &&
+                    p.epoch==sample.epoch && p.completed-epoch_base>=30 && sample.completed &&
+                    p.completed>sample.completed && p.preroll_ready==1 && !p.admission &&
+                    product::volume_ok(p,p.sent_ns)) stable_epoch=p.epoch;
+            }
             if (!p.busy || !sample.busy || p.writer_progress!=sample.writer_progress) writer_at=now;
             if (p.sealed!=sample.sealed) next_scan=0;
             if (p.health!=sample.health || p.generation!=sample.generation)
@@ -221,7 +238,9 @@ struct Supervisor {
         if (now>=deadline) {
             std::cerr<<"[service] progress timeout instance="<<instance<<" ns="<<now
                      <<" phase="<<sample.phase<<" completed="<<sample.completed<<" epoch="<<sample.epoch<<"\n";
-            failed=true;
+            timed_out=true;
+            if (sample.phase!=CAPTURING || sample.epoch!=stable_epoch || flags ||
+                sample.admission || !product::volume_ok(sample,now)) retry_veto=true;
             stop_capture(now);
         }
     }
@@ -274,6 +293,7 @@ struct Supervisor {
                     b.count+jobs.size()<=capacity;
             result.reset();
             if (!ok) {
+                retry_veto=true;
                 flags|=ADMISSION_BACKLOG;
                 storage_audit.audited_ns=0;
                 next_audit=0;
@@ -288,7 +308,8 @@ struct Supervisor {
             if (audit_archive) {
                 // Only a successful, managed archive sweep supplies evidence.
                 next_audit=now+60*second;
-                storage_audit={managed ? scanner.started : 0,b.invalid_receipts,b.invalid_media,
+                storage_audit={managed && !b.incomplete && !b.conflicts ? scanner.started : 0,
+                         b.invalid_receipts,b.invalid_media,
                          b.failed_receipts,b.holds};
                 if (b.invalid_receipts!=last.invalid_receipts || b.invalid_media!=last.invalid_media ||
                     b.failed_receipts!=last.failed_receipts)
@@ -377,6 +398,8 @@ struct Supervisor {
             if (exiting || (once && now>=recorder.started+15*second)) stop_capture(now);
             if (recorder.reap()) {
                 finished=closing=true;
+                // The final writer receipt can arrive between progress() and waitpid().
+                if (guarded && timed_out) progress(now_ns());
                 failed|=recorder.code!=0;
                 drain_until=now+delivery_limit;
                 next_scan=0;
@@ -391,7 +414,10 @@ struct Supervisor {
         }
         if (cleaner.active()) {
             if (cleaner.reap()) {
-                if (cleaner.code) std::cerr<<"[retention] pass incomplete\n";
+                if (cleaner.code) {
+                    retry_veto=true;
+                    std::cerr<<"[retention] pass incomplete\n";
+                }
                 next_sweep=now+interval*second;
             } else if (closing || now>=cleaner.started+delivery_limit) {
                 cleaner.terminate();
@@ -415,6 +441,16 @@ struct Supervisor {
         view.orphan_bytes=last.orphan_bytes;
         view.orphan_oldest_s=last.orphan_oldest;
         publisher.publish(view,storage_audit);
+    }
+
+    bool retry_allowed() const {
+        return guarded && timed_out && !exiting && !failed && !retry_veto &&
+            finished && final_scan && scan_final && !flags && jobs.empty() && !retries &&
+            !recorder.active() && !recorder.code && !recorder.stopping &&
+            !cleaner.active() && !worker.active() && !scanner.active() &&
+            recovery::audited(last,storage_audit,stop_at) &&
+            recovery::drained(sample,stop_at,now_ns(),stable_epoch,run.policy.minimum) &&
+            recovery::released(exclusive.get(),run,storage) && !exiting;
     }
 
     void release() {
@@ -467,7 +503,15 @@ int supervise(int argc,char **argv) {
              <<" return_failures="<<s.sample.return_failures<<"\n";
     s.release();
     std::cerr<<"[service] peak="<<s.peak<<" delivered="<<s.delivered<<" retries="<<s.retries
-             <<" errors="<<s.errors<<" scans="<<s.scans<<" failed="<<s.failed<<"\n";
-    return s.failed ? 1 : 0;
+             <<" errors="<<s.errors<<" scans="<<s.scans<<" failed="<<(s.failed || s.timed_out)<<"\n";
+    if (s.retry_allowed()) {
+        if (!recovery::reserve(s.storage.fd) || !s.retry_allowed()) {
+            std::cerr<<"[service] retry budget unavailable or final check failed\n";
+            return 1;
+        }
+        std::cerr<<"[service] guarded retry after clean drain, instance="<<s.instance<<"\n";
+        if (!exiting) return recovery::retry_exit;
+    }
+    return s.failed || s.timed_out ? 1 : 0;
 }
 } // namespace service

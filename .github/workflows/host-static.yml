@@ -53,6 +53,9 @@ jobs:
       - name: Segment journal interruption and retention tests
         run: make test-journal
 
+      - name: Read-only health and guarded supervisor recovery
+        run: make -f tests/reliability/Makefile test
+
       - name: Supervisor progress, bounded queue and group shutdown
         run: make test-supervision test-delivery-queue
 
