@@ -207,12 +207,12 @@ FATAL[1]: S_FMT 1632x1224 失败: Device or resource busy
 ### 5.8 RKNN 消费者（NPU 零拷贝，`--rknn MODEL`）
 
 > ⚠️ **阶段说明(2026-10-23)**:本节描述的是**实验阶段的 native IO 尝试**,不是当前服务路径。
-> `camd --rknn` 默认走 `RGA 缩放到本地 RGB → rknn_inputs_set`；可选 `--npu-native` 仅输入侧使用 native，输出仍经 `rknn_outputs_get`。见 [历史零拷贝实验](../../zerocopy/README.md)。
+> `camd --rknn` 默认走 `RGA 缩放到本地 RGB → rknn_inputs_set`；可选 `--npu-native` 仅输入侧使用 native，输出仍经 `rknn_outputs_get`。见 [历史零拷贝实验](../../legacy/zerocopy/README.md)。
 
 **动机**：双摄采集需要实时分析；前面 §5.4 只做到 RGA 缩放，还没把 NPU 接进来。
 本节把"采集 buffer → RGA → NPU 输入 tensor"整条链做成零拷贝，CPU 一次都不搬。
 
-**实现要点**（`tools/camd.c`，`-DHAVE_RKNN`）：
+**实现要点**（`legacy/tools/camd.c`，`-DHAVE_RKNN`）：
 
 1. `rknn_init` 后取 `RKNN_QUERY_NATIVE_INPUT_ATTR`（不是普通 `INPUT_ATTR`），
    `rknn_create_mem(size_with_stride)` 拿到带 fd 的 tensor 内存，**`pass_through = 1`** 后
@@ -239,7 +239,7 @@ FATAL[1]: S_FMT 1632x1224 失败: Device or resource busy
 
 **诚实的边界**：
 
-- 只有 `rknn_run` + 触摸一个输出字节，**没有做 YOLOv8 解码/NMS**；所以现在报的是"推理跑通 + 时延"，不是"检测到几个目标"。完整解码在 `zerocopy/zc_npu.cpp`（L2 阶段的工具）里，接进 camd 是下一步。
+- 只有 `rknn_run` + 触摸一个输出字节，**没有做 YOLOv8 解码/NMS**；所以现在报的是"推理跑通 + 时延"，不是"检测到几个目标"。完整解码在 `legacy/zerocopy/zc_npu.cpp`（L2 阶段的工具）里，接进 camd 是下一步。
 - OV8858 通道是 BG10 原始 Bayer，RGA 只是当 8 bit 数据搬，NPU 看到的不是正常图像 → **该通道的检测结果无意义，只能用来验证零拷贝链路**。要出真检测必须走 ISP 的 NV12 通道。
 
 ### 5.9 又一次踩同一个坑：`kill -9` 打正在出流的进程
@@ -290,13 +290,13 @@ sh /root/regress.sh 1023                                                        
 对照实验脚本：`D:\vm\tmp_ov8858\exp_rga3.sh`（三臂/两设备/带 CPU time），
 `exp_bufdepth.sh`（buffer×深度扫描）。
 
-源码：[`tools/camd.c`](../../tools/camd.c)（单文件）、[`tools/regress.sh`](../../tools/regress.sh)。
+源码：[`legacy/tools/camd.c`](../../legacy/tools/camd.c)（单文件）、[`tools/regress.sh`](../../tools/regress.sh)。
 证据：[`evidence/2026-10-22-camd/`](../../evidence/2026-10-22-camd)。
 
 ## 8. 2026-10-23 阶段状态（后续更新见下文）
 
 > ⚠️ **阶段说明(2026-10-23)**:本节描述的是**实验阶段的 native IO 尝试**,不是当前服务路径。
-> 后续 `camd --rknn` 默认走 `RGA 缩放到本地 RGB → rknn_inputs_set`；可选 `--npu-native` 仅输入侧使用 native，输出仍经 `rknn_outputs_get`。表中“RKNN 消费者未接”是早期状态，后续实现见下方 §5.10 和 [历史零拷贝实验](../../zerocopy/README.md)。
+> 后续 `camd --rknn` 默认走 `RGA 缩放到本地 RGB → rknn_inputs_set`；可选 `--npu-native` 仅输入侧使用 native，输出仍经 `rknn_outputs_get`。表中“RKNN 消费者未接”是早期状态，后续实现见下方 §5.10 和 [历史零拷贝实验](../../legacy/zerocopy/README.md)。
 
 | 项 | 状态 | 说明 |
 |---|---|---|

@@ -106,7 +106,7 @@ reboot
 
 ### 4.2 编译
 
-> 以下是历史单文件编译命令，不能用于当前版本：现在 `evrec` 还依赖 `tools/rtsp_hub.c`，应参考仓库根目录 Makefile 的 `evrec` 目标。历史编译结果不是当前源码的板测结果。
+> 以下单文件命令仅用于追溯。旧版 `make evrec` 会链接 [旧 RTSP 模块](../../legacy/tools/rtsp_hub.c)。当前服务使用 `make entrance-next`，见[构建方法](../improvement/entrance-delivery.md)。
 
 ```bash
 cd /root

@@ -1,11 +1,7 @@
-/* rtsp_hub.c —— evrec 的 RTSP 服务端+分发环(H1 自 evrec.c 提炼, H3 多客户端化)
- *
- * H1: 单客户端行为等价替换(已验收, evidence/2026-10-28-H1关闭验证/)。
- * H3(docs/38): 每连接一线程(信令+发送同线程, cam_rtsp 模型), 共享分发环+
- *     每客户端私有游标; A1 锁内 memcpy 到私有缓冲 / A2 per-client seq·ssrc·
- *     marker / A3 SETUP 后 10s 半开超时; PLAY 名额满回 453+Retry-After(B2);
- *     B4 链路恢复清环+epoch; B3 环双上限(包数+字节); B5 每客户端统计口径。
- * g_stop → g_hub_stopping 的注入方式保持 H1 不变。
+/*
+ * Current RTSP/TCP preview. Each client owns a cursor and send state.
+ * Copy packets from the bounded ring while locked, send after unlocking.
+ * Capture recovery clears the ring and advances the stream epoch.
  */
 #define _GNU_SOURCE		/* memmem(glibc 只在 _GNU_SOURCE 下声明) */
 #include <stdio.h>
@@ -28,11 +24,9 @@
 #include <stdatomic.h>
 
 #include "rtsp_hub.h"		/* 包含自身接口: 原型/定义不匹配在编译期暴露 */
-#ifdef ENTRANCE_NEXT
-#include "../src/preview/rtsp_policy.h"
+#include "rtsp_policy.h"
 static struct rtsp_parameters pending_ps;
 static struct in_addr publish_addr;
-#endif
 #ifndef SIOCOUTQ
 #define SIOCOUTQ 0x5411		/* Linux: 发送队列里尚未确认的字节数 */
 #endif
@@ -97,11 +91,7 @@ struct txdiag {
 static FILE *g_rtp_trace;
 static const char *g_rtp_trace_path;
 static char g_rtp_trace_buf[1 << 20];	/* trace 全缓冲: 每包只 memcpy, 不落盘 */
-#ifdef ENTRANCE_NEXT
 static atomic_uint g_rtp_trace_n;
-#else
-static unsigned g_rtp_trace_n;
-#endif
 
 /* 行缓冲 + atexit 收尾: SIGTERM 走正常 return 时也把最后几行落盘 */
 static void rtp_trace_close(void)
@@ -122,12 +112,8 @@ static atomic_int g_rtsp_stopping;
 static atomic_uint_fast64_t g_rtsp_finish_by_ms;
 static pthread_mutex_t g_rtsp_lock = PTHREAD_MUTEX_INITIALIZER;
 
-#ifdef ENTRANCE_NEXT
 _Static_assert(ATOMIC_INT_LOCK_FREE == 2, "signal stop flag must be lock-free");
 static atomic_int g_hub_stopping;
-#else
-static volatile sig_atomic_t g_hub_stopping;
-#endif
 
 /* ---- 分发环(H3): 生产者写, N 个客户端按各自游标消费 ----
  * 环内 tag 连续: [oldest, next), 物理槽 = tag % PKB_MAX。条目归环所有,
@@ -148,14 +134,12 @@ static int g_pkb_mb = 8;	/* --rtsp-ring-mb(字节上限 MB), 字节优先构成�
 static uint64_t g_pkb_oldest_tag, g_pkb_next_tag;	/* 空环: oldest == next */
 static unsigned long g_pkb_bytes;	/* 环内字节总量(B3) */
 static unsigned long g_pkb_in, g_pkb_drop;	/* drop = 被逐出的包(hub 级) */
-#ifdef ENTRANCE_NEXT
-#include "../src/health/channel.h"
-#include "../src/health/telemetry_map.h"
-#include "../src/health/preview_live.h"
+#include "../health/channel.h"
+#include "../health/telemetry_map.h"
+#include "../health/preview_live.h"
 static int preview_fd=-1;
 static struct preview_live *preview_map;
 static unsigned preview_alloc_failures;
-#endif
 static int g_pkb_stop_local;
 static pthread_mutex_t g_pkb_lock = PTHREAD_MUTEX_INITIALIZER;
 static pthread_cond_t g_pkb_cond = PTHREAD_COND_INITIALIZER;
@@ -260,19 +244,13 @@ void rtsp_hub_set_stop(void)		/* evrec 的信号路径调用 */
 
 /* B4: 链路恢复后 epoch++ 并清环 —— 客户端不消费故障前的旧包, 各端
  * need_key=1, 从恢复后的下一个 IDR 重新起步(docs/38 §7a)。 */
-#ifdef ENTRANCE_NEXT
 static void reset_preview(int recovered)
-#else
-void rtsp_hub_notify_recover(void)
-#endif
 {
 	unsigned char *victims[PKB_MAX];
 	int i, nv = 0;
 
-#ifdef ENTRANCE_NEXT
 	pending_ps.sl = 0;
 	pthread_mutex_lock(&g_rtsp_lock);
-#endif
 	pthread_mutex_lock(&g_pkb_lock);
 	while (g_pkb_oldest_tag < g_pkb_next_tag) {
 		struct pktbuf *p = &g_pkb[g_pkb_oldest_tag % PKB_MAX];
@@ -283,7 +261,6 @@ void rtsp_hub_notify_recover(void)
 		g_pkb_oldest_tag++;
 	}
 	g_pkb_bytes = 0;
-#ifdef ENTRANCE_NEXT
 	if (recovered)
 		g_hub_epoch++;
 	else
@@ -300,22 +277,9 @@ void rtsp_hub_notify_recover(void)
 void rtsp_hub_notify_recover(void)
 {
 	reset_preview(1);
-#else
-	pthread_mutex_unlock(&g_pkb_lock);
-	for (i = 0; i < nv; i++)
-		free(victims[i]);
-
-	pthread_mutex_lock(&g_rtsp_lock);
-	g_hub_epoch++;
-	for (i = 0; i < RTSP_CLI_MAX; i++)
-		if (g_cli[i].used)
-			g_cli[i].need_key = 1;
-	pthread_mutex_unlock(&g_rtsp_lock);
-#endif
 }
 
 /* 从 Annex-B 缓冲解析 NAL, 记录 SPS/PPS(与 cam_rtsp.c 相同) */
-#ifdef ENTRANCE_NEXT
 static void publish_parameters(const uint8_t *data, int len)
 {
 	struct rtsp_parameters pair;
@@ -328,50 +292,6 @@ static void publish_parameters(const uint8_t *data, int len)
 	g_pps_len = pair.pl;
 	pthread_mutex_unlock(&g_nal_lock);
 }
-#else
-void rtsp_scan_nals(const uint8_t *d, int n)
-{
-	int i = 0;
-
-	while (i + 3 < n) {
-		int sc = 0, st, j, len;
-
-		if (d[i] == 0 && d[i + 1] == 0 && d[i + 2] == 1)
-			sc = 3;
-		else if (i + 4 < n && d[i] == 0 && d[i + 1] == 0 &&
-			 d[i + 2] == 0 && d[i + 3] == 1)
-			sc = 4;
-		if (!sc) {
-			i++;
-			continue;
-		}
-		st = i + sc;
-		j = st;
-		while (j + 3 < n) {
-			if (d[j] == 0 && d[j + 1] == 0 &&
-			    (d[j + 2] == 1 || (d[j + 2] == 0 && d[j + 3] == 1)))
-				break;
-			j++;
-		}
-		if (j + 3 >= n)
-			j = n;
-		len = j - st;
-		if (len > 0) {
-			int t = d[st] & 0x1f;
-
-			if (t == 7 && len < (int)sizeof(g_sps)) {
-				memcpy(g_sps, d + st, (size_t)len);
-				g_sps_len = len;
-			}
-			if (t == 8 && len < (int)sizeof(g_pps)) {
-				memcpy(g_pps, d + st, (size_t)len);
-				g_pps_len = len;
-			}
-		}
-		i = j;
-	}
-}
-#endif
 
 int rtsp_has_nal(const uint8_t *d, int n, int type)
 {
@@ -759,7 +679,6 @@ static int rtsp_count_fds(void)
 }
 
 /* 每秒一行的聚合日志: hub 行 + 每个 PLAY 中客户端一行(B5 字段) */
-#ifdef ENTRANCE_NEXT
 void rtsp_sample(struct progress_sample *sample, uint64_t now)
 {
 	if (pthread_mutex_trylock(&g_rtsp_lock)) return;
@@ -800,7 +719,6 @@ void rtsp_sample(struct progress_sample *sample, uint64_t now)
 	}
 	pthread_mutex_unlock(&g_rtsp_lock);
 }
-#endif
 void rtsp_stats_report(void)
 {
 	int i, conn = 0, play = 0, fds;
@@ -992,7 +910,6 @@ static void *rtsp_client_thread(void *arg)
 	char req[RTSP_REQ_MAX];
 	int reqlen = 0, cseq = 0;
 	uint64_t dl = 0;	/* A3: >0 = 该时刻前必须 PLAY, 否则按半开关闭 */
-#ifdef ENTRANCE_NEXT
 	char address[INET_ADDRSTRLEN];
 	struct sockaddr_in local;
 	socklen_t size = sizeof(local);
@@ -1001,7 +918,6 @@ static void *rtsp_client_thread(void *arg)
 	    !inet_ntop(AF_INET, publish_addr.s_addr ? &publish_addr : &local.sin_addr,
 		       address, sizeof(address)))
 		goto finish;
-#endif
 
 	/* ---- 信令阶段 ---- */
 	while (!g_rtsp_stopping && !g_hub_stopping) {
@@ -1069,11 +985,7 @@ static void *rtsp_client_thread(void *arg)
 				rtsp_b64(pps, pl, b64p);
 				snprintf(sdp, sizeof(sdp),
 					 "v=0\r\n"
-#ifdef ENTRANCE_NEXT
 					 "o=- 0 0 IN IP4 %s\r\n"
-#else
-					 "o=- 0 0 IN IP4 127.0.0.1\r\n"
-#endif
 					 "s=RK3568 Camera\r\n"
 					 "c=IN IP4 0.0.0.0\r\n"
 					 "t=0 0\r\n"
@@ -1083,24 +995,14 @@ static void *rtsp_client_thread(void *arg)
 					 "a=fmtp:" RTP_STRINGIFY(RTP_H264_PAYLOAD_TYPE) " packetization-mode=1;profile-level-id=%s;"
 					 "sprop-parameter-sets=%s,%s\r\n"
 					 "a=control:trackID=0\r\n",
-#ifdef ENTRANCE_NEXT
 					 address,
-#endif
 					 plid, b64s, b64p);
 				snprintf(out, sizeof(out),
 					 "RTSP/1.0 200 OK\r\nCSeq: %d\r\n"
-#ifdef ENTRANCE_NEXT
 					 "Content-Base: rtsp://%s:%d/live/\r\n"
-#else
-					 "Content-Base: rtsp://127.0.0.1:%d/live/\r\n"
-#endif
 					 "Content-Type: application/sdp\r\n"
 					 "Content-Length: %d\r\n\r\n%s",
-#ifdef ENTRANCE_NEXT
 					 cseq, address, g_rtsp_port,
-#else
-					 cseq, g_rtsp_port,
-#endif
 					 (int)strlen(sdp), sdp);
 			} else {
 				snprintf(out, sizeof(out),
@@ -1168,13 +1070,8 @@ static void *rtsp_client_thread(void *arg)
 			snprintf(out, sizeof(out),
 				 "RTSP/1.0 200 OK\r\nCSeq: %d\r\nSession: %s\r\n"
 				 "Range: npt=0.000-\r\n"
-#ifdef ENTRANCE_NEXT
 				 "RTP-Info: url=rtsp://%s:%d/live/trackID=0;seq=%u;rtptime=%u\r\n\r\n",
 				 cseq, c->session, address, g_rtsp_port,
-#else
-				 "RTP-Info: url=rtsp://127.0.0.1:%d/live/trackID=0;seq=%u;rtptime=%u\r\n\r\n",
-				 cseq, c->session, g_rtsp_port,
-#endif
 				 (unsigned)c->seq, (unsigned)ts0);
 			rc = rtsp_xwrite(c->fd, out, strlen(out));
 			if (rc < 0) {
@@ -1212,13 +1109,11 @@ static void *rtsp_client_thread(void *arg)
 			break;
 		pthread_mutex_lock(&g_rtsp_lock);
 		pthread_mutex_lock(&g_pkb_lock);
-#ifdef ENTRANCE_NEXT
 		if (g_pkb_stop_local || g_rtsp_stopping || g_hub_stopping) {
 			pthread_mutex_unlock(&g_pkb_lock);
 			pthread_mutex_unlock(&g_rtsp_lock);
 			break;
 		}
-#endif
 		/* 防御: 清环/恢复后 cursor 可能越过队尾, 收敛回去 */
 		if (c->cursor > g_pkb_next_tag)
 			c->cursor = g_pkb_next_tag;
@@ -1244,16 +1139,11 @@ static void *rtsp_client_thread(void *arg)
 		}
 		if (c->cursor >= g_pkb_next_tag) {
 			/* 已追平: 先放 rtsp 锁再等环(等待时不占两把锁) */
-#ifdef ENTRANCE_NEXT
 			uint64_t seen = g_pkb_next_tag;
 			pthread_mutex_unlock(&g_rtsp_lock);
 			while (!g_pkb_stop_local && !g_rtsp_stopping &&
 			       !g_hub_stopping && seen == g_pkb_next_tag)
 				pthread_cond_wait(&g_pkb_cond, &g_pkb_lock);
-#else
-			pthread_mutex_unlock(&g_rtsp_lock);
-			pthread_cond_wait(&g_pkb_cond, &g_pkb_lock);
-#endif
 			pthread_mutex_unlock(&g_pkb_lock);
 			continue;
 		}
@@ -1278,9 +1168,7 @@ static void *rtsp_client_thread(void *arg)
 				uint8_t *nb = realloc(c->sbuf, (size_t)flen);
 
 				if (!nb) {
-#ifdef ENTRANCE_NEXT
 					__atomic_add_fetch(&preview_alloc_failures,1,__ATOMIC_RELAXED);
-#endif
 					c->evicted++;
 					c->need_key = 1;
 					c->cursor = t + 1;
@@ -1322,9 +1210,7 @@ static void *rtsp_client_thread(void *arg)
 	}
 
 	/* ---- 收尾: 标记待回收, fd 归本线程关; accept 线程 join 后释放槽 ---- */
-#ifdef ENTRANCE_NEXT
 finish:
-#endif
 	{
 		int fd = c->fd;
 
@@ -1461,7 +1347,6 @@ static void *rtsp_accept_thread(void *arg)
 
 int rtsp_start(int port)
 {
-#ifdef ENTRANCE_NEXT
 	struct in_addr bind_addr = { .s_addr = htonl(INADDR_ANY) };
 	const char *bind_ip = getenv("RTSP_BIND_IPV4");
 	const char *publish_ip = getenv("RTSP_PUBLISH_IPV4");
@@ -1471,7 +1356,6 @@ int rtsp_start(int port)
 		fprintf(stderr, "invalid RTSP_BIND_IPV4 or RTSP_PUBLISH_IPV4\n");
 		return -1;
 	}
-#endif
 	g_rtsp_port = port;	/* H1 评审阻断一: hub 发送门/SDP/pkb_push 扫描门都读它 */
 	/* H1 遗留修复: 提炼时把 fopen 丢了 —— 830bf53 中 g_rtp_trace 无任何
 	 * 赋值点, --rtp-trace 自 H1 起路径只被存储、从未打开(死功能) */
@@ -1495,11 +1379,7 @@ int rtsp_start(int port)
 	setsockopt(g_rtsp_lfd, SOL_SOCKET, SO_REUSEADDR, &one, sizeof(one));
 	memset(&sa, 0, sizeof(sa));
 	sa.sin_family = AF_INET;
-#ifdef ENTRANCE_NEXT
 	sa.sin_addr = bind_addr;
-#else
-	sa.sin_addr.s_addr = htonl(INADDR_ANY);
-#endif
 	sa.sin_port = htons((uint16_t)port);
 	if (bind(g_rtsp_lfd, (struct sockaddr *)&sa, sizeof(sa)) < 0) {
 		perror("rtsp bind");
@@ -1507,7 +1387,6 @@ int rtsp_start(int port)
 		g_rtsp_lfd = -1;
 		return -1;
 	}
-#ifdef ENTRANCE_NEXT
 	/* Host tests bind an ephemeral port to avoid colliding with other jobs. */
 	socklen_t bound = sizeof(sa);
 	if (getsockname(g_rtsp_lfd, (struct sockaddr *)&sa, &bound) < 0 ||
@@ -1517,7 +1396,6 @@ int rtsp_start(int port)
 		return -1;
 	}
 	g_rtsp_port = port = ntohs(sa.sin_port);
-#endif
 	if (listen(g_rtsp_lfd, 8) < 0) {
 		perror("rtsp listen");
 		close(g_rtsp_lfd);
@@ -1552,9 +1430,7 @@ void rtsp_stop(void)
 	g_rtsp_stopping = 1;
 	pkb_set_stop();
 	if (g_rtsp_accept_started) {
-#ifdef ENTRANCE_NEXT
 		shutdown(g_rtsp_lfd, SHUT_RDWR);
-#endif
 		pthread_join(g_rtsp_accept_tid, NULL);
 		g_rtsp_accept_started = 0;
 	}
@@ -1677,11 +1553,7 @@ void rtsp_hub_set_ring_mb(int mb)
 /* 编码线程: 拷贝一份入环, 双上限(包数/字节)任一超限丢最旧。计数与队列
  * 同一把锁, 天然原子; free 一律锁外(victims 暂存, 单次最多 depth 个)。 */
 void pkb_push(const unsigned char *src, int len, unsigned seq, int key,
-#ifdef ENTRANCE_NEXT
 	      uint64_t media_ns)
-#else
-	      double ts_ms)
-#endif
 {
 	struct pktbuf *p;
 	unsigned char *copy;
@@ -1692,39 +1564,21 @@ void pkb_push(const unsigned char *src, int len, unsigned seq, int key,
 
 	if (!g_pkb_started || len <= 0)
 		return;
-#ifdef ENTRANCE_NEXT
 	/* Keep the existing 4 MiB client buffer limit as a second hard cap.
 	 * A skipped packet breaks the reference chain for every client. */
 	if ((unsigned long)len > ((unsigned long)g_pkb_mb << 20) || len > 4 * 1024 * 1024) {
 		reset_preview(0);
 		return;
 	}
-#endif
 	copy = malloc((size_t)len);
 	if (!copy) {
-#ifdef ENTRANCE_NEXT
 		__atomic_add_fetch(&preview_alloc_failures,1,__ATOMIC_RELAXED);
 		reset_preview(0);
-#else
-		pthread_mutex_lock(&g_pkb_lock);
-		g_pkb_drop++;
-		pthread_mutex_unlock(&g_pkb_lock);
-#endif
 		return;
 	}
 	memcpy(copy, src, (size_t)len);
-#ifdef ENTRANCE_NEXT
 	if (g_rtsp_port > 0)
 		publish_parameters(copy, len);
-#else
-	/* SDP 需要 SPS/PPS; 编码头没拿到时直接从码流里补(找到后不再扫) */
-	if (g_rtsp_port > 0) {
-		pthread_mutex_lock(&g_nal_lock);
-		if (!g_sps_len || !g_pps_len)
-			rtsp_scan_nals(copy, len);
-		pthread_mutex_unlock(&g_nal_lock);
-	}
-#endif
 
 	pthread_mutex_lock(&g_pkb_lock);
 	/* B3 双上限逐出: 候选已在分配前拒绝超限包，旧版清空后仍入环。
@@ -1749,11 +1603,7 @@ void pkb_push(const unsigned char *src, int len, unsigned seq, int key,
 	p->len = len;
 	p->seq = seq;
 	p->key = (unsigned char)(key ? 1 : 0);
-#ifdef ENTRANCE_NEXT
 	p->ts90 = rtsp_ticks(media_ns, g_ts_off);
-#else
-	p->ts90 = (uint32_t)(ts_ms * 90.0) + g_ts_off;	/* g_ts_off=注入回绕用, 0=无 */
-#endif
 	p->tag = tag;
 	g_pkb_next_tag = tag + 1;
 	g_pkb_bytes += (unsigned long)len - ev_bytes;
@@ -1802,13 +1652,11 @@ int pkb_start(int depth)
 		g_pkb_depth = 1;
 	if (g_pkb_depth > PKB_MAX)
 		g_pkb_depth = PKB_MAX;
-#ifdef ENTRANCE_NEXT
 	/* Start only after all previous clients have been joined. */
 	if (!preview_map) preview_map=telemetry_create(PREVIEW_MEMFD,sizeof(*preview_map),&preview_fd);
 	g_pkb_stop_local = 0;
 	g_hub_stopping = 0;
 	pending_ps.sl = g_sps_len = g_pps_len = 0;
-#endif
 	/* H3: 不再有独立 sender 线程 —— 每个客户端线程自己消费环 */
 	g_pkb_started = 1;
 	return 0;
@@ -1831,12 +1679,10 @@ void pkb_stop(void)
 	g_pkb_oldest_tag = g_pkb_next_tag;
 	pthread_mutex_unlock(&g_pkb_lock);
 	g_pkb_started = 0;
-#ifdef ENTRANCE_NEXT
 	if (preview_map) {
 		munmap(preview_map,sizeof(*preview_map));
 		close(preview_fd);
 		preview_map=NULL;
 		preview_fd=-1;
 	}
-#endif
 }

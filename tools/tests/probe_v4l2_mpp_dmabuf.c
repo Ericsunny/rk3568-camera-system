@@ -2,7 +2,7 @@
  * No diagnostic full-frame memcmp in timing; streams compared after capture.
  * Detection, RTSP and event writer disabled. Not production evrec. */
 #define main evrec_original_main
-#include "../evrec.c"
+#include "../../legacy/tools/evrec.c"
 #undef main
 #include <rockchip/mpp_task.h>
 #include <rockchip/mpp_meta.h>

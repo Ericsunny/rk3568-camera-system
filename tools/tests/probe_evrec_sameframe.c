@@ -2,7 +2,7 @@
  * Only aggregate mismatch counts are printed; captured images are not saved.
  */
 #define main evrec_application_main
-#include "../evrec.c"
+#include "../../legacy/tools/evrec.c"
 #undef main
 
 static int reference_context(const char *path, rknn_context *ctx)

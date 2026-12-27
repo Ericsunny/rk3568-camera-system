@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exercise extracted production functions with host substitutes, without a camera."""
+"""Exercise the historical recorder and RTSP functions with host substitutes, without a camera."""
 from pathlib import Path
 import argparse
 import os
@@ -7,7 +7,7 @@ import shutil
 import subprocess
 import tempfile
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2] / 'legacy/tools'
 
 
 def function(source, signature):
@@ -131,12 +131,21 @@ def main():
     args = parser.parse_args()
     evrec = (ROOT / 'evrec.c').read_text(encoding='utf-8')
     rtsp = (ROOT / 'rtsp_hub.c').read_text(encoding='utf-8')
+
+    def baseline(name):
+        repo = ROOT.parents[1]
+        paths = subprocess.check_output(['git', 'ls-tree', '--name-only', 'HEAD', '--',
+                                         'legacy/tools/' + name, 'tools/' + name],
+                                        cwd=repo, text=True).splitlines()
+        if len(paths) != 1:
+            parser.error('expected one committed reference for ' + name)
+        return subprocess.check_output(['git', 'show', 'HEAD:' + paths[0]],
+                                       cwd=repo, encoding='utf-8')
+
     if args.baseline == 'rtsp':
-        rtsp = subprocess.check_output(['git', 'show', 'HEAD:tools/rtsp_hub.c'],
-                                       cwd=ROOT.parent).decode('utf-8')
+        rtsp = baseline('rtsp_hub.c')
     elif args.baseline == 'recovery':
-        old = subprocess.check_output(['git', 'show', 'HEAD:tools/evrec.c'],
-                                      cwd=ROOT.parent).decode('utf-8')
+        old = baseline('evrec.c')
         evrec = evrec.replace(function(evrec, 'static int link_recover('),
                               function(old, 'static int link_recover('), 1)
     code = (PRELUDE + function(rtsp, 'void pkb_push(') + '\n' +

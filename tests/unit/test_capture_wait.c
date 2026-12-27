@@ -2,7 +2,7 @@
  * with a simulated clock, two poll fds, mmap on /dev/zero and ioctl doubles.
  * Unused vendor functions are discarded at link time. */
 #define main recorder_main
-#include "../../tools/evrec.c"
+#include "../../src/recorder/evrec.c"
 #undef main
 #include <assert.h>
 #include <stdarg.h>

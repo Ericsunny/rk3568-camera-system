@@ -1,6 +1,6 @@
 /* Real recorder ring -> queue -> file publication, unused SDK calls discarded. */
 #define main recorder_main
-#include "../../tools/evrec.c"
+#include "../../src/recorder/evrec.c"
 #undef main
 #include <assert.h>
 

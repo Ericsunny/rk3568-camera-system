@@ -56,7 +56,7 @@ static FILE *fake_fopen(const char *, const char *);
 #define mkdir fake_mkdir
 #define system fake_system
 #define fopen fake_fopen
-#include "../camd.c"
+#include "../../legacy/tools/camd.c"
 #undef main
 #undef open
 #undef close

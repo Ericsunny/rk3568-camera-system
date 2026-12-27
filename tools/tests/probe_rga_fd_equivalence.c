@@ -1,6 +1,6 @@
 /* Compare virtual-address and DMA-BUF fd RGA preprocessing on the same frame. */
 #define main evrec_original_main
-#include "../evrec.c"
+#include "../../legacy/tools/evrec.c"
 #undef main
 
 int main(int argc, char **argv)

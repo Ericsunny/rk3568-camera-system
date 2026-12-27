@@ -1,6 +1,8 @@
 # 事件录像与交付
 
-## 当前运行流程
+当前 #68 采用[双路采集和独立检测](../overview/architecture.md)。[写入器](../../src/storage/segment_writer.c)与[交付核对](../../src/service/reconcile.cpp)分开运行。构建与验证见[入口录像说明](../improvement/entrance-delivery.md)。
+
+## 历史录像流程
 
 入口为 `./camera_demo imx415-isp|ov8858-isp manual|detect NEW_RUN_DIRECTORY`，配置见 [`config/final-demo.env`](../../config/final-demo.env)。`evrec` 在一个采集进程中完成可选检测、编码与事件写入；RTSP 客户端各自发送，C++ `camera_service` 监管采集并启动独立的 `camera_delivery` 进程完成录像后的 MP4 交付，避免封装 I/O 直接阻塞采集循环。
 
@@ -19,7 +21,7 @@
 
 停止或分段时先停止入队、排空并 join 写线程，随后由主循环发布元数据；慢盘可能使收尾等待，文件系统永久卡住时不保证固定停止时限。事件打开和最终 JSON 发布仍在主线程；异步化不代表所有文件操作都不会影响采集。采集链路恢复时，编码器及其输入缓冲继续复用，因此重新打开设备后必须核对宽、高、stride 和缓冲长度；不匹配时退出。当前修改的设备故障场景尚未完整验证。
 
-当前代码见[系统运行说明](../overview/final-system.md)，[2026-11-08 的设备记录](../../evidence/2026-11-08-event-service/README.md)对应当时的版本。下列开发记录用于追溯当时的问题，旧“未完成”和解码器判据不作为当前状态。
+历史入口见[早期运行说明](../overview/final-system.md)，[2026-11-08 的设备记录](../../evidence/2026-11-08-event-service/README.md)对应当时的版本。下列开发记录用于追溯当时的问题，旧“未完成”和解码器判据不作为当前状态。
 
 <details>
 <summary>历史开发与问题记录</summary>
@@ -27,12 +29,12 @@
 ## 事件前后录像（evrec）—— 设计、实测与判据
 
 > **阅读提示（2026-11-06）**：本文按开发过程记录，前文“未完成”和 bug 是当时状态，不代表当前代码仍未实现或仍有这些缺陷。检测已集成至 `evrec`，同进程多事件已有实现和历史测试，见下文 §5；MP4 原生输出仍未实现。录像写入错误传播已修并完成主机故障注入，真实设备验证待执行，见 [验证范围](../acceptance/source-status.md)。历史实验不能自动作为当前版本板测结果。
-> `evrec.c` 内一段“单客户端”历史注释已过时；当前 RTSP 客户端管理在 `rtsp_hub.c`，参考 [多客户端设计记录](rtsp-multiclient.md)。
+> 这篇记录使用[历史录像程序](../../legacy/tools/evrec.c)的路径与行号。当前 #68 的客户端管理见 [RTSP 分发](../../src/preview/rtsp_hub.c) 和 [多客户端设计记录](rtsp-multiclient.md)。
 
 ### 1. 为什么不用 camd 直接写
 
 采集/检测（camd）与录像的失败模式不同：检测关心“每帧处理完没”，录像关心“事件前后 N 秒不被丢”。
-混在一个进程里，任一环卡住都会同时毁掉两者。所以独立成 `tools/evrec.c`。
+混在一个进程里，任一环卡住都会同时毁掉两者。所以当时独立成 `tools/evrec.c`，现保存在 [legacy/tools/evrec.c](../../legacy/tools/evrec.c)。
 
 ### 2. 结构
 

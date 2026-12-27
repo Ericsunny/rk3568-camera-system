@@ -2,7 +2,7 @@
 from pathlib import Path
 import subprocess,tempfile
 root=Path(__file__).resolve().parents[2]
-text=(root/'tools/evrec_detect_pipeline.h').read_text(encoding='utf-8')
+text=(root/'legacy/tools/evrec_detect_pipeline.h').read_text(encoding='utf-8')
 def function(name):
     a=text.index(name);opening=text.index('{',a);depth=0
     for i in range(opening,len(text)):

@@ -60,7 +60,7 @@ AE+AWB 双收敛,共 150 帧。
 
 ### 2.3 isp_wb(内核模块直写寄存器)——无效,且 rmmod 会挂
 
-`mini3a/isp_wb.c` 是直接写 ISP 寄存器(`0x0138/0x013c/…`)的模块。实测:
+`legacy/mini3a/isp_wb.c` 是直接写 ISP 寄存器(`0x0138/0x013c/…`)的模块。实测:
 
 ```
 echo 0x180 > /sys/module/isp_wb/parameters/gain_r    # 回读 384 ✓
@@ -73,7 +73,7 @@ echo 0x140 > /sys/module/isp_wb/parameters/gain_b
 
 ### 2.4 params 通路(正解)——生效
 
-`mini3a/params_poke.c` 走的是**官方通路**:填 `struct isp21_isp_params_cfg` → `QBUF` 到 params 节点 → 内核 `awbgain_config()` 在帧边界写寄存器。
+`legacy/mini3a/params_poke.c` 走的是**官方通路**:填 `struct isp21_isp_params_cfg` → `QBUF` 到 params 节点 → 内核 `awbgain_config()` 在帧边界写寄存器。
 
 **踩到的第一个坑**:工具里 `PARAMS_DEV` 硬编码 `/dev/video8`,但这套系统的 params 节点已经变成 **`/dev/video13`**(rkaiq 日志里那句 `get rkisp-input-params devname: /dev/video13` 正好印证)。直接跑会 `G_FMT: Invalid argument`。
 
@@ -383,7 +383,7 @@ CAMHW:E:Can not get isp params buffer, queued cnts:4              ← 每轮 114
 ### 8.6 复现
 
 ```bash
-# 配对跑两轮(板上,脚本见 tools/ab/pair_ab.sh)
+# 配对跑两轮(板上,脚本见 legacy/tools/ab/pair_ab.sh)
 bash /root/pair_ab.sh
 
 # 单臂

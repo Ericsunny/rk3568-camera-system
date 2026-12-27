@@ -12,7 +12,7 @@ static size_t test_fread(void *, size_t, size_t, FILE *);
 #define free test_free
 #define fread test_fread
 #define main evrec_original_main
-#include "../evrec.c"
+#include "../../legacy/tools/evrec.c"
 #undef main
 #undef malloc
 #undef free

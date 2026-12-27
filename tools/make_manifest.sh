@@ -25,7 +25,8 @@ echo "## 源码指纹(驱动与工具)"
 echo
 echo '| 文件 | md5 |'
 echo '|---|---|'
-for f in driver/ov8858_sm/ov8858_sm.c tools/evrec.c tools/camd.c tools/st_burn.c \
+for f in driver/ov8858_sm/ov8858_sm.c src/recorder/evrec.c src/preview/rtsp_hub.c \
+         legacy/tools/evrec.c legacy/tools/rtsp_hub.c legacy/tools/camd.c tools/st_burn.c \
          tools/gate_camera_boot.sh tools/check_3a_lifecycle.sh; do
   [ -f "$f" ] && echo "| \`$f\` | \`$(md5sum "$f" | cut -d' ' -f1)\` |"
 done

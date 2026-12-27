@@ -1,6 +1,6 @@
 /* Recorder, matcher, ring and real writer under a controlled frame clock. */
 #define main recorder_main
-#include "../../tools/evrec.c"
+#include "../../src/recorder/evrec.c"
 #undef main
 #include <assert.h>
 static _Thread_local uint64_t simulated_ns;

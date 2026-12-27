@@ -168,7 +168,7 @@ RK3568 的 CSI 是**两组独立 2-lane DPHY**,不是一个 4-lane PHY。单 sen
 - `csi.c` 的两处临时改动(HDRDBG 打印、5→9/6→13 重映射)**已 `git checkout` 回退**,内核与厂商一致。
 - 重编 + 刷 `/boot/Image-4.19.232`,内核到 **`#39`**(`SMP Thu Oct 22 09:56:53 UTC 2026`)。
 - `rkaiq_3A` 服务**恢复 enabled**(B-1 期间为测 HDR 曾 disable)。
-- HDR 能力锁定在已验证的 **B-2:应用层双次曝光融合**(`tools/hdr_demo.c`,1080p 净耗时 346 ms、4K 1285 ms,见 §4/§5)。
+- HDR 能力锁定在已验证的 **B-2:应用层双次曝光融合**(`legacy/tools/hdr_demo.c`,1080p 净耗时 346 ms、4K 1285 ms,见 §4/§5)。
 
 ### 7.6 遗留
 

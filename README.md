@@ -8,6 +8,8 @@
 
 *离线加速回放 · [S22 看板导出的 19 个采样点](evidence/2026-12-12-entrance-delivery/final.csv)。切换到结果年龄，可查看源帧到结果就绪、就绪到主路接受各用了多久。该窗口没有人员命中，未展示触发录像。*
 
+**[legacy/](legacy/README.md) 保存历史实验，不代表当前架构。** 现役服务从 [录像入口](src/recorder/main.cpp) 进入 [采集与录像主循环](src/recorder/evrec.c)，由 [RTSP 分发模块](src/preview/rtsp_hub.c) 处理预览。默认 `make` 和 `make entrance-next` 都可以在没有 `legacy/` 的源码树中构建。
+
 ## 为什么要分两路
 
 - **推理变慢时，主路还要及时归还缓冲。** V4L2 主路通过 DMA-BUF 将 NV12 输入借给 MPP。先暂存编码包，核对输入归还且 QBUF 成功后，再交给预录环和预览。[发布顺序](src/recorder/dispatch.c)
@@ -54,7 +56,7 @@ make test-rtsp-clients test-journal test-supervision test-delivery-queue
 
 ### 板端构建与使用
 
-准备匹配的 Rockchip BSP、rkaiq、MPP、RGA、RKNN 和 YOLOv8n 模型。仓库不含厂商 SDK 或模型。先核对[依赖、设备权限和模型摘要](docs/overview/final-system.md)，确认没有其他服务占用采集节点。
+准备匹配的 Rockchip BSP、rkaiq、MPP、RGA、RKNN 和 YOLOv8n 模型。仓库不含厂商 SDK 或模型。先核对[依赖、设备权限和模型摘要](docs/overview/final-system.md#目标环境)，确认没有其他服务占用采集节点。
 
 [服务健康与恢复条件](docs/improvement/rel-01-service-health.md)提供独立的只读检查，区分录制、检测、归档和时钟异常。仅在明确启用且完整收尾后才可请求重试。[#68 隔离实测](evidence/2026-12-27-rel-01-board/README.md)在三次受控进度超时后依次返回 75、75、1。默认启动策略保持不变。
 
@@ -70,7 +72,7 @@ make -j2 entrance-next
 <details>
 <summary>历史 #62 镜像上的前台示例（默认 1080p15）</summary>
 
-在已配置的空闲测试板上执行，末行使用尚不存在的绝对目录。
+这组命令显式构建 [旧录像程序](legacy/tools/evrec.c)，可执行文件位于仓库根目录。请在已配置的空闲测试板上执行，末行使用尚不存在的绝对目录。
 
 ```sh
 make -j2 entrance

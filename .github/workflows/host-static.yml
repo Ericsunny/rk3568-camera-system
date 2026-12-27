@@ -1,9 +1,9 @@
 name: host-static-checks
 on:
   push:
-    paths: [ 'Makefile', 'src/**', 'tests/**', 'tools/**', 'web/monitor/**', 'deploy/entrance30/**', 'driver/**', 'mini3a/**', 'config/**', '.github/**' ]
+    paths: [ 'Makefile', 'src/**', 'tests/**', 'tools/**', 'web/monitor/**', 'deploy/entrance30/**', 'driver/**', 'legacy/**', 'config/**', '.github/**' ]
   pull_request:
-    paths: [ 'Makefile', 'src/**', 'tests/**', 'tools/**', 'web/monitor/**', 'deploy/entrance30/**', 'driver/**', 'mini3a/**', 'config/**', '.github/**' ]
+    paths: [ 'Makefile', 'src/**', 'tests/**', 'tools/**', 'web/monitor/**', 'deploy/entrance30/**', 'driver/**', 'legacy/**', 'config/**', '.github/**' ]
 
 jobs:
   static:
@@ -19,8 +19,14 @@ jobs:
       - name: NV12 photometry and exposure timing
         run: make -f tests/iq/Makefile test
 
-      - name: Candidate launcher and host contracts
-        run: make -j2 test-entrance-next
+      - name: Current service builds independently of historical sources
+        run: |
+          isolated=$(mktemp -d "$RUNNER_TEMP/current.XXXXXXXX")
+          cp -R Makefile src tools tests config deploy "$isolated/"
+          make -C "$isolated" -Bn > "$isolated/default.plan"
+          grep -Fq "cd build/entrance-next && sha256sum " "$isolated/default.plan"
+          make -C "$isolated" -j2 test-entrance-next
+          make -Bn legacy >/dev/null
 
       - name: rkcammon 构建与主机回归
         run: |
@@ -77,7 +83,7 @@ jobs:
         run: |
           rc=0
           # 仅纯 glibc 工具:不依赖板端 rockchip/MPP/RKNN 头(那些只能在板上编译)
-          for f in tools/focus_score.c tools/hdr_demo.c tools/st_burn.c \
+          for f in tools/focus_score.c legacy/tools/hdr_demo.c tools/st_burn.c \
                    tools/regression/reg_switch.c tools/fi_probe.c tools/fi_test.c \
                    tools/streamoff_test.c tools/tryfmt_test.c; do
             [ -f "$f" ] || { echo "FAIL missing expected source: $f"; rc=1; continue; }
@@ -89,7 +95,7 @@ jobs:
           done
           exit $rc
 
-      - name: evrec 故障注入夹具主机集成测试(不访问设备)
+      - name: 历史 evrec 故障注入夹具主机集成测试(不访问设备)
         run: python3 tools/tests/test_evrec_preload.py
 
       - name: 补丁 unified diff 语法检查(不验证可应用性)
@@ -107,7 +113,7 @@ jobs:
       - name: mini3a 主机替身测试(不访问设备)
         run: python3 tools/tests/test_mini3a_host.py
 
-      - name: 固定演示配置启动检查(不访问设备)
+      - name: 历史 Shell 启动器配置检查(不访问设备)
         run: python3 tools/tests/test_camera_demo_profile.py
 
       - name: C++ 相机服务测试（主机替身，不访问设备）

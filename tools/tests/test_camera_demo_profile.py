@@ -13,10 +13,10 @@ ROOT = Path(__file__).resolve().parents[2]
 def main():
     with tempfile.TemporaryDirectory(prefix='camera demo ') as name:
         root = Path(name)
-        for part in ['tools','config','mock-bin']:
-            (root/part).mkdir()
-        script = root/'tools/run_camera_demo.sh'
-        script.write_bytes((ROOT/'tools/run_camera_demo.sh').read_bytes())
+        for part in ['legacy/tools','config','mock-bin']:
+            (root/part).mkdir(parents=True)
+        script = root/'legacy/tools/run_camera_demo.sh'
+        script.write_bytes((ROOT/'legacy/tools/run_camera_demo.sh').read_bytes())
         config = {}
         for line in (ROOT/'config/final-demo.env').read_text().splitlines():
             if line and not line.startswith('#'):
@@ -42,14 +42,15 @@ def main():
             'ss':'[ "${MOCK_PORT:-0}" = 1 ] && echo "LISTEN occupied"; exit 0\n',
             'ffmpeg':'exit 0\n',
             'ffprobe':'exit 0\n',
-            'python3':'shift 3; exec "$@"\n',  # service script, run directory, --
+            'python3':'[ "$1" = "$MOCK_SERVICE" ] || exit 42; shift 3; exec "$@"\n',  # service script, run directory, --
         }
         for tool,body in mocks.items():
             p=root/'mock-bin'/tool
             p.write_text('#!/bin/sh\n'+body)
             p.chmod(0o755)
         base=dict(os.environ,PATH=str(root/'mock-bin')+':'+os.environ['PATH'],
-                  MOCK_ARGV=str(root/'observed-args.txt'),MAX_EVENTS='1')
+                  MOCK_ARGV=str(root/'observed-args.txt'),MAX_EVENTS='1',
+                  MOCK_SERVICE=str(root/'legacy/tools/camera_service.py'))
         def run(mode,path,**extra):
             return subprocess.run(['sh',str(script),mode,str(path)],
                                   env=dict(base,**extra),capture_output=True,text=True,timeout=5)

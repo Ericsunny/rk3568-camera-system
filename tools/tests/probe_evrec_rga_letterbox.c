@@ -1,6 +1,6 @@
 /* Board-side: compare the actual evrec RGA paths on identical synthetic NV12. */
 #define main evrec_application_main
-#include "../evrec.c"
+#include "../../legacy/tools/evrec.c"
 #undef main
 
 int main(int argc, char **argv)

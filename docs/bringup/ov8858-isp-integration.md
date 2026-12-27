@@ -4,7 +4,7 @@
 
 ## 接入与控制
 
-传感器仍以 Bayer RAW10 输出；ISP 负责形成 NV12，`rkaiq` 负责相关图像控制。sensor 驱动提供模式、曝光、增益、消隐和格式等接口，应用根据媒体图定位对应采集节点。OV8858 的媒体拓扑跨 CIF 和 ISP 图，不能简单依赖固定 `/dev/video` 编号。[驱动](../../driver/ov8858_sm/ov8858_sm.c) · [设备树候选片段](../../driver/patches/rk3568-ov8858-isp-candidate.dtsi) · [媒体图查找](../../tools/resolve_camera.py)
+传感器仍以 Bayer RAW10 输出；ISP 负责形成 NV12，`rkaiq` 负责相关图像控制。sensor 驱动提供模式、曝光、增益、消隐和格式等接口，应用根据媒体图定位对应采集节点。OV8858 的媒体拓扑跨 CIF 和 ISP 图，不能简单依赖固定 `/dev/video` 编号。[驱动](../../driver/ov8858_sm/ov8858_sm.c) · [设备树候选片段](../../driver/patches/rk3568-ov8858-isp-candidate.dtsi) · [历史媒体图查找](../../legacy/tools/resolve_camera.py) · [C++ 解析器](../../tools/resolve_camera.cpp)
 
 曝光控制转换为传感器 1/16 行寄存器单位；增益按 real-gain 格式写入。VBLANK 与曝光上限随模式和 VTS 约束更新，模式表配置后重放缓存控制。#60 上在停止采流和 3A 隔离的条件下改变曝光、增益，寄存器读回与设置对应，RAW 抽样均值也有变化；两者同时变化，不能分别计算响应量。[控制读回](../../evidence/2026-11-10-camera-integration/ov8858-controls-60/readback.txt) · [RAW 抽样](../../evidence/2026-11-10-camera-integration/ov8858-controls-60/raw-samples.txt)
 

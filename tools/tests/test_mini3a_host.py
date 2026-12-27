@@ -11,7 +11,7 @@ import subprocess
 import tempfile
 import time
 
-SOURCE = (Path(__file__).resolve().parents[2] / 'mini3a/mini3a.c').read_text(encoding='utf-8')
+SOURCE = (Path(__file__).resolve().parents[2] / 'legacy/mini3a/mini3a.c').read_text(encoding='utf-8')
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -232,7 +232,7 @@ def full_program(work):
     wrappers = ['open','close','mmap','munmap','ioctl','poll','pthread_create','fclose']
     command = [os.environ.get('CC','cc'), '-std=gnu11','-Wall','-Wextra','-Werror',
                '-O1','-g','-pthread','-idirafter',os.environ['BSP_UAPI'],
-               str(ROOT/'mini3a/mini3a.c'),str(ROOT/'tools/tests/mini3a_fake_device.c'),
+               str(ROOT/'legacy/mini3a/mini3a.c'),str(ROOT/'tools/tests/mini3a_fake_device.c'),
                '-o',str(binary)]
     command += ['-Wl,--wrap='+name for name in wrappers]
     if os.environ.get('MINI3A_SANITIZE') == '1':

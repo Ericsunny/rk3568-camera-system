@@ -5,10 +5,10 @@
 # 重编 Image 刷 /boot —— 交叉编译流程见 tools/README.md,不在本文件覆盖范围。
 #
 # 常用:
-#   make              # 全部板端目标(apps 要求 RGA/RKNN 头与库齐全)
+#   make              # 当前入口服务、板端工具与 spy，需 RGA/RKNN 开发包
 #   make tools        # 板端工具组，不依赖 RGA/RKNN 开发包；rkcammon 使用 C++17
-#   make apps         # evrec / camd(需 librockchip_mpp + RGA/RKNN;
-#                     #   cam_rtsp 已删除(docs/38 H6), 产品入口=evrec --rtsp)
+#   make entrance-next # 当前服务，输出到 build/entrance-next/
+#   make legacy        # 历史 evrec、camd、配套程序和静态 HDR 演示
 #   make spy          # ioctlspy(LD_PRELOAD 注入库,-shared)
 #   make clean
 #
@@ -24,19 +24,19 @@ CFLAGS  ?= -O2 -Wall
 CXXFLAGS ?= -O2 -Wall -Wextra -std=c++17
 PTH     := -pthread
 
-# ---- 依赖探测: 缺头文件时提示；apps 固定使用 RGA+RKNN 组合 ----
+# ---- 依赖探测: 缺头文件时提示；录像程序使用 RGA+RKNN 组合 ----
 RGA_INC  ?= /usr/include/rga
 RKNN_INC ?= /root/npu/3rdparty/rknpu2/include
 
 HAVE_RGA  := $(shell test -f $(RGA_INC)/im2d.h      && echo 1)
 HAVE_RKNN := $(shell test -f $(RKNN_INC)/rknn_api.h && echo 1)
 
-DEFS := -DHAVE_RGA -DHAVE_RKNN   # apps 组专用; tools 组不依赖
+DEFS := -DHAVE_RGA -DHAVE_RKNN   # 录像程序专用，tools 组不依赖
 INCS := -I$(RGA_INC) -I$(RKNN_INC)
 APP_LIBS := -lrockchip_mpp -lrga -lrknnrt -lm
 
 ifndef HAVE_RGA
-$(warning RGA 头未找到: apps 将编译失败(可 make tools 先行))
+$(warning RGA 头未找到: 录像程序将编译失败(可 make tools 先行))
 endif
 ifndef HAVE_RKNN
 $(warning RKNN 头未找到($(RKNN_INC)): 可 make RKNN_INC=... 指定)
@@ -46,20 +46,22 @@ endif
 TOOLS := reg_switch fi_probe fi_test streamoff_test tryfmt_test \
          focus_score st_burn rkcammon
 
-APP_BIN := evrec camd camera_demo camera_service camera_delivery camera_retention resolve_camera
+LEGACY_BIN := evrec camd camera_demo camera_service camera_delivery camera_retention resolve_camera
 
-.PHONY: all tools apps entrance spy clean
+.PHONY: all tools apps legacy entrance spy clean
 
-all: tools apps spy
+all: tools entrance-next spy
 
-tools: $(TOOLS) hdr_demo
+tools: $(TOOLS)
 
-apps: $(APP_BIN)
+# Historical commands still produce their original top-level binaries.
+apps: $(LEGACY_BIN)
+legacy: apps hdr_demo
 
-# Single IMX415 service and its runtime helpers.
+# Historical #62 single IMX415 service and helpers.
 entrance: camera_demo resolve_camera camera_service camera_delivery camera_retention evrec
 
-# The six target executables and their profiles travel as one directory.
+# The target executables and their profiles travel as one directory.
 # Rebuild the small candidate set on every release build, even when only
 # the compiler, sysroot or external SDK headers changed.
 NEXT := build/entrance-next
@@ -76,9 +78,9 @@ WRITER_SRC := src/storage/segment_writer.c src/storage/segment_io.c src/storage/
 DETECT_CPP := src/detect/yolo.cpp src/detect/rga_preprocess.cpp src/detect/rknn_session.cpp
 SESSION_CPP := src/capture/device.cpp src/encode/setup.cpp
 RECORDER_CPP := src/recorder/main.cpp $(SESSION_CPP) $(DETECT_CPP)
-NEXT_RECORDER := tools/evrec.c src/recorder/dispatch.c tools/rtsp_hub.c src/health/progress_guard.c src/health/channel.c src/preview/rtsp_policy.c src/storage/volume.c $(EVENT_SRC) $(SESSION_SRC) $(DETECT_SRC) $(WRITER_SRC)
+NEXT_RECORDER := src/recorder/evrec.c src/recorder/dispatch.c src/preview/rtsp_hub.c src/health/progress_guard.c src/health/channel.c src/preview/rtsp_policy.c src/storage/volume.c $(EVENT_SRC) $(SESSION_SRC) $(DETECT_SRC) $(WRITER_SRC)
 STORAGE_HEADERS := src/storage/names.h src/storage/volume.h src/storage/journal.h src/config/recorder_options.h
-NEXT_HEADERS := tools/rtsp_hub.h $(wildcard tools/evrec*.h) src/health/progress_guard.h src/preview/rtsp_policy.h $(WRITER_SRC:.c=.h)
+NEXT_HEADERS := src/preview/rtsp_hub.h src/recorder/evrec_detect_pipeline.h tools/evrec_metrics.h tools/evrec_pipeline.h src/health/progress_guard.h src/preview/rtsp_policy.h $(WRITER_SRC:.c=.h)
 NEXT_CPP_HEADERS := src/resource/unique.h src/storage/target.h tools/camera_process.h tools/camera_json.h tools/camera_retention.h src/config/candidate.h src/detect/sampling.h
 NEXT_HEADERS += src/detect/sampling.h
 HOST_CC ?= cc
@@ -236,6 +238,15 @@ test-media-lifetime: | $(HOST_NEXT)
 test-detector: | $(HOST_NEXT)
 	$(HOST_CXX) -std=c++17 $(SDK_HOST_FLAGS) -Wextra tests/unit/test_detector.cpp $(DETECT_CPP) -o $(HOST_NEXT)/test_detector
 	$(HOST_NEXT)/test_detector
+ifneq ($(wildcard legacy),)
+# A complete checkout also tests the new decoder against the original.
+test-detector: test-legacy-yolo
+else
+	@echo "No legacy/ in this source package: skipping the historical YOLO comparison"
+endif
+
+.PHONY: test-legacy-yolo
+test-legacy-yolo: tests/unit/test_yolo_equivalence.c legacy/tools/evrec.c | $(HOST_NEXT)
 	$(HOST_CC) $(SDK_HOST_FLAGS) -c tests/unit/test_yolo_equivalence.c -o $(HOST_NEXT)/legacy_yolo.o
 	$(HOST_CXX) -std=c++17 $(SDK_HOST_FLAGS) $(HOST_NEXT)/legacy_yolo.o src/detect/yolo.cpp -Wl,--gc-sections -lm -o $(HOST_NEXT)/test_yolo
 	$(HOST_NEXT)/test_yolo
@@ -304,7 +315,7 @@ reg_switch: tools/regression/reg_switch.c
 fi_probe fi_test streamoff_test tryfmt_test focus_score st_burn: %: tools/%.c
 	$(CC) $(CFLAGS) $(PTH) -o $@ $< -lm
 
-hdr_demo: tools/hdr_demo.c
+hdr_demo: legacy/tools/hdr_demo.c
 	$(CC) $(CFLAGS) -std=gnu99 -o $@ $< -lm
 
 $(NEXT)/camera_ready: tools/camera_ready.cpp tools/camera_process.h src/health/readiness.h $(MONITOR_HEADERS) src/storage/volume.h src/detect/result_match.h FORCE | $(NEXT)
@@ -332,11 +343,15 @@ $(HOST_NEXT)/rkcammon: tools/rkcammon.cpp $(MONITOR_HEADERS) | $(HOST_NEXT)
 rkcammon: tools/rkcammon.cpp $(MONITOR_HEADERS)
 	$(CXX) $(CXXFLAGS) -o $@ $<
 
-evrec: tools/evrec.c tools/evrec_writer.h tools/evrec_metrics.h tools/evrec_pipeline.h src/detect/detection.h tools/evrec_detect_pipeline.h tools/evrec_selfpath.h tools/rtsp_hub.c tools/rtsp_hub.h
-	$(CC) $(CFLAGS) $(PTH) $(DEFS) $(INCS) -o $@ tools/evrec.c tools/rtsp_hub.c $(APP_LIBS)
+LEGACY_SRC := legacy/tools/evrec.c legacy/tools/rtsp_hub.c
+LEGACY_HEADERS := legacy/tools/evrec_writer.h legacy/tools/evrec_detect_pipeline.h \
+                  legacy/tools/evrec_selfpath.h legacy/tools/rtsp_hub.h \
+                  tools/evrec_metrics.h tools/evrec_pipeline.h src/detect/detection.h
+evrec: $(LEGACY_SRC) $(LEGACY_HEADERS)
+	$(CC) $(CFLAGS) $(PTH) $(DEFS) $(INCS) $(LDFLAGS) -o $@ $(LEGACY_SRC) $(APP_LIBS)
 
-camd: tools/camd.c
-	$(CC) $(CFLAGS) $(PTH) $(DEFS) $(INCS) -o $@ $< $(APP_LIBS)
+camd: legacy/tools/camd.c
+	$(CC) $(CFLAGS) $(PTH) $(DEFS) $(INCS) $(LDFLAGS) -o $@ $< $(APP_LIBS)
 
 camera_demo camera_service camera_delivery camera_retention: %: tools/%.cpp tools/camera_process.h tools/camera_json.h
 	$(CXX) $(CXXFLAGS) -pthread -o $@ $<
@@ -351,4 +366,4 @@ ioctlspy.so: tools/ioctlspy.c
 	$(CC) $(CFLAGS) -shared -fPIC -o $@ $< -ldl
 
 clean:
-	rm -f $(TOOLS) $(APP_BIN) hdr_demo ioctlspy.so
+	rm -f $(TOOLS) $(LEGACY_BIN) hdr_demo ioctlspy.so

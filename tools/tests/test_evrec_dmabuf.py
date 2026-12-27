@@ -6,7 +6,7 @@ import shlex
 import subprocess
 import tempfile
 
-SOURCE = (Path(__file__).resolve().parents[1] / 'evrec.c').read_text(encoding='utf-8')
+SOURCE = (Path(__file__).resolve().parents[2] / 'legacy/tools/evrec.c').read_text(encoding='utf-8')
 
 
 def function(signature):

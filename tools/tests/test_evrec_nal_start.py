@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-source = (Path(__file__).resolve().parents[1] / 'evrec.c').read_text(encoding='utf-8')
+source = (Path(__file__).resolve().parents[2] / 'legacy/tools/evrec.c').read_text(encoding='utf-8')
 start = source.index('static int h264_packet_flags(')
 end = source.index('\n}', start) + 2
 test = r'''

@@ -22,7 +22,7 @@ static int join_test(pthread_t thread, void **result)
 }
 #define pthread_create create_test
 #define pthread_join join_test
-#include "../evrec_writer.h"
+#include "../../legacy/tools/evrec_writer.h"
 #undef pthread_create
 #undef pthread_join
 

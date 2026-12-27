@@ -9,8 +9,8 @@
 #
 # 例: tools/check_claims.sh HEAD claims.txt
 #   claims.txt:
-#     tools/rtsp_hub.c:138:RTSP_CLI_MAX 10
-#     tools/rtsp_hub.c:1009:453 Too Many Connections
+#     src/preview/rtsp_hub.c:155:RTSP_CLI_MAX 10
+#     src/preview/rtsp_hub.c:1064:453 Too Many Connections
 set -u
 
 [ $# -eq 2 ] || { echo "用法: $0 <commit> <claims-file>" >&2; exit 2; }
