@@ -1,0 +1,37 @@
+=== build-facts.out ===
+Linux 5.4.0-216-generic x86_64 GNU/Linux
+gcc (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0
+g++ (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0
+GNU Make 4.2.1
+aarch64-linux-gcc.br_real (Buildroot 2018.02-rc3-g548dfbfc13-dirty) 9.3.0
+aarch64-linux-g++.br_real (Buildroot 2018.02-rc3-g548dfbfc13-dirty) 9.3.0
+qemu-aarch64 version 4.2.1 (Debian 1:4.2-3ubuntu6.30)
+Python 3.8.10
+ffmpeg version 4.2.7-0ubuntu0.1 Copyright (c) 2000-2022 the FFmpeg developers
+10a4e72c1133ef7510d392d17d79e73193f9eba8fe1dac9b4371ff02106ecc03  $DEPS/usr/include/rga/im2d.h
+75ca59f78182c0250f1aa5b07593a6dbec61c6ccd6e5b6a588419fdbcc332060  $DEPS/root/npu/3rdparty/rknpu2/include/rknn_api.h
+ac78cd73c12ce1d752574782264d51f2c35f92cdfa93c11ad71de847fa098cc9  $DEPS/lib/librga.so
+d31fc19c85b85f6091b2bd0f6af9d962d5264a4e410bfb536402ec92bac738e8  $DEPS/lib/librknnrt.so
+9db8192bf6d4bd927a9b48df5a4154af81fd72975a3ca180dab26ad1455d9323  $DEPS/lib/librockchip_mpp.so
+camera_demo: OK
+resolve_camera: OK
+camera_service: OK
+camera_delivery: OK
+camera_retention: OK
+evrec: OK
+rkcammon: OK
+camera_ready: OK
+config/final-demo.env: OK
+config/imx415-isp.env: OK
+config/imx415-isp-30.env: OK
+config/ov8858-isp.env: OK
+ENTRANCE_INPUTS_VERIFIED
+
+=== build-facts.err ===
+
+=== instructions-syntax.out ===
+PASS_SOURCE_COMMANDS_SYNTAX
+PASS_BOARD_COMMANDS_SYNTAX_ONLY
+
+=== instructions-syntax.err ===
+

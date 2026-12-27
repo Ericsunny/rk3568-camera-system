@@ -1,0 +1,21 @@
+{
+  "owner": 1635336,
+  "recorder": 1635417,
+  "instance": 7005505986596778,
+  "decoded": 31,
+  "pts_min": 2981,
+  "pts_max": 3018,
+  "n": 63,
+  "elapsed_ns": 62365428975,
+  "completed": 1871,
+  "accepted": 936,
+  "valid_ns": 62399543769,
+  "fps": 30.00059537392126,
+  "hz": 15.000109671715315,
+  "gaps": 0,
+  "errors": 0,
+  "last_complete": 2815,
+  "last_accepted": 1406,
+  "boot_ready": true,
+  "armed_default": true
+}

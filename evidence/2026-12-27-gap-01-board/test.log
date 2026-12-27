@@ -1,0 +1,9 @@
+$ python3 -I -B -X utf8 w02/verify.py
+G00 epoch=1 frames=625 fps=30.000678 hold99=15.027835 ms
+G01 epoch=1 frames=744 fps=30.000673 hold99=15.216710 ms
+G02 epoch=1 frames=119 fps=30.000765 hold99=16.646001 ms
+G02 epoch=2 frames=697 fps=30.000625 hold99=14.956085 ms
+G02 reopen=1 interval=379.565000 ms missing_known=0
+RESTORED 30.000595 FPS 15.000110 Hz, 31 preview frames, 63 status samples
+PASS GAP-01 total=2185
+exit=0

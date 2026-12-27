@@ -1,0 +1,31 @@
+/* Reproduce the exact continuity block with and without managed progress. */
+#include "src/health/channel.h"
+#include <inttypes.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(int argc, char **argv)
+{
+    struct progress_channel monitor={0};
+    struct { uint32_t sequence; } b;
+    unsigned g_capture_epoch, last=0;
+    uint64_t source_dq_ns;
+    int active=argc>1 && atoi(argv[1]);
+    char group[32];
+    while (scanf("%31s %u %u %" SCNu64,group,&g_capture_epoch,&b.sequence,&source_dq_ns)==4) {
+        if (active && last!=g_capture_epoch) {
+            /* report_progress after streamon resets dq_ns on a new epoch. */
+            monitor.latest.epoch=g_capture_epoch;
+            monitor.latest.dq_ns=0;
+        }
+        if (last && last!=g_capture_epoch) ++monitor.latest.recovery_count;
+        last=g_capture_epoch;
+		if (monitor.latest.dq_ns && monitor.latest.epoch==g_capture_epoch &&
+		    b.sequence!=monitor.latest.driver_seq+1u) ++monitor.latest.gaps;
+		monitor.latest.dq_ns=source_dq_ns;
+		monitor.latest.driver_seq=b.sequence;
+        printf("%s,%d,%u,%u,%" PRIu64 ",%u\n",group,active,g_capture_epoch,b.sequence,
+               monitor.latest.gaps,monitor.latest.recovery_count);
+    }
+    return ferror(stdin) ? 2 : 0;
+}

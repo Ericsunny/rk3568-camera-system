@@ -1,0 +1,1 @@
+timeout 12 ffmpeg -nostdin -hide_banner -loglevel error -xerror -err_detect explode -rtsp_transport tcp -probesize 32768 -analyzeduration 0 -threads 1 -i rtsp://127.0.0.1:8554/live -an -frames:v 31 -filter_threads 1 -vf scale=16:16 -threads:v 1 -vsync 0 -enc_time_base 1:90000 -f framemd5 -

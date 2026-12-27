@@ -1,0 +1,6 @@
+[service] capture exit=0 last_completed=201261
+[service] last sample=12933 opened=0 sealed=0 seal_ns=0 preview_stop_ns=398417 encoder_failures=0 return_failures=0
+[service] peak=0 delivered=0 retries=0 errors=0 scans=6167 failed=1
+[scan] disk=0 admit=0 existing=0 more=0 orphan=1
+[scan] disk=0 admit=0 existing=0 more=0 orphan=1
+prior_digest=cde88109a4e69b01d49c36a1dd1d3d3a8fa8f79ece7523271436a27e5716a9fd

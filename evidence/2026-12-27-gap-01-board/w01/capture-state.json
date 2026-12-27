@@ -1,0 +1,204 @@
+[
+  {
+    "phase": "before",
+    "ns": 22245504339092,
+    "name": "G00",
+    "irq": {
+      "18": 1940382,
+      "24": 407641,
+      "30": 663079,
+      "35": 0,
+      "36": 0,
+      "38": 2654482,
+      "39": 1327153,
+      "40": 2116770
+    },
+    "temp": [
+      55000,
+      51875
+    ],
+    "clocks": {
+      "cpu": [
+        408000,
+        1992000,
+        1992000,
+        1992000,
+        1992000,
+        1992000,
+        1992000,
+        1992000,
+        1992000000
+      ],
+      "npu": [
+        200000000,
+        1000000000,
+        600000000,
+        600000000,
+        600000000,
+        600000000
+      ],
+      "dmc": [
+        324000000,
+        1560000000,
+        780000000,
+        780000000,
+        780000000
+      ],
+      "uv": 825000,
+      "gov": [
+        "interactive",
+        "rknpu_ondemand",
+        "dmc_ondemand"
+      ],
+      "steps": [
+        4,
+        80
+      ],
+      "rail": [
+        "vdd_logic               1    5      0   850mV     0mA   500mV  1350mV",
+        "vdd_logic                                              0mV     0mV",
+        "vdd_npu                 1    2      0   825mV     0mA   500mV  1350mV",
+        "vdd_npu                                                0mV     0mV"
+      ]
+    },
+    "exposure": "exposure: 2025\nanalogue_gain: 71",
+    "available": 1558480,
+    "free": 1834
+  },
+  {
+    "phase": "active",
+    "ns": 22246571486283,
+    "name": "G00",
+    "irq": {
+      "18": 1940382,
+      "24": 407641,
+      "30": 663100,
+      "35": 0,
+      "36": 0,
+      "38": 2654579,
+      "39": 1327199,
+      "40": 2116839
+    },
+    "temp": [
+      53125,
+      51250
+    ],
+    "clocks": {
+      "cpu": [
+        408000,
+        1992000,
+        1416000,
+        1416000,
+        1416000,
+        1416000,
+        1416000,
+        1416000,
+        1416000000
+      ],
+      "npu": [
+        200000000,
+        1000000000,
+        600000000,
+        600000000,
+        600000000,
+        600000000
+      ],
+      "dmc": [
+        324000000,
+        1560000000,
+        1560000000,
+        1560000000,
+        1560000000
+      ],
+      "uv": 825000,
+      "gov": [
+        "interactive",
+        "rknpu_ondemand",
+        "dmc_ondemand"
+      ],
+      "steps": [
+        4,
+        82
+      ],
+      "rail": [
+        "vdd_logic               1    5      0   850mV     0mA   500mV  1350mV",
+        "vdd_logic                                              0mV     0mV",
+        "vdd_npu                 1    2      0   825mV     0mA   500mV  1350mV",
+        "vdd_npu                                                0mV     0mV"
+      ]
+    },
+    "exposure": "exposure: 2025\nanalogue_gain: 71",
+    "available": 1530136,
+    "free": 1834,
+    "topology": {
+      "main": "Format Video Capture Multiplanar:\n\tWidth/Height      : 1920/1080\n\tPixel Format      : 'NV12' (Y/CbCr 4:2:0)\n\tField             : None\n\tNumber of planes  : 1\n\tFlags             : \n\tColorspace        : Default\n\tTransfer Function : Default\n\tYCbCr/HSV Encoding: Default\n\tQuantization      : Full Range\n\tPlane 0           :\n\t   Bytes per Line : 1920\n\t   Size Image     : 3110400\nSelection Video Capture: crop, Left 0, Top 0, Width 1920, Height 1080, Flags:",
+      "side": "Format Video Capture Multiplanar:\n\tWidth/Height      : 640/360\n\tPixel Format      : 'NV12' (Y/CbCr 4:2:0)\n\tField             : None\n\tNumber of planes  : 1\n\tFlags             : \n\tColorspace        : Default\n\tTransfer Function : Default\n\tYCbCr/HSV Encoding: Default\n\tQuantization      : Full Range\n\tPlane 0           :\n\t   Bytes per Line : 640\n\t   Size Image     : 345600\nSelection Video Capture: crop, Left 0, Top 0, Width 1920, Height 1080, Flags:"
+    }
+  },
+  {
+    "phase": "after",
+    "ns": 22267065071300,
+    "name": "G00",
+    "irq": {
+      "18": 1940382,
+      "24": 407641,
+      "30": 663705,
+      "35": 0,
+      "36": 0,
+      "38": 2656998,
+      "39": 1328409,
+      "40": 2118793
+    },
+    "temp": [
+      52500,
+      50000
+    ],
+    "clocks": {
+      "cpu": [
+        408000,
+        1992000,
+        1416000,
+        1416000,
+        1416000,
+        1416000,
+        1416000,
+        1416000,
+        1416000000
+      ],
+      "npu": [
+        200000000,
+        1000000000,
+        600000000,
+        600000000,
+        600000000,
+        600000000
+      ],
+      "dmc": [
+        324000000,
+        1560000000,
+        324000000,
+        324000000,
+        324000000
+      ],
+      "uv": 825000,
+      "gov": [
+        "interactive",
+        "rknpu_ondemand",
+        "dmc_ondemand"
+      ],
+      "steps": [
+        4,
+        84
+      ],
+      "rail": [
+        "vdd_logic               1    5      0   850mV     0mA   500mV  1350mV",
+        "vdd_logic                                              0mV     0mV",
+        "vdd_npu                 1    2      0   825mV     0mA   500mV  1350mV",
+        "vdd_npu                                                0mV     0mV"
+      ]
+    },
+    "exposure": "exposure: 2025\nanalogue_gain: 71",
+    "available": 1557404,
+    "free": 1834
+  }
+]

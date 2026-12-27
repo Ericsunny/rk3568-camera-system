@@ -1,0 +1,80 @@
+{
+  "title": "ARCH-02　让推理频率、录像和事件策略各自演进",
+  "headingCount": 6,
+  "tables": 6,
+  "columnsComplete": true,
+  "diagrams": [
+    {
+      "nodes": 16,
+      "lines": 17,
+      "width": 821,
+      "height": 1092,
+      "unparsed": false
+    },
+    {
+      "nodes": 14,
+      "lines": 14,
+      "width": 1083,
+      "height": 1361,
+      "unparsed": false
+    }
+  ],
+  "htmlOverflow": false
+}
+PASS marked + Edge + Mermaid, diagrams=2
+{
+  "title": "ARCH-02　目标架构与验收依据",
+  "headingCount": 4,
+  "tables": 1,
+  "columnsComplete": true,
+  "diagrams": [],
+  "htmlOverflow": false
+}
+PASS marked + Edge + Mermaid, diagrams=0
+Local target checks (including SHA256SUMS generated alongside this log): 150; missing: 0
+Focused links: 45
+README.md -> docs/improvement/arch-02-camera-inference.md
+docs/improvement/README.md -> docs/improvement/arch-02-camera-inference.md
+docs/improvement/README.md -> docs/overview/architecture.md
+docs/improvement/README.md -> docs/improvement/worklog.md
+docs/improvement/arch-02-camera-inference.md -> docs/overview/architecture.md
+docs/improvement/arch-02-camera-inference.md -> evidence/2026-12-27-arch-02/report.md
+docs/improvement/arch-02-camera-inference.md -> evidence/2026-12-27-arch-02/raw.csv
+docs/improvement/arch-02-camera-inference.md -> docs/adr.md
+docs/improvement/arch-02-camera-inference.md -> tools/camera_demo.cpp
+docs/improvement/arch-02-camera-inference.md -> src/service/supervisor.cpp
+docs/improvement/arch-02-camera-inference.md -> src/recorder/evrec.c
+docs/improvement/arch-02-camera-inference.md -> src/detect/worker.c
+docs/improvement/arch-02-camera-inference.md -> src/detect/result_match.c
+docs/improvement/arch-02-camera-inference.md -> src/detect/sampling.h
+docs/improvement/arch-02-camera-inference.md -> src/event/policy.c
+docs/improvement/arch-02-camera-inference.md -> src/event/preroll.c
+docs/improvement/arch-02-camera-inference.md -> src/capture/device.cpp
+docs/improvement/arch-02-camera-inference.md -> src/encode/mpp_session.c
+docs/improvement/arch-02-camera-inference.md -> src/detect/rga_preprocess.cpp
+docs/improvement/arch-02-camera-inference.md -> src/detect/rknn_session.cpp
+docs/improvement/arch-02-camera-inference.md -> src/storage/segment_writer.c
+docs/improvement/arch-02-camera-inference.md -> src/health/channel.h
+docs/improvement/arch-02-camera-inference.md -> src/health/status.h
+docs/improvement/arch-02-camera-inference.md -> src/detect/selfpath.c
+docs/improvement/arch-02-camera-inference.md -> src/detect/yolo.cpp
+docs/improvement/worklog.md -> docs/improvement/arch-02-camera-inference.md
+docs/improvement/worklog.md -> evidence/2026-12-27-arch-02/report.md
+docs/overview/architecture.md -> docs/improvement/arch-02-camera-inference.md
+evidence/2026-12-27-arch-02/report.md -> docs/improvement/arch-02-camera-inference.md
+evidence/2026-12-27-arch-02/report.md -> docs/overview/architecture.md
+evidence/2026-12-27-arch-02/report.md -> evidence/2026-12-27-arch-02/raw.csv
+evidence/2026-12-27-arch-02/report.md -> evidence/2026-12-27-arch-02/r03/source.sha256
+evidence/2026-12-27-arch-02/report.md -> evidence/2026-12-27-arch-02/test.log
+evidence/2026-12-27-arch-02/report.md -> evidence/2026-12-27-arch-02/SHA256SUMS
+evidence/2026-12-27-arch-02/report.md -> evidence/2026-12-27-arch-02/r03/heads.csv
+evidence/2026-12-27-arch-02/report.md -> evidence/2026-12-27-arch-02/r03/decisions.csv
+evidence/2026-12-27-arch-02/report.md -> evidence/2026-12-27-arch-02/r03/segments.csv
+evidence/2026-12-27-arch-02/report.md -> evidence/2026-12-27-arch-02/r03/hold-windows.csv
+evidence/2026-12-27-arch-02/report.md -> evidence/2026-12-27-arch-02/r03/sampling.csv
+evidence/2026-12-27-arch-02/report.md -> evidence/2026-12-27-arch-02/r03/decision.json
+evidence/2026-12-27-arch-02/report.md -> evidence/2026-12-27-arch-02/r03/stages.csv
+evidence/2026-12-27-arch-02/report.md -> evidence/2026-12-27-arch-02/r03/pairs.csv
+evidence/2026-12-27-arch-02/report.md -> evidence/2026-12-27-arch-02/policy-replay.json
+evidence/2026-12-27-arch-02/report.md -> evidence/2026-12-27-arch-02/r03/matrix.csv
+evidence/2026-12-27-arch-02/report.md -> evidence/2026-12-27-arch-02/cadence.csv.gz

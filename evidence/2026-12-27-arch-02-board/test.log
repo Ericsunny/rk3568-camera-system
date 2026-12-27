@@ -1,0 +1,28 @@
+$ python3 -I -B -X utf8 w02/verify.py
+MATCH 4 variants, 46 frames, 414 tensors and 153 boxes per variant
+R00 N=2700 V=1350 M=1350 plan=1.000000 main99=16.904502 age99=60.918802 issues=[]
+R01 N=2700 V=1350 M=1350 plan=1.000000 main99=17.090502 age99=62.367798 issues=[]
+M01 frames=156 stream=5.199832 s lead=3133.2 ms
+D00 N=2700 V=1350 M=1350 plan=1.000000 main99=15.392127 age99=61.925891 issues=[]
+D01 N=2700 V=1350 M=1350 plan=1.000000 main99=15.265544 age99=61.671692 issues=[]
+D02 N=2700 V=1350 M=1350 plan=1.000000 main99=15.252127 age99=55.905832 issues=[]
+SB1 N=2700 V=2509 M=2509 plan=0.929259 main99=14.333959 age99=86.430836 issues=['rate', 'rate', 'coverage', 'rolling']
+SF1 N=2700 V=2700 M=2700 plan=1.000000 main99=14.403376 age99=61.566257 issues=[]
+SF2 N=2700 V=2700 M=2700 plan=1.000000 main99=14.369835 age99=52.341446 issues=[]
+SB2 N=2700 V=2511 M=2511 plan=0.930000 main99=14.263668 age99=86.483331 issues=['rate', 'rate', 'coverage', 'rolling']
+CB1 valid=27.841001 Hz issues=['rate']
+CF1 valid=30.001288 Hz issues=[]
+CF2 valid=30.005676 Hz issues=[]
+CB2 valid=27.853158 Hz issues=['rate']
+SF3 N=2700 V=2700 M=2700 plan=1.000000 main99=14.384418 age99=52.438009 issues=[]
+SB3 N=2700 V=2504 M=2504 plan=0.927407 main99=14.427293 age99=86.594729 issues=['rate', 'rate', 'coverage', 'rolling']
+SB4 N=2700 V=2501 M=2501 plan=0.926296 main99=14.357876 age99=86.551540 issues=['rate', 'rate', 'coverage', 'rolling']
+SF4 N=2700 V=2700 M=2700 plan=1.000000 main99=14.305959 age99=52.160310 issues=[]
+LF1 valid=30.001397 Hz issues=[]
+ALL_STREAMS 83714 frames returned including baseline, warmup and tails
+RESTORED 30.000595 FPS 15.000110 Hz, 31 preview frames, 63 status samples
+SHORT {'passed': True, 'controls': {'CB1': -0.00575159535698333, 'CB2': 0.006405445071642646, 'CF1': 0.0006266717785621267, 'CF2': 0.0050147143545942185}, 'relative': [0.004842835116243949, 0.007443176607868418, -0.002971797966534684, -0.0036159248067053618], 'failures': {}}
+PAIRED 3.496971 ms mean, 4.426042 ms P99 saved
+LONG {'view_start': 22, 'view_end': 619, 'ns0': 25158848338732, 'ns1': 25759687027644, 'stride': 18026, 'accepted_hz': 30.001396935076734, 'old_hz': 30.00066434275976, 'fps': 30.00066434275976, 'samples': 625, 'rate_issues': [], 'worst10': 29.916536103105194, 'windows': 588, 'first60': 30.00745461429187, 'last60': 30.00102651008171, 'decline': 0.00021421691019063438}
+ARCH-02 PASS
+exit=0

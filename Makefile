@@ -73,16 +73,24 @@ MONITOR_HEADERS += src/health/result_age.h src/detect/result_match.h
 NEXT_PROFILES := config/final-demo.env config/imx415-isp.env config/imx415-isp-30.env config/ov8858-isp.env
 EVENT_SRC := src/event/preroll.c src/event/policy.c
 SESSION_SRC := src/capture/frame.c src/capture/session.c src/encode/mpp_session.c
-DETECT_SRC := src/detect/result_match.c src/detect/selfpath.c src/detect/worker.c
+MATCH_SRC := src/detect/result_match.c src/detect/acceptance.c
+SIDE_SRC := $(MATCH_SRC) src/detect/selfpath.c src/health/side_trace.c
+DETECT_SRC := $(SIDE_SRC) src/detect/worker.c
 WRITER_SRC := src/storage/segment_writer.c src/storage/segment_io.c src/storage/journal.c
 DETECT_CPP := src/detect/yolo.cpp src/detect/rga_preprocess.cpp src/detect/rknn_session.cpp
 SESSION_CPP := src/capture/device.cpp src/encode/setup.cpp
 RECORDER_CPP := src/recorder/main.cpp $(SESSION_CPP) $(DETECT_CPP)
 NEXT_RECORDER := src/recorder/evrec.c src/recorder/dispatch.c src/preview/rtsp_hub.c src/health/progress_guard.c src/health/channel.c src/preview/rtsp_policy.c src/storage/volume.c $(EVENT_SRC) $(SESSION_SRC) $(DETECT_SRC) $(WRITER_SRC)
 STORAGE_HEADERS := src/storage/names.h src/storage/volume.h src/storage/journal.h src/config/recorder_options.h
-NEXT_HEADERS := src/preview/rtsp_hub.h src/recorder/evrec_detect_pipeline.h tools/evrec_metrics.h tools/evrec_pipeline.h src/health/progress_guard.h src/preview/rtsp_policy.h $(WRITER_SRC:.c=.h)
+NEXT_HEADERS := src/preview/rtsp_hub.h src/recorder/evrec_detect_pipeline.h src/health/frame_metrics.h src/detect/pipeline.h src/health/progress_guard.h src/preview/rtsp_policy.h $(WRITER_SRC:.c=.h)
+NEXT_HEADERS += src/detect/selection.h src/detect/acceptance.h \
+                src/resource/monotonic.h src/resource/exclusive_file.h \
+                src/health/detection_stats.h src/health/side_trace.h src/health/result_rate.h \
+                src/event/shadow.h src/detect/run_policy.h src/detect/inference_options.h src/config/observation_model.h src/resource/file_digest.h
 NEXT_CPP_HEADERS := src/resource/unique.h src/storage/target.h tools/camera_process.h tools/camera_json.h tools/camera_retention.h src/config/candidate.h src/detect/sampling.h
 NEXT_HEADERS += src/detect/sampling.h
+NEXT_RECORDER += src/health/capture_gaps.c
+NEXT_HEADERS += src/health/capture_gaps.h src/capture/sequence.h
 HOST_CC ?= cc
 HOST_CXX ?= g++
 HOST_CXX_OPT ?= -O2
@@ -185,12 +193,21 @@ test-segment-writer: | $(HOST_NEXT)
 test-selfpath: | $(HOST_NEXT)
 	$(HOST_CC) -std=c11 -O2 -g -Wall -Wextra -Werror tests/unit/test_result_match.c src/detect/result_match.c -o $(HOST_NEXT)/test_result_match
 	$(HOST_NEXT)/test_result_match
-	$(HOST_CC) -O1 -g -Wall -Wextra -Werror -pthread tests/unit/test_selfpath.c src/detect/result_match.c src/detect/selfpath.c src/event/policy.c \
+	$(HOST_CC) -O1 -g -Wall -Wextra -Werror -pthread tests/unit/test_selfpath.c $(SIDE_SRC) src/event/policy.c \
 		-Wl,--wrap=clock_gettime -o $(HOST_NEXT)/test_selfpath
 	timeout 15 $(HOST_NEXT)/test_selfpath
 
+.PHONY: test-capture-gaps
+test-capture-gaps: | $(HOST_NEXT)
+	$(HOST_CC) -std=c11 -O2 -g -Wall -Wextra -Werror tests/unit/test_capture_gaps.c src/health/capture_gaps.c -o $(HOST_NEXT)/test_capture_gaps
+	$(HOST_NEXT)/test_capture_gaps
+	$(HOST_CC) -std=c11 -O2 -g -Wall -Wextra -Werror tests/unit/test_capture_gap_source.c src/health/capture_gaps.c \
+		-Wl,--wrap=ioctl,--wrap=open,--wrap=lseek,--wrap=read,--wrap=__read_chk,--wrap=close \
+		-o $(HOST_NEXT)/test_capture_gap_source
+	$(HOST_NEXT)/test_capture_gap_source
+
 .PHONY: test-frame
-test-frame: | $(HOST_NEXT)
+test-frame: test-capture-gaps | $(HOST_NEXT)
 	$(HOST_CC) -std=c11 -O2 -g -Wall -Wextra -Werror tests/unit/test_frame.c src/capture/frame.c -o $(HOST_NEXT)/test_frame
 	$(HOST_NEXT)/test_frame
 
@@ -238,6 +255,23 @@ test-media-lifetime: | $(HOST_NEXT)
 		$(HOST_NEXT)/scoped_main.o $(HOST_NEXT)/layout.o $(HOST_NEXT)/encoder_tasks.o -Wl,--gc-sections -o $(HOST_NEXT)/test_media_lifetime
 	$(HOST_NEXT)/test_media_lifetime
 
+.PHONY: test-inference
+$(HOST_NEXT)/replay_results: tests/integration/replay_results.c $(MATCH_SRC) src/event/policy.c \
+		src/detect/acceptance.h src/detect/detection.h src/detect/result_match.h src/detect/sampling.h src/event/policy.h \
+		src/event/shadow.h src/health/result_rate.h | $(HOST_NEXT)
+	$(HOST_CC) -std=c11 -O2 -Wall -Wextra -Werror $(filter %.c,$^) -o $@
+
+test-inference: $(HOST_NEXT)/replay_results | $(HOST_NEXT)
+	$(HOST_CC) -std=c11 -O2 -Wall -Wextra -Werror tests/unit/test_run_policy.c -o $(HOST_NEXT)/test_run_policy
+	$(HOST_NEXT)/test_run_policy
+	$(HOST_CC) -std=c11 -O2 -Wall -Wextra -Werror tests/unit/test_inference_policy.c \
+		$(MATCH_SRC) src/event/policy.c -o $(HOST_NEXT)/test_inference_policy
+	$(HOST_NEXT)/test_inference_policy
+	$(HOST_CXX) $(HOST_FLAGS) tests/unit/test_yolo_layout.cpp src/detect/yolo.cpp -o $(HOST_NEXT)/test_yolo_layout
+	$(HOST_NEXT)/test_yolo_layout
+
+test-entrance-next: test-inference
+
 .PHONY: test-detector
 test-detector: | $(HOST_NEXT)
 	$(HOST_CXX) -std=c++17 $(SDK_HOST_FLAGS) -Wextra tests/unit/test_detector.cpp $(DETECT_CPP) -o $(HOST_NEXT)/test_detector
@@ -258,6 +292,10 @@ test-legacy-yolo: tests/unit/test_yolo_equivalence.c legacy/tools/evrec.c | $(HO
 # Native Linux, with the same SDK headers but no board or vendor libraries.
 .PHONY: test-entrance-sdk
 test-entrance-sdk: test-detector test-media-lifetime | $(HOST_NEXT)
+	$(HOST_CC) $(SDK_HOST_FLAGS) -DENTRANCE_NEXT tests/integration/replay_capture_gaps.c \
+		src/health/capture_gaps.c src/health/progress_guard.c -Wl,--gc-sections -lm -o $(HOST_NEXT)/replay_capture_gaps
+	for mode in 0 1; do printf 'a 1 1 100\nb 1 4 200\nc 2 1 300\n' | $(HOST_NEXT)/replay_capture_gaps $$mode | \
+		grep -x "c,$$mode,2,1,1,1,2,0,0,1,1" || exit 1; done
 	$(HOST_CXX) -std=c++17 $(SDK_HOST_FLAGS) -Wextra -c src/capture/device.cpp -o $(HOST_NEXT)/capture_device.o
 	$(HOST_CC) -O1 -g -Wall -Werror -ffunction-sections -fdata-sections $(PTH) \
 		$(DEFS) $(INCS) -DENTRANCE_NEXT tests/unit/test_capture_wait.c src/health/progress_guard.c $(EVENT_SRC) $(SESSION_SRC) $(HOST_NEXT)/capture_device.o -lstdc++ \
@@ -306,9 +344,9 @@ test-event-media: test-entrance-sdk $(HOST_NEXT)/camera_delivery
 		-frames:v 1 -c:v libx264 -preset ultrafast -qp 16 -f h264 $(HOST_NEXT)/event-idr.h264
 	$(HOST_NEXT)/test_event_json $(HOST_NEXT)/event-idr.h264
 	$(HOST_CC) $(SDK_HOST_FLAGS) -DENTRANCE_NEXT tests/unit/test_confirmation.c src/storage/volume.c \
-		$(EVENT_SRC) $(WRITER_SRC) src/detect/selfpath.c src/detect/result_match.c \
+		$(EVENT_SRC) $(WRITER_SRC) $(SIDE_SRC) \
 		-Wl,--gc-sections,--wrap=clock_gettime -lm -o $(HOST_NEXT)/test_confirmation
-	for mode in 0 1 2 3 4 5 6 7 8 9; do timeout 10 $(HOST_NEXT)/test_confirmation $(HOST_NEXT)/event-idr.h264 $$mode || exit 1; done
+	for mode in 0 1 2 3 4 5 6 7 8 9 10 11 12; do timeout 10 $(HOST_NEXT)/test_confirmation $(HOST_NEXT)/event-idr.h264 $$mode || exit 1; done
 
 spy: ioctlspy.so
 
@@ -350,7 +388,9 @@ rkcammon: tools/rkcammon.cpp $(MONITOR_HEADERS)
 LEGACY_SRC := legacy/tools/evrec.c legacy/tools/rtsp_hub.c
 LEGACY_HEADERS := legacy/tools/evrec_writer.h legacy/tools/evrec_detect_pipeline.h \
                   legacy/tools/evrec_selfpath.h legacy/tools/rtsp_hub.h \
-                  tools/evrec_metrics.h tools/evrec_pipeline.h src/detect/detection.h
+                  tools/evrec_metrics.h tools/evrec_pipeline.h src/detect/detection.h \
+                  src/health/frame_metrics.h src/detect/pipeline.h \
+                  src/resource/monotonic.h src/resource/exclusive_file.h
 evrec: $(LEGACY_SRC) $(LEGACY_HEADERS)
 	$(CC) $(CFLAGS) $(PTH) $(DEFS) $(INCS) $(LDFLAGS) -o $@ $(LEGACY_SRC) $(APP_LIBS)
 

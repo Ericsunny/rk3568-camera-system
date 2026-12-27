@@ -1,0 +1,10 @@
+test_capture_gaps: ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, for GNU/Linux 4.19.0, not stripped
+PASS continuity, stall, forward and wrapped loss, duplicate, backward, epoch changes
+PASS exact ISP, link, conflict, adjacent windows, foreign device, rollover and recovery
+PASS truncated, over-budget, missing clock, repeated stamp, stale window and terminal DQ
+PASS impossible clocks, delayed live summary, failed route lookup
+test_capture_gap_source: ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, for GNU/Linux 4.19.0, not stripped
+PASS disabled, route mismatch, denied, seek failure, no read before release, overrun, rebind
+a59b3b5157c82d9fa89e047acb1b04f10d4e0a2110529b4ace5d5454595d9fd7  test_capture_gap_source
+e40bffa465d2db20f63b9762a55b7175f3b3e058d0979acb555e90a2ced41487  test_capture_gaps
+ARM_SMOKE_OK

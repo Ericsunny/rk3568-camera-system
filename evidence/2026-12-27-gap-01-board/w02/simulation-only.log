@@ -1,0 +1,26 @@
+real restore format: 31 True
+G00 real initial
+G01 []
+G02 []
+R00 []
+R01 []
+M01 []
+D00 []
+D01 []
+D02 []
+W00 []
+SB1 []
+SF1 []
+SF2 []
+SB2 []
+CB1 []
+CF1 []
+CF2 []
+CB2 []
+SF3 []
+SB3 []
+SB4 []
+SF4 []
+LF1 []
+GATES simulated {'passed': True, 'controls': {'CB1': 0.0, 'CB2': 0.0, 'CF1': 0.0, 'CF2': 0.0}, 'relative': [0.0, 0.0, 0.0, 0.0], 'failures': {}}
+rejected negative control

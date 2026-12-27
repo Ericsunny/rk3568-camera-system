@@ -1,0 +1,97 @@
+{
+  "full_segments": {
+    "DB1": {
+      "accepted": 3436,
+      "main": 3487,
+      "restarts": 1,
+      "skipped": 46
+    },
+    "DB2": {
+      "accepted": 3460,
+      "main": 3489,
+      "restarts": 1,
+      "skipped": 23
+    },
+    "DF1": {
+      "accepted": 3482,
+      "main": 3487,
+      "restarts": 1,
+      "skipped": 0
+    },
+    "DF2": {
+      "accepted": 3482,
+      "main": 3487,
+      "restarts": 1,
+      "skipped": 0
+    },
+    "SB1": {
+      "accepted": 3481,
+      "main": 3487,
+      "restarts": 1,
+      "skipped": 2
+    },
+    "SB2": {
+      "accepted": 3481,
+      "main": 3488,
+      "restarts": 1,
+      "skipped": 2
+    },
+    "SB3": {
+      "accepted": 3480,
+      "main": 3488,
+      "restarts": 1,
+      "skipped": 3
+    },
+    "SB4": {
+      "accepted": 3477,
+      "main": 3488,
+      "restarts": 1,
+      "skipped": 6
+    },
+    "SF1": {
+      "accepted": 3483,
+      "main": 3487,
+      "restarts": 1,
+      "skipped": 0
+    },
+    "SF2": {
+      "accepted": 3483,
+      "main": 3487,
+      "restarts": 1,
+      "skipped": 0
+    },
+    "SF3": {
+      "accepted": 3483,
+      "main": 3487,
+      "restarts": 1,
+      "skipped": 0
+    },
+    "SF4": {
+      "accepted": 3483,
+      "main": 3487,
+      "restarts": 1,
+      "skipped": 0
+    }
+  },
+  "historical_decisions": {
+    "clock": "synthetic",
+    "hits": [
+      292,
+      294,
+      296,
+      298,
+      300
+    ],
+    "samples": 46,
+    "three_hits": [
+      296
+    ]
+  },
+  "s12_manifest": "bb28d8d91c31130a07c04e0c13c0351426236b6468d9e8840e7d755402cd7598",
+  "totals": {
+    "accepted": 41711,
+    "main": 41849,
+    "restarts": 12,
+    "skipped": 82
+  }
+}

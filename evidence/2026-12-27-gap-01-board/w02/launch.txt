@@ -1,0 +1,15 @@
+## G00
+cwd $RUN/gap
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C HOME=/root CAMERA_STORAGE=local CAMERA_SOURCE_FPS=30 '$RUN/gap/evrec' -d /dev/video5 -w 1920 -h 1080 --fps 30 --gop 15 --pre 3 --post 2 --ring-mb 64 --kbps 4000 --max-event-sec 30 --cooldown 2 --disk-min-mb 1000 --recover 1 --max-events 0 -o '$RECORDS/G00/event' --encoder-input dmabuf --frame-metrics '$RUN/G00/main.csv'
+SIGTERM to run owner, rc=0
+
+## G01
+cwd $RUN/gap
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C HOME=/root CAMERA_STORAGE=local CAMERA_SOURCE_FPS=30 CAMERA_GAP_KMSG=rkisp-vir0 '$RUN/gap/camera_service' '$RECORDS/G01' -- '$RUN/gap/evrec' -d /dev/video5 -w 1920 -h 1080 --fps 30 --gop 15 --pre 3 --post 2 --ring-mb 64 --kbps 4000 --max-event-sec 30 --cooldown 2 --disk-min-mb 1000 --recover 1 --max-events 0 -o '$RECORDS/G01/event' --encoder-input dmabuf --frame-metrics '$RUN/G01/main.csv'
+'$RUN/gap/rkcammon' --supervisor 1442687 --interval 1
+SIGTERM to run owner, rc=0
+
+## G02
+cwd $RUN/gap
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C HOME=/root CAMERA_STORAGE=local CAMERA_SOURCE_FPS=30 CAMERA_GAP_KMSG=rkisp-vir0 '$RUN/gap/evrec' -d /dev/video5 -w 1920 -h 1080 --fps 30 --gop 15 --pre 3 --post 2 --ring-mb 64 --kbps 4000 --max-event-sec 30 --cooldown 2 --disk-min-mb 1000 --recover 1 --max-events 0 -o '$RECORDS/G02/event' --encoder-input dmabuf --frame-metrics '$RUN/G02/main.csv' --fault-sim dqbuf:120
+SIGTERM to run owner, rc=0

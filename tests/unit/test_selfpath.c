@@ -1,7 +1,12 @@
 #define _GNU_SOURCE
 #include "../../src/detect/selfpath.h"
 #include "../../src/event/policy.h"
+#include "../../src/health/side_trace.h"
+#include <stdio.h>
+#include <signal.h>
 #include <assert.h>
+#include <errno.h>
+#include <time.h>
 #include <poll.h>
 #include <stdlib.h>
 #include <sys/socket.h>
@@ -33,7 +38,10 @@ static void accept_result(const struct ep_detection *d,const struct main_sample 
         .now_ns=at,.hit_ns=d->hit ? at : 0,.request=streak>=3,.ready=1,.writable=1});
     if (e.action==EVENT_OPEN) { event_opened(&policy,at); ++events; }
 }
-static const struct side_config cfg={"/dev/zero","fake-model",0.45f,0.25f,1,1,accept_result,reset};
+static struct side_trace trace;
+static struct side_config cfg={.device="/dev/zero",.model="fake-model",.score=.45f,
+    .object_threshold=.25f,.contiguous=1,.joint=1,.accept=accept_result,.reset=reset,
+    .trace=side_trace_note,.trace_ctx=&trace};
 
 /* The same executable is re-entered on fd 3 through production posix_spawn.
  * Echo controlled results only. No camera or SDK involved. */
@@ -111,38 +119,50 @@ static void reap(void)
 
 int main(int argc,char **argv)
 {
-    if (argc==10 && !strcmp(argv[1],"--selfpath-worker")) return echo_worker();
+    if (argc==12 && !strcmp(argv[1],"--selfpath-worker")) {
+        assert(!strcmp(argv[4],"observe-model") && !strcmp(argv[9],"latest") &&
+               !strcmp(argv[10],"nc8") && !strcmp(argv[11],"sampled"));
+        signal(SIGTERM,SIG_IGN); /* Ensure the echo replies before teardown. */
+        return echo_worker();
+    }
+    if (argc==10 && !strcmp(argv[1],"--selfpath-worker")) {
+        assert(!strcmp(argv[4],"fake-model"));
+        return echo_worker();
+    }
     char dir[]="/tmp/side-metrics-XXXXXX", path[128];
     assert(mkdtemp(dir));
     snprintf(path,sizeof path,"%s/main",dir);
-    assert(!selfpath_log(&side,path));
-    struct side_session duplicate={0};
-    assert(selfpath_log(&duplicate,path) && !duplicate.log);
-    side.log_rows=SIDE_ROWS;
+    assert(!side_trace_open(&trace,path));
+    struct side_trace duplicate={0};
+    assert(side_trace_open(&duplicate,path) && !duplicate.log);
+    trace.log_rows=SIDE_ROWS;
     tick();
     assert(side.pid>0 && side.generation==1);
     sample(10,now);
     deliver(1,10,now,0);
     assert(valid==1 && negative==1 && side.online && side.health==DETECT_OK);
     assert(side.match.accepted_ready_ns==now && side.match.accepted_source_ns==now);
-    assert(side.log && side.log_files==2 && side.log_rows==1);
-    side.log_rows=SIDE_ROWS;
+    assert(trace.log && trace.log_files==2 && trace.log_rows==1);
+    trace.log_rows=SIDE_ROWS;
     deliver(1,10,now,1);
-    assert(side.log && side.log_files==3 && side.log_rows==1);
-    side.log_rows=SIDE_ROWS;
+    assert(trace.log && trace.log_files==3 && trace.log_rows==1);
+    trace.log_rows=SIDE_ROWS;
     deliver(1,9,now-1,1);
-    assert(!side.log && side.log_files==3);
+    assert(!trace.log && trace.log_files==3 && trace.skipped==1 && !trace.errors);
+    assert(!side_trace_close(&trace));
     const char *files[]={"main.side.csv","main.side.1.csv","main.side.2.csv"};
     for (unsigned i=0;i<SIDE_FILES;++i) {
         snprintf(path,sizeof path,"%s/%s",dir,files[i]);
         assert(!unlink(path));
     }
     assert(!rmdir(dir));
+    trace=(struct side_trace){.log=fopen("/dev/full","w")};
+    assert(trace.log && !setvbuf(trace.log,NULL,_IONBF,0));
     puts("PASS side CSV exclusive rotation, 3 x 4096 row limit");
     assert(side.match.totals[MATCH_ORDER]==2 && !streak);
     now+=33*MS;
     deliver(1,11,now,1);
-    assert(side.pending && valid==1);
+    assert(side.pending && valid==1 && !trace.errors && !trace.skipped);
     tick();
     assert(side.pending && side.match.received_total==4);
     assert(side.match.accepted_ready_ns==now-33*MS);
@@ -208,8 +228,15 @@ int main(int argc,char **argv)
     assert(waitpid(-1,NULL,WNOHANG)==-1 && errno==ECHILD);
     printf("PASS main_samples=%u negative=%u wrong_timestamp=50 accepted_old=0 false_events=0 "
            "recovered_events=%u generations=3 children=0\n",frames,negative,events);
+    assert(!trace.log && trace.errors==1 && trace.skipped>1);
+    puts("PASS side log overflow and /dev/full are counted, deferred messages emit once, detection continues");
+    cfg.trace=NULL;
     check_policy(SIDE_HALF);
     check_policy(SIDE_LATEST);
     check_policy(SIDE_BUDGET);
+    cfg.model="observe-model";
+    cfg.plan=(struct side_plan){{OUTPUT_NC8,RGB_SAMPLED},1};
+    check_policy(SIDE_LATEST);
+    puts("PASS selfpath spawn keeps default argv, transports the observation plan on explicit request");
     return 0;
 }

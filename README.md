@@ -18,6 +18,8 @@
 
 ## 系统架构
 
+[推理与事件分层](docs/improvement/arch-02-camera-inference.md) 将选帧、推理后端、诊断和事件消费分开。[#68 实测](evidence/2026-12-27-arch-02-board/report.md)覆盖默认策略、双客户端和手动录像。定频 NC8 仅用于不触发录像的观测，正式入口仍用 SDK 和 `latest15`。下面是现役服务的运行路径。
+
 ```mermaid
 flowchart LR
   S[IMX415] --> ISP[CSI-2 / ISP]
@@ -98,6 +100,8 @@ make -j2 entrance
 </details>
 
 ## 实测与失败边界
+
+[主路缺帧诊断](docs/improvement/gap-01-capture.md) 区分序号异常次数、正向缺号量和重开边界。可选内核证据分别提示 ISP 压力与链路错误。[#68 验收](evidence/2026-12-27-gap-01-board/report.md)中，模拟重开只增加一个边界，未将新序列误算成缺号。
 
 | 场景 | 记录 | 条件与限制 |
 | --- | --- | --- |

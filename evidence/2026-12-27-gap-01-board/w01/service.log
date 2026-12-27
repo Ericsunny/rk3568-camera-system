@@ -1,0 +1,36 @@
+recording volume=22/45827/180046 state=1 free_mb=1834
+>>> 采集 /dev/video5 1920x1080,pre=3s post=2s ring=64MB 编码标称fps=30 gop=15
+>>> 编码输入模式=dmabuf
+>>> vb2 ts = MONOTONIC(驱动时间标签，与 DQBUF 同钟源，取样位置另核对)
+rtsp: conn=0 play=0/4 sent=0 epoch=0 rej453=0 fds=22
+rtsp: conn=0 play=0/4 sent=0 epoch=0 rej453=0 fds=22
+rtsp: conn=0 play=0/4 sent=0 epoch=0 rej453=0 fds=22
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+rtsp: conn=0 play=0/4 sent=0 epoch=0 rej453=0 fds=22
+rtsp-ring: in=143 evict=113 depth=30 bytes=0.45/8MB tags=[113,143)
+rtsp: conn=0 play=0/4 sent=0 epoch=0 rej453=0 fds=22
+rtsp: conn=0 play=0/4 sent=0 epoch=0 rej453=0 fds=22
+rtsp: conn=0 play=0/4 sent=0 epoch=0 rej453=0 fds=22
+rtsp: conn=0 play=0/4 sent=0 epoch=0 rej453=0 fds=22
+rtsp: conn=0 play=0/4 sent=0 epoch=0 rej453=0 fds=22
+rtsp-ring: in=293 evict=263 depth=30 bytes=0.48/8MB tags=[263,293)
+rtsp: conn=0 play=0/4 sent=0 epoch=0 rej453=0 fds=22
+rtsp: conn=0 play=0/4 sent=0 epoch=0 rej453=0 fds=22
+rtsp: conn=0 play=0/4 sent=0 epoch=0 rej453=0 fds=22
+rtsp: conn=0 play=0/4 sent=0 epoch=0 rej453=0 fds=22
+rtsp: conn=0 play=0/4 sent=0 epoch=0 rej453=0 fds=22
+rtsp-ring: in=443 evict=413 depth=30 bytes=0.48/8MB tags=[413,443)
+rtsp: conn=0 play=0/4 sent=0 epoch=0 rej453=0 fds=22
+rtsp: conn=0 play=0/4 sent=0 epoch=0 rej453=0 fds=22
+rtsp: conn=0 play=0/4 sent=0 epoch=0 rej453=0 fds=22
+rtsp: conn=0 play=0/4 sent=0 epoch=0 rej453=0 fds=22
+rtsp: conn=0 play=0/4 sent=0 epoch=0 rej453=0 fds=22
+rtsp-ring: in=593 evict=563 depth=30 bytes=0.48/8MB tags=[563,593)
+rtsp: conn=0 play=0/4 sent=0 epoch=0 rej453=0 fds=22
+rtsp: conn=0 play=0/4 sent=0 epoch=0 rej453=0 fds=22
+capture_gap_summary gaps=0 missing=0 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=0 duplicate=0 backward=0 reopen_boundaries=0 incomplete=0
+event summary ended=0 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=0 failed=0 refused=0 peak_bytes=0 peak_packets=0
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=626
+frame-metrics: enabled=1 seen=626 stored=626 completed=626 cpu_user_ms=340.818 cpu_system_ms=611.122
+>>> 收到 SIGTERM, 已停止

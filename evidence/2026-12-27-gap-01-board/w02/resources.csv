@@ -1,0 +1,4 @@
+id,capture,returned,clock,monitor_samples,cpu_mask,pids,process_ticks,min_cpu_khz,max_cpu_khz,min_npu_mhz,max_npu_mhz,min_dmc_mhz,max_dmc_mhz,npu_steps,dmc_steps,start_mc,peak_mc,last_mc,mem_min_kib,free_min_mb,start_rss_kib,peak_rss_kib,last_rss_kib,fds_start,fds_last,fds_peak,rc,stop_ms,recorder_user_ms,recorder_system_ms
+G00,625,625,D,22,0-3,1,100,816000,1800000,600,600,1560,1560,0,7,53125,53750,51875,1506616,1833,21968,32788,32788,22,22,22,0,65.963049,389.774,587.931
+G01,744,744,D,25,0-3,2,100,816000,1608000,600,600,1560,1560,0,6,51875,52500,51250,1502744,1833,25136,38072,38072,35,35,36,0,167.261808,520.705,623.887
+G02,816,816,D,29,0-3,1,100,408000,1416000,600,600,1560,1560,0,7,51250,51250,50625,1503096,1833,21872,34064,34064,23,23,23,0,66.921757,482.318,843.693

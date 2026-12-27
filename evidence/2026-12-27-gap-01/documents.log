@@ -1,0 +1,62 @@
+{
+  "title": "GAP-01　主路采集缺口与驱动证据",
+  "headingCount": 2,
+  "tables": 1,
+  "columnsComplete": true,
+  "diagrams": [],
+  "htmlOverflow": false
+}
+PASS marked + Edge + Mermaid, diagrams=0
+{
+  "title": "GAP-01　主路采集缺帧分类验收",
+  "headingCount": 3,
+  "tables": 1,
+  "columnsComplete": true,
+  "diagrams": [],
+  "htmlOverflow": false
+}
+PASS marked + Edge + Mermaid, diagrams=0
+Local target checks (including SHA256SUMS generated alongside this log): 129; missing: 0
+Focused links: 42
+README.md -> src/recorder/evrec.c
+README.md -> docs/improvement/gap-01-capture.md
+docs/improvement/README.md -> docs/improvement/gap-01-capture.md
+docs/improvement/README.md -> docs/improvement/worklog.md
+docs/improvement/gap-01-capture.md -> src/recorder/evrec.c
+docs/improvement/gap-01-capture.md -> src/capture/sequence.h
+docs/improvement/gap-01-capture.md -> src/health/capture_gaps.c
+docs/improvement/gap-01-capture.md -> evidence/2026-12-27-gap-01/report.md
+docs/improvement/gap-01-capture.md -> tools/resolve_camera.cpp
+docs/improvement/gap-01-capture.md -> docs/improvement/camera-perf-tool-design.md
+docs/improvement/worklog.md -> src/recorder/evrec.c
+docs/improvement/worklog.md -> docs/improvement/gap-01-capture.md
+docs/improvement/worklog.md -> evidence/2026-12-27-gap-01/report.md
+evidence/2026-12-27-gap-01/report.md -> docs/improvement/gap-01-capture.md
+evidence/2026-12-27-gap-01/report.md -> evidence/2026-12-27-gap-01/code.sha256
+evidence/2026-12-27-gap-01/report.md -> evidence/2026-12-27-gap-01/test.log
+evidence/2026-12-27-gap-01/report.md -> evidence/2026-12-27-gap-01/raw.csv
+evidence/2026-12-27-gap-01/report.md -> evidence/2026-12-27-gap-01/commands.csv
+evidence/2026-12-27-gap-01/report.md -> evidence/2026-12-27-gap-01/SHA256SUMS
+evidence/2026-12-27-gap-01/report.md -> tests/unit/test_capture_gaps.c
+evidence/2026-12-27-gap-01/report.md -> tests/unit/test_capture_gap_source.c
+evidence/2026-12-27-gap-01/report.md -> evidence/2026-12-27-gap-01/inputs.csv
+evidence/2026-12-27-gap-01/report.md -> evidence/2026-12-27-gap-01/replay.csv
+evidence/2026-12-27-gap-01/report.md -> evidence/2026-12-27-gap-01/random.sh
+evidence/2026-12-27-gap-01/report.md -> evidence/2026-12-27-gap-01/random.log
+evidence/2026-12-27-gap-01/report.md -> evidence/2026-12-27-gap-01/products.csv
+evidence/2026-12-27-gap-01/report.md -> evidence/2026-12-27-gap-01/build.log
+evidence/2026-12-27-gap-01/report.md -> evidence/2026-12-27-gap-01/arm.log
+evidence/2026-12-27-gap-01/report.md -> evidence/2026-12-27-gap-01/arm-stderr.log
+evidence/2026-12-27-gap-01/report.md -> Makefile
+evidence/2026-12-27-gap-01/report.md -> src/recorder/evrec.c
+evidence/2026-12-27-gap-01/report.md -> src/capture/sequence.h
+evidence/2026-12-27-gap-01/report.md -> src/health/capture_gaps.h
+evidence/2026-12-27-gap-01/report.md -> src/health/capture_gaps.c
+evidence/2026-12-27-gap-01/report.md -> tests/integration/replay_capture_gaps.c
+evidence/2026-12-27-gap-01/report.md -> evidence/2026-12-27-gap-01/before.c.txt
+evidence/2026-12-27-gap-01/report.md -> evidence/2026-12-27-gap-01/frames.txt
+evidence/2026-12-27-gap-01/report.md -> evidence/2026-12-27-gap-01/before.log
+evidence/2026-12-27-gap-01/report.md -> evidence/2026-12-27-gap-01/before-cli.log
+evidence/2026-12-27-gap-01/report.md -> evidence/2026-12-27-gap-01/regression.log.gz
+evidence/2026-12-27-gap-01/report.md -> evidence/2026-12-27-gap-01/commands.csv
+evidence/2026-12-27-gap-01/report.md -> evidence/2026-12-27-gap-01/inputs.csv
