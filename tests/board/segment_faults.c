@@ -3,7 +3,9 @@
  * here. The real worker still captures, releases its buffer and infers. */
 #define _GNU_SOURCE
 #include "../../src/detect/selfpath.h"
+#include "../../src/resource/monotonic.h"
 #include <errno.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/socket.h>

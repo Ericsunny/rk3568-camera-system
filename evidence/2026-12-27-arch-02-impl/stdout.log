@@ -1,0 +1,216 @@
+=== stdout3.out ===
+d0be6cd262a9624fa83d714001ea901170a2949c33ef85f4913b3d1f64a58a84  base/fixture.c
+MATCH confirmation0.stdout 401
+cf86fe230e561a4867ce6e9208726551a93682c4d0b1ad17b9a90fa209509069  base/confirmation0.stdout
+cf86fe230e561a4867ce6e9208726551a93682c4d0b1ad17b9a90fa209509069  next/confirmation0.stdout
+BEGIN confirmation0.stdout
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+>>> 检测连击开始 streak=1 score=0.910 (阈值 0.45, 需连续 3 帧)
+>>> 检测触发 streak=3 score=0.910
+>>> 检测连击结束 streak=3 (最近命中 0.0s 前)
+case=0 opened=1 sealed=1 failed=0
+>>> 检测触发 streak=3 score=0.000
+>>> 检测统计 7s: 命中 4/5 帧 (80%), 峰值 0.000, 输入均值 0.0, streak=3, 最近命中 0.0s 前
+END confirmation0.stdout
+MATCH confirmation1.stdout 401
+164c7d05dbc28d50d682a9127a66b9905a08d07717d7e8a71c83110705a4b088  base/confirmation1.stdout
+164c7d05dbc28d50d682a9127a66b9905a08d07717d7e8a71c83110705a4b088  next/confirmation1.stdout
+BEGIN confirmation1.stdout
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+>>> 检测连击开始 streak=1 score=0.910 (阈值 0.45, 需连续 3 帧)
+>>> 检测触发 streak=3 score=0.910
+>>> 检测连击结束 streak=3 (最近命中 0.0s 前)
+case=1 opened=1 sealed=1 failed=0
+>>> 检测触发 streak=3 score=0.000
+>>> 检测统计 7s: 命中 4/5 帧 (80%), 峰值 0.000, 输入均值 0.0, streak=3, 最近命中 0.0s 前
+END confirmation1.stdout
+MATCH confirmation2.stdout 401
+e6c027a72749492ed194cd2387b38c5d2334f0f4b83b2ddb75545951776f3d32  base/confirmation2.stdout
+e6c027a72749492ed194cd2387b38c5d2334f0f4b83b2ddb75545951776f3d32  next/confirmation2.stdout
+BEGIN confirmation2.stdout
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+>>> 检测连击开始 streak=1 score=0.910 (阈值 0.45, 需连续 3 帧)
+>>> 检测触发 streak=3 score=0.910
+>>> 检测连击结束 streak=3 (最近命中 0.0s 前)
+case=2 opened=1 sealed=1 failed=0
+>>> 检测触发 streak=3 score=0.000
+>>> 检测统计 7s: 命中 4/5 帧 (80%), 峰值 0.000, 输入均值 0.0, streak=3, 最近命中 0.0s 前
+END confirmation2.stdout
+MATCH confirmation3.stdout 401
+a5342068fe85359391e179ae2fc46ff6851db3a8cc2d43577e0a07f93fdeb72b  base/confirmation3.stdout
+a5342068fe85359391e179ae2fc46ff6851db3a8cc2d43577e0a07f93fdeb72b  next/confirmation3.stdout
+BEGIN confirmation3.stdout
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+>>> 检测连击开始 streak=1 score=0.910 (阈值 0.45, 需连续 3 帧)
+>>> 检测触发 streak=3 score=0.910
+>>> 检测连击结束 streak=3 (最近命中 0.0s 前)
+case=3 opened=0 sealed=0 failed=0
+>>> 检测触发 streak=3 score=0.000
+>>> 检测统计 7s: 命中 4/5 帧 (80%), 峰值 0.000, 输入均值 0.0, streak=3, 最近命中 0.0s 前
+END confirmation3.stdout
+MATCH confirmation4.stdout 401
+94bab14f634137d5642f9294b0e29fc4ea1410cd7d4ca2263bd979864c400f25  base/confirmation4.stdout
+94bab14f634137d5642f9294b0e29fc4ea1410cd7d4ca2263bd979864c400f25  next/confirmation4.stdout
+BEGIN confirmation4.stdout
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+>>> 检测连击开始 streak=1 score=0.910 (阈值 0.45, 需连续 3 帧)
+>>> 检测触发 streak=3 score=0.910
+>>> 检测连击结束 streak=3 (最近命中 0.0s 前)
+case=4 opened=0 sealed=0 failed=0
+>>> 检测触发 streak=3 score=0.000
+>>> 检测统计 7s: 命中 4/5 帧 (80%), 峰值 0.000, 输入均值 0.0, streak=3, 最近命中 0.0s 前
+END confirmation4.stdout
+MATCH confirmation5.stdout 346
+e9de10ffba257bbe1217615b09d4fec0ae89691405bf1fc5cbacadb8a54c9579  base/confirmation5.stdout
+e9de10ffba257bbe1217615b09d4fec0ae89691405bf1fc5cbacadb8a54c9579  next/confirmation5.stdout
+BEGIN confirmation5.stdout
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+>>> 检测连击开始 streak=1 score=0.910 (阈值 0.45, 需连续 3 帧)
+>>> 检测触发 streak=3 score=0.910
+case=5 opened=0 sealed=0 failed=0
+>>> 检测触发 streak=3 score=0.000
+>>> 检测统计 7s: 命中 4/4 帧 (100%), 峰值 0.000, 输入均值 0.0, streak=3, 最近命中 0.0s 前
+END confirmation5.stdout
+MATCH confirmation6.stdout 346
+7f780962f0b37276cbd0458c08f8abd5f74e8d39c82c17be6f6f37628797743b  base/confirmation6.stdout
+7f780962f0b37276cbd0458c08f8abd5f74e8d39c82c17be6f6f37628797743b  next/confirmation6.stdout
+BEGIN confirmation6.stdout
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+>>> 检测连击开始 streak=1 score=0.910 (阈值 0.45, 需连续 3 帧)
+>>> 检测触发 streak=3 score=0.910
+case=6 opened=0 sealed=0 failed=0
+>>> 检测触发 streak=3 score=0.000
+>>> 检测统计 7s: 命中 4/4 帧 (100%), 峰值 0.000, 输入均值 0.0, streak=3, 最近命中 0.0s 前
+END confirmation6.stdout
+MATCH confirmation7.stdout 345
+3f0084de9e3b4af9d766a437e8c95d37d9438caafb47d080131e86d5e4bc7ac6  base/confirmation7.stdout
+3f0084de9e3b4af9d766a437e8c95d37d9438caafb47d080131e86d5e4bc7ac6  next/confirmation7.stdout
+BEGIN confirmation7.stdout
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+>>> 检测连击开始 streak=1 score=0.910 (阈值 0.45, 需连续 3 帧)
+>>> 检测触发 streak=3 score=0.910
+case=7 opened=0 sealed=0 failed=0
+>>> 检测触发 streak=3 score=0.000
+>>> 检测统计 7s: 命中 4/5 帧 (80%), 峰值 0.000, 输入均值 0.0, streak=3, 最近命中 0.0s 前
+END confirmation7.stdout
+MATCH confirmation8.stdout 346
+79f493721893e60d9ee6a58a289bdf23d7e9b897e7b3db43bd78b826add04f22  base/confirmation8.stdout
+79f493721893e60d9ee6a58a289bdf23d7e9b897e7b3db43bd78b826add04f22  next/confirmation8.stdout
+BEGIN confirmation8.stdout
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+>>> 检测连击开始 streak=1 score=0.910 (阈值 0.45, 需连续 3 帧)
+>>> 检测触发 streak=3 score=0.910
+case=8 opened=1 sealed=1 failed=0
+>>> 检测触发 streak=3 score=0.000
+>>> 检测统计 7s: 命中 5/5 帧 (100%), 峰值 0.000, 输入均值 0.0, streak=3, 最近命中 0.0s 前
+END confirmation8.stdout
+MATCH confirmation9.stdout 454
+a645d94636f99c762536e4ff1156c2cde67d251907b451e119859795ad8b5a4e  base/confirmation9.stdout
+a645d94636f99c762536e4ff1156c2cde67d251907b451e119859795ad8b5a4e  next/confirmation9.stdout
+BEGIN confirmation9.stdout
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+>>> 检测连击开始 streak=1 score=0.910 (阈值 0.45, 需连续 3 帧)
+>>> 检测触发 streak=3 score=0.910
+>>> 检测连击结束 streak=3 (最近命中 0.0s 前)
+>>> 预录就绪: 已覆盖 3 秒并包含起始 IDR
+case=9 opened=0 sealed=0 failed=0
+>>> 检测触发 streak=3 score=0.000
+>>> 检测统计 7s: 命中 4/5 帧 (80%), 峰值 0.000, 输入均值 0.0, streak=3, 最近命中 0.0s 前
+END confirmation9.stdout
+MATCH detector.stdout 3919
+cf08c05c001fee8e664817b23494c6ea71f5dc16ebe8261d38090abc481501a4  base/detector.stdout
+cf08c05c001fee8e664817b23494c6ea71f5dc16ebe8261d38090abc481501a4  next/detector.stdout
+BEGIN detector.stdout
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+>>> NPU 输入: dmabuf UINT8 RGB, runtime 转换已启用
+>>> NPU 就绪 640x640 nout=9
+PASS copy/shared/worker/pipeline: 94 injected failures, 48 scales, 21/21 releases, no live resources
+END detector.stdout
+PASS_FROZEN_STDOUT
+

@@ -1,0 +1,33 @@
+=== frozen ARCH-01 r01 / make test-inference ===
+mkdir -p build/host-next
+cc -std=c11 -O2 -Wall -Wextra -Werror tests/integration/replay_results.c src/detect/result_match.c src/detect/acceptance.c src/event/policy.c -o build/host-next/replay_results
+cc -std=c11 -O2 -Wall -Wextra -Werror tests/unit/test_inference_policy.c \
+	src/detect/result_match.c src/detect/acceptance.c src/event/policy.c -o build/host-next/test_inference_policy
+build/host-next/test_inference_policy
+PASS pure inference policy: budget, parity, defer, diagnostics, rejected chain and consume once
+g++ -O2 -std=c++17 -Wall -Wextra -Werror -pthread tests/unit/test_yolo_layout.cpp src/detect/yolo.cpp -o build/host-next/test_yolo_layout
+build/host-next/test_yolo_layout
+PASS layouts cases=70 ordered_boxes=14871 rejected=111, peak, tie, padding, person and cap
+d99473b41c8d14cf9a7cc6605698fb4c311af78c933ac5bf486bb16a01396219  build/host-next/replay_results
+
+=== NPU-01 r03 / crosscheck.py ===
+XDB N V M 2700 2666 2666 skips 34 matched 116
+DB1 N V M 2700 2699 2699 skips 1 matched 116
+DF1 N V M 2700 2700 2700 skips 0 matched 116
+SB1 N V M 2700 2699 2699 skips 1 matched 116
+SF1 N V M 2700 2700 2700 skips 0 matched 116
+SF2 N V M 2700 2700 2700 skips 0 matched 116
+SB2 N V M 2700 2699 2699 skips 1 matched 116
+XSB N V M 2700 2697 2697 skips 3 matched 116
+XSF N V M 2700 2700 2700 skips 0 matched 116
+SF3 N V M 2700 2700 2700 skips 0 matched 116
+SB3 N V M 2700 2699 2699 skips 1 matched 116
+SB4 N V M 2700 2700 2700 skips 0 matched 116
+SF4 N V M 2700 2700 2700 skips 0 matched 116
+DF2 N V M 2700 2700 2700 skips 0 matched 116
+DB2 N V M 2700 2700 2700 skips 0 matched 116
+LF1 complete_ns 588 windows, average / minimum / first / last 30.000693276 29.892896742 29.984130383 30.017580685
+LF1 valid_ns 588 windows, average / minimum / first / last 30.000670305 29.956327440 30.000718950 30.000466469
+complete_ns max deviation 0.016803936
+valid_ns max deviation 0.007177087
+Paired mean and P99 savings in ms, main P99 fraction 1.015904133 0.749145500 0.005933081

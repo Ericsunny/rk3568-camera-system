@@ -2,6 +2,8 @@
 #include <stdint.h>
 #include <stddef.h>
 
+/* Keep the existing value-message layout. Zero is a valid black sample. */
+#define RGB_ABSENT (-1.0)
 struct ep_detection {
     int hit, nd;
     float score, maxscore;

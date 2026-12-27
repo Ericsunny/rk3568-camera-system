@@ -1,14 +1,17 @@
 #define _GNU_SOURCE
 #include "../../src/detect/worker.h"
+#include "../../src/resource/monotonic.h"
 #include <assert.h>
 #include <errno.h>
 #include <fcntl.h>
+#include <signal.h>
+#include <stdio.h>
 #include <sys/socket.h>
 #include <sys/wait.h>
 #include <unistd.h>
 
 enum scenario { NORMAL, OFFSET, SCALE_FAIL, REQUEUE_FAIL, INFER_FAIL,
-                DRAIN, HALF, BUDGET, DROP_FAIL, BAD_NEXT, BOUND };
+                STOP_SCALE, STOP_INFER, STOP_CHANNEL, DRAIN, HALF, BUDGET, DROP_FAIL, BAD_NEXT, BOUND };
 static enum scenario fault;
 static unsigned taken, qmask, empty;
 static int count, queued, scaled, inferred, released, done;
@@ -86,6 +89,9 @@ static int io(int fd,unsigned long cmd,void *arg)
 static int init(const struct side_config *cfg)
 {
     assert(cfg->contiguous && cfg->score==.45f && cfg->object_threshold==.25f);
+    assert(cfg->plan.observe==(fault==HALF || fault==BOUND));
+    assert(cfg->plan.inference.backend==(fault==HALF ? OUTPUT_NC8 : OUTPUT_SDK));
+    assert(cfg->plan.inference.mean==(fault==HALF ? RGB_SAMPLED : RGB_FULL));
     return 0;
 }
 static int scale(const void *p,unsigned w,unsigned h,unsigned stride,int fd)
@@ -96,6 +102,7 @@ static int scale(const void *p,unsigned w,unsigned h,unsigned stride,int fd)
         assert(p==memory[idx] && qmask==(1u<<idx)-1 && queued==4+(int)idx);
     } else assert(p==memory[2] && queued==4);
     ++scaled;
+    if (fault==STOP_SCALE) assert(!raise(SIGTERM));
     return fault==SCALE_FAIL ? -1 : 0;
 }
 static int infer(struct ep_detection *d)
@@ -104,10 +111,19 @@ static int infer(struct ep_detection *d)
     else assert(queued==5 && scaled==1 && !inferred);
     ++inferred;
     d->hit=1;
+    if (fault==STOP_INFER) assert(!raise(SIGTERM));
     return fault==INFER_FAIL ? -1 : 0;
 }
 int main(void)
 {
+    char *bad[]={"evrec","--selfpath-worker","7","/dev/zero","test-model",
+                 "0.45","0.25","1","contiguous","latest","nc8","wrong",NULL};
+    assert(selfpath_worker(11,bad,NULL)==1);
+    assert(selfpath_worker(12,bad,NULL)==1);
+    bad[11]="sampled"; bad[9]="fifo";
+    assert(selfpath_worker(12,bad,NULL)==1);
+    bad[9]="latest"; bad[8]="reference";
+    assert(selfpath_worker(12,bad,NULL)==1);
     for (fault=NORMAL;fault<=BOUND;++fault) {
         int pair[2],status;
         assert(!socketpair(AF_UNIX,SOCK_SEQPACKET,0,pair));
@@ -116,14 +132,31 @@ int main(void)
         if (!pid) {
             close(pair[0]);
             assert(dup2(pair[1],3)==3);
+            // Force a closed peer before the first ready camera frame.
+            if (fault==STOP_CHANNEL) {
+                char byte;
+                assert(recv(3,&byte,1,0)==0);
+            }
             char parent[24];
             snprintf(parent,sizeof(parent),"%ld",(long)getppid());
             char *av[]={"evrec","--selfpath-worker","7","/dev/zero","test-model",
                         "0.45","0.25",parent,"contiguous",
                         fault<DRAIN ? "fifo" : fault==HALF ? "latest15" :
-                        fault==BUDGET ? "deadline100" : "latest",NULL};
+                        fault==BUDGET ? "deadline100" : "latest",NULL,NULL,NULL};
+            int argc=10;
+            if (fault==HALF || fault==BOUND) {
+                av[10]=fault==HALF ? "nc8" : "sdk";
+                av[11]=fault==HALF ? "sampled" : "full";
+                argc=12;
+            }
+            if (fault==NORMAL) { av[9]=NULL; argc=9; }
             struct worker_ops ops={init,scale,infer,io};
-            assert(selfpath_worker(av,&ops)==1 && done);
+            int stopping=fault==STOP_SCALE || fault==STOP_INFER || fault==STOP_CHANNEL;
+            assert(selfpath_worker(argc,av,&ops)==!stopping && done);
+            if (fault==STOP_CHANNEL) {
+                assert(!taken && !scaled && !inferred && queued==4);
+                _exit(0);
+            }
             if (fault>=DRAIN) {
                 if (fault==DROP_FAIL || fault==BAD_NEXT)
                     assert(!inferred && !scaled && taken==2 && qmask==(fault==DROP_FAIL ? 1u : 0u));
@@ -131,10 +164,15 @@ int main(void)
                 _exit(0);
             }
             assert(queued==4+(fault!=OFFSET && fault!=SCALE_FAIL));
-            assert(inferred==(fault==NORMAL || fault==INFER_FAIL));
+            assert(inferred==(fault==NORMAL || fault==INFER_FAIL || fault==STOP_INFER));
             _exit(0);
         }
         close(pair[1]);
+        if (fault==STOP_CHANNEL) {
+            close(pair[0]);
+            assert(waitpid(pid,&status,0)==pid && WIFEXITED(status) && !WEXITSTATUS(status));
+            continue;
+        }
         struct side_packet m;
         ssize_t n=recv(pair[0],&m,sizeof(m),0);
         if (fault>=DRAIN && fault!=DROP_FAIL && fault!=BAD_NEXT) {
@@ -153,9 +191,14 @@ int main(void)
             assert(!recv(pair[0],&m,sizeof(m),0));
         } else assert(n==0);
         close(pair[0]);
-        assert(waitpid(pid,&status,0)==pid && WIFEXITED(status) && !WEXITSTATUS(status));
+        assert(waitpid(pid,&status,0)==pid);
+        if (WIFSIGNALED(status))
+            fprintf(stderr,"worker scenario %d terminated by signal %d\n",fault,WTERMSIG(status));
+        assert(WIFEXITED(status) && !WEXITSTATUS(status));
     }
+    puts("PASS private worker options: 9/10/12 args, SDK/full and NC8/sampled, 4 invalid plans before init");
     puts("PASS worker fd3, scale before QBUF before infer, normal=1, offset/scale/QBUF/infer failures=0 packets");
+    puts("PASS worker stop on peer close, SIGTERM during scale/infer, QBUF and capture teardown, no late result");
     puts("PASS drain EAGAIN, fixed parity, 100ms age budget, failed skip QBUF, bad next, bounded at 4 slots");
     return 0;
 }

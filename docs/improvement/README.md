@@ -9,6 +9,7 @@
 入口留证交付版采用单 IMX415 的 ISP 主副路、连续扫描与联合监听。[当前组合与同板复现](../../evidence/2026-11-20-entrance-release/README.md)。以下双 RGB 槽数据保留为早期实现对照。
 
 - [结果与取舍](project-review.md)：版本、条件、收益及限制。
+- [ARCH-02 推理分层](arch-02-camera-inference.md) · 默认 latest15、只观测的 SDK 与 NC8 对照、[离线验收](../../evidence/2026-12-27-arch-02-impl/report.md)与[实板结果](../../evidence/2026-12-27-arch-02-board/report.md)。
 - [架构与所有权](../overview/architecture.md)：缓冲归还、交接、过载和停止。
 - [测量口径](measurement-contract.md)：吞吐、损失、CPU、检测年龄和显示延迟。
 - [可复算数据](../../evidence/2026-11-17-single-camera-release/README.md)：CSV/meta、摘要和来源哈希。

@@ -16,3 +16,11 @@
 evidence/2026-12-09-rkcammon*/**/*.txt -text -whitespace linguist-generated
 evidence/2026-12-12-entrance-delivery/* -text linguist-generated
 evidence/2026-12-12-entrance-delivery/README.md text eol=lf -linguist-generated
+
+# Preserve checksummed captures, including empty stderr blocks and terminal newlines.
+evidence/2026-12-27-arch-02-impl/environment.log -text whitespace=-blank-at-eof
+evidence/2026-12-27-arch-02-impl/layers.log -text whitespace=-blank-at-eof
+evidence/2026-12-27-arch-02-impl/products.log -text whitespace=-blank-at-eof
+evidence/2026-12-27-arch-02-impl/stdout.log -text whitespace=-blank-at-eof
+evidence/2026-12-27-arch-02-impl/test.log -text whitespace=-blank-at-eof
+evidence/2026-12-27-arch-02-impl/wire.log -text whitespace=-blank-at-eof

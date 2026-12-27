@@ -1,0 +1,10 @@
+validation
+invalid_backend_rc=1
+invalid_model_rc=1
+native-test-pass
+
+=== stderr ===
+observation requires --selfpath-observe, contiguous and latest15 or latest
+selfpath result wait=joint
+selfpath observe policy=latest output=nc8 mean=sampled recording=disabled
+observation model missing or digest mismatch

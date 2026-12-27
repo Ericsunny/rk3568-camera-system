@@ -1,0 +1,40 @@
+First report-only browser check timed out at 60 s. Reran without loading Mermaid for a page with no diagrams.
+docs/improvement/arch-02-camera-inference.md  sha256=7d1ef4b098d4fcd64377546dc1eaf9e669fd975fa3a9df049fe1b0a4fd3ff0c9
+{
+  "title": "ARCH-02　让推理频率、录像和事件策略各自演进",
+  "headingCount": 7,
+  "tables": 7,
+  "columnsComplete": true,
+  "diagrams": [
+    {
+      "nodes": 16,
+      "lines": 17,
+      "width": 821,
+      "height": 1092,
+      "unparsed": false
+    },
+    {
+      "nodes": 14,
+      "lines": 14,
+      "width": 1083,
+      "height": 1361,
+      "unparsed": false
+    }
+  ],
+  "htmlOverflow": false
+}
+PASS marked + Edge + Mermaid, diagrams=2
+
+evidence/2026-12-27-arch-02-impl/report.md  sha256=34a0ef558aac2ba885c7a8c72fe592a2f17365815f18d75354f343e61d7ab04b
+{
+  "title": "ARCH-02　相机推理、观测与事件分层验收",
+  "headingCount": 4,
+  "tables": 2,
+  "columnsComplete": true,
+  "diagrams": [],
+  "htmlOverflow": false
+}
+PASS marked + Edge + Mermaid, diagrams=0
+
+local_markdown_links=201 focused=104 errors=0 (reserved SHA256SUMS checked again after sealing)
+Source and future hardware commands checked with bash -n. No device log in this package.

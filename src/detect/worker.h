@@ -10,4 +10,4 @@ struct worker_ops {
     int (*infer)(struct ep_detection *);
     capture_ioctl io;
 };
-int selfpath_worker(char **argv, const struct worker_ops *ops);
+int selfpath_worker(int argc, char **argv, const struct worker_ops *ops);

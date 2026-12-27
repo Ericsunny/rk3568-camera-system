@@ -35,8 +35,8 @@
 #include <dirent.h>
 #include "../preview/rtsp_hub.h"
 #include "../storage/segment_writer.h"
-#include "../../tools/evrec_metrics.h"
-#include "../../tools/evrec_pipeline.h"
+#include "../health/frame_metrics.h"
+#include "../detect/pipeline.h"
 #include "../health/progress_guard.h"
 #include "../health/channel.h"
 static struct progress_channel monitor;
@@ -45,6 +45,10 @@ static struct progress_channel monitor;
 #include "../storage/volume.h"
 #include "../event/preroll.h"
 #include "../event/policy.h"
+#include "../event/shadow.h"
+#include "../health/detection_stats.h"
+#include "../health/result_rate.h"
+#include "../health/side_trace.h"
 static struct preroll g_history;
 static struct event_policy g_policy;
 static int g_new_episode;
@@ -323,10 +327,7 @@ static int ev_active(void);
  * 35 秒也只有 2 行 —— 据此无法区分"没有命中"与"一直命中但不打印", T3 的
  * 判读卡在这里。补两类客观计数: 5 秒一行的命中率统计 + 连击结束一行。
  * 纯观测, 不改变任何判定逻辑(命中仍按单帧 score 门限刷新 last_detect_ms)。 */
-static unsigned g_det_frm_win, g_det_hit_win;	/* 本统计窗内帧数 / 命中帧数 */
-static double g_det_peak_win;			/* 本统计窗内最高分 */
-static double g_det_mean_sum;			/* 本统计窗内 NPU 输入均值之和 */
-static unsigned g_det_mean_n;			/* 本统计窗内均值采样帧数 */
+static struct detection_stats g_detection;
 static double g_det_next_ms = 5000.0;		/* 下次统计打印(相对 t0_ms) */
 static double g_det_end_ms;			/* 上次"连击结束"打印时刻 */
 /* ---------------- ② RKNN 推理(只统计 det 数与最大分, 不画框) ---------------- */
@@ -341,12 +342,36 @@ static int open_detector(void)
 		g_npu_input_dmabuf,g_side_contiguous,g_pipeline_selfcheck};
 	return detector_open(&media_io->detection,&cfg);
 }
+static void npu_account(const struct ep_detection *d, double t, int observe)
+{
+	struct detection_stats *win = &g_detection;
+	detection_count(win,d);
+	g_det_total += (unsigned)d->nd;
+	if ((unsigned)d->nd > g_det_max) g_det_max = (unsigned)d->nd;
+	if (d->maxscore > g_score_max) g_score_max = d->maxscore;
+	if (t - t0_ms < g_det_next_ms) return;
+
+	double avg;
+	char mean[32] = "n/a";
+	if (rgb_average(win,&avg)) snprintf(mean,sizeof(mean),"%.1f",avg);
+	if (observe) {
+		printf("observation window hits=%u accepted=%u peak=%.3f samples=%u mean=%s\n",
+		       win->hits,win->frames,win->peak,win->samples,mean);
+	} else {
+		printf(">>> 检测统计 %.0fs: 命中 %u/%u 帧 (%.0f%%), "
+		       "峰值 %.3f, 输入均值 %s, streak=%d, "
+		       "最近命中 %.1fs 前\n",
+		       (t - t0_ms) / 1000.0, win->hits,win->frames,
+		       100.0 * win->hits / win->frames,win->peak,mean,g_streak,
+		       g_last_detect_ms > 0 ? (t - g_last_detect_ms) / 1000.0 : -1.0);
+	}
+	fflush(stdout);
+	g_det_next_ms += 5000.0;
+	*win = (struct detection_stats){0};
+}
+
 static void npu_apply(const struct ep_detection *d)
 {
-	int nd = d->nd;
-	float maxscore = d->maxscore;
-	g_det_mean_sum += d->mean; g_det_mean_n++;
-
 	{	/* 触发判定: 目标类 + 分数门限, 且必须连续 N 帧。
 		 * P5: 只在状态变化时打印, 不再每帧一行 ——
 		 *   ① 连击开始(streak 0->1)一行: 本次连击的首帧分数;
@@ -400,42 +425,8 @@ static void npu_apply(const struct ep_detection *d)
 			g_trigger = g_new_episode = 0;
 			g_det_announced = 0;
 		}
-		/* 观测: 5 秒一行命中率 —— 唯一能证明/否证"无目标仍在命中"
-		 * 的数据(命中 = 有 class0 框且 score >= g_det_score)。 */
-		g_det_frm_win++;
-		if (hit)
-			g_det_hit_win++;
-		if (maxscore > g_det_peak_win)
-			g_det_peak_win = maxscore;
-		{
-			double t = now_ms(CLOCK_MONOTONIC);
-
-			if (t - t0_ms >= g_det_next_ms) {
-				printf(">>> 检测统计 %.0fs: 命中 %u/%u 帧 (%.0f%%), "
-				       "峰值 %.3f, 输入均值 %.1f, streak=%d, "
-				       "最近命中 %.1fs 前\n",
-				       (t - t0_ms) / 1000.0, g_det_hit_win,
-				       g_det_frm_win, g_det_frm_win ?
-				       100.0 * g_det_hit_win / g_det_frm_win : 0.0,
-				       g_det_peak_win, g_det_mean_n ?
-				       g_det_mean_sum / g_det_mean_n : 0.0, g_streak,
-				       g_last_detect_ms > 0 ?
-				       (t - g_last_detect_ms) / 1000.0 : -1.0);
-				fflush(stdout);
-				g_det_next_ms += 5000.0;
-				g_det_hit_win = 0;
-				g_det_frm_win = 0;
-				g_det_peak_win = 0;
-				g_det_mean_sum = 0;
-				g_det_mean_n = 0;
-			}
-		}
 	}
-
-	g_det_total += (unsigned)nd;
-	if ((unsigned)nd > g_det_max) g_det_max = (unsigned)nd;
-	if (maxscore > g_score_max) g_score_max = maxscore;
-	return;
+	npu_account(d,now_ms(CLOCK_MONOTONIC),0);
 }
 #endif
 
@@ -443,8 +434,31 @@ static void npu_apply(const struct ep_detection *d)
 #if defined(HAVE_RKNN) && defined(HAVE_RGA)
 #include "evrec_detect_pipeline.h"
 #include "../detect/worker.h"
+#include "../config/observation_model.h"
 static struct side_session side = {.fd=-1};
 static struct side_config side_cfg;
+static struct side_trace side_log;
+static struct result_clock accepted_clock;
+
+/* The observation branch has no event writer, business confirmation or
+ * last-seen update. Its separate half-rate counter is for comparison only. */
+static struct shadow_events observed;
+static uint64_t observed_accepted, observed_samples;
+static void observe_reset(void) { shadow_break(&observed); }
+static void side_observe(const struct ep_detection *d, const struct main_sample *src, uint64_t now)
+{
+	shadow_accept(&observed,src->epoch,side.generation,src->driver_seq,src->stamp_ns,
+	              d->hit,g_det_frames,SIDE_MAX_GAP_NS);
+	++observed_accepted;
+	if (rgb_present(d)) ++observed_samples;
+	struct result_rate rate;
+	if (rate_update(&accepted_clock,src->epoch,side.generation,side.match.totals[MATCH_ACCEPT],
+	                now,UINT64_C(5000000000),&rate))
+		fprintf(stderr,"observation epoch=%u gen=%u accepted_delta=%" PRIu64
+		        " valid_delta_ns=%" PRIu64 " accepted_hz=%.6f\n",
+		        src->epoch,side.generation,rate.count,rate.span_ns,1e9*rate.count/rate.span_ns);
+	npu_account(d,now/1000000.0,1);
+}
 
 static void side_apply(const struct ep_detection *d, const struct main_sample *src, uint64_t now)
 {
@@ -453,6 +467,15 @@ static void side_apply(const struct ep_detection *d, const struct main_sample *s
 		g_confirmed = (struct confirmation){src->epoch, side.generation, src->seq,
 			src->driver_seq, src->stamp_ns, now, g_new_episode};
 	g_trigger = g_new_episode = 0;
+}
+
+/* Compose once. Even the SDK/full reference can run without event effects. */
+static struct side_config recorder_side_config(struct side_plan plan)
+{
+	return (struct side_config){.device=g_side_dev,.model=g_model,
+		.score=g_det_score,.object_threshold=g_obj_thresh,.contiguous=g_side_contiguous,
+		.joint=g_side_poll,.accept=plan.observe ? side_observe : side_apply,
+		.reset=plan.observe ? observe_reset : dp_reset_streak,.plan=plan};
 }
 
 static void side_tick(void) { selfpath_tick(&side, &side_cfg); }
@@ -488,12 +511,10 @@ static int process_detection(const struct v4l2_buffer *b, int input_fd, uint32_t
 
 static int worker_init(const struct side_config *cfg)
 {
-	g_model = cfg->model;
-	g_det_score = cfg->score;
-	g_obj_thresh = cfg->object_threshold;
-	g_side_contiguous = cfg->contiguous;
-	g_npu_input_dmabuf = 1;
-	if (open_detector()) return -1;
+	const struct detector_config model = {cfg->model,cfg->score,cfg->object_threshold,
+		1,cfg->contiguous,0};
+	if (detector_open_options(&media_io->detection,&model,cfg->plan.inference,
+	                          cfg->plan.observe ? OBSERVATION_SHA256 : NULL)) return -1;
 	return detector_prefill(media_io->detection,1);
 }
 
@@ -1202,6 +1223,9 @@ static void usage(void)
 "  --selfpath-contiguous  副路按 INT8 类别平面扫描\n"
 "  --selfpath-poll        主循环同时等待采集和副路结果\n"
 "  --selfpath-policy MODE fifo (default), latest15 (30 Hz source), latest, deadline100\n"
+"  --selfpath-observe     仅观测，不触发录像。要求 contiguous 和 latest15 或 latest\n"
+"  --selfpath-output MODE sdk (默认) 或 nc8，仅观测模式可指定\n"
+"  --selfpath-mean MODE   full (默认) 或 sampled，仅观测模式可指定\n"
 "  --pipeline-selfcheck 仅生成图像验证双槽输入，不打开摄像头\n"
 "  --obj-thresh F    objectness 阈值 (默认 0)\n"
 "  --rga-size WxH    RGA 缩放目标 (默认 640x360)\n"
@@ -1233,9 +1257,15 @@ int recorder_run(int argc, char **argv, struct recorder_media *io)
 {
 	media_io = io;
 #if defined(HAVE_RGA) && defined(HAVE_RKNN)
-	if ((argc==9 || argc==10) && !strcmp(argv[1],"--selfpath-worker")) {
+	struct side_plan plan={0};
+	int has_backend=0, has_mean=0, policies=0, devices=0;
+	if (argc>1 && !strcmp(argv[1],"--selfpath-worker")) {
 		const struct worker_ops ops = {worker_init,rga_scale_to,npu_infer,xioctl};
-		int status = selfpath_worker(argv, &ops);
+		int status = selfpath_worker(argc, argv, &ops);
+		if (detector_finish(&media_io->detection)) {
+			fprintf(stderr,"selfpath worker RKNN cleanup failed\n");
+			status=1;
+		}
 		app_release();
 		return status;
 	}
@@ -1266,7 +1296,7 @@ int recorder_run(int argc, char **argv, struct recorder_media *io)
 			"--rtsp-clients", "--rtsp-deadline-s", "--ts-offset",
 			"--recover", "--fault-sim", "--rtp-trace", "--encoder-input", "--npu-input",
 			"--frame-metrics","--detect-selfpath",
-			"--selfpath-policy",
+			"--selfpath-policy","--selfpath-output","--selfpath-mean",
 		};
 		size_t j;
 
@@ -1290,11 +1320,33 @@ int recorder_run(int argc, char **argv, struct recorder_media *io)
 			return 1;
 		}
 		if (!strcmp(argv[i], "--detect-pipeline")) g_detect_pipeline = 1;
-		else if (!strcmp(argv[i],"--detect-selfpath")) g_side_dev = argv[++i];
+		else if (!strcmp(argv[i],"--detect-selfpath")) {
+			g_side_dev = argv[++i];
+#if defined(HAVE_RGA) && defined(HAVE_RKNN)
+			++devices;
+#endif
+		}
 		else if (!strcmp(argv[i],"--selfpath-contiguous")) g_side_contiguous = 1;
 		else if (!strcmp(argv[i],"--selfpath-poll")) g_side_poll = 1;
 #if defined(HAVE_RGA) && defined(HAVE_RKNN)
+		else if (!strcmp(argv[i],"--selfpath-observe")) {
+			if (plan.observe) { fprintf(stderr,"duplicate observation option\n"); return 1; }
+			plan.observe=1;
+		}
+		else if (!strcmp(argv[i],"--selfpath-output")) {
+			if (has_backend || !parse_backend(argv[++i],&plan.inference.backend)) {
+				fprintf(stderr,"invalid or duplicate selfpath output\n"); return 1;
+			}
+			has_backend=1;
+		}
+		else if (!strcmp(argv[i],"--selfpath-mean")) {
+			if (has_mean || !parse_mean(argv[++i],&plan.inference.mean)) {
+				fprintf(stderr,"invalid or duplicate selfpath mean\n"); return 1;
+			}
+			has_mean=1;
+		}
 		else if (!strcmp(argv[i],"--selfpath-policy")) {
+			++policies;
 			side.mode=side_parse(argv[++i]);
 			if (side.mode==SIDE_INVALID) { fprintf(stderr,"invalid selfpath policy\n"); return 1; }
 		}
@@ -1406,8 +1458,14 @@ int recorder_run(int argc, char **argv, struct recorder_media *io)
 	if (g_side_dev) fprintf(stderr, "selfpath result wait=%s\n", g_side_poll ? "joint" : "frame");
 #if defined(HAVE_RGA) && defined(HAVE_RKNN)
 	if (side.mode!=SIDE_FIFO && !g_side_dev) return 1;
-	side_cfg = (struct side_config){g_side_dev,g_model,g_det_score,g_obj_thresh,
-		g_side_contiguous,g_side_poll,side_apply,dp_reset_streak};
+	if (plan.observe && policies>1) { fprintf(stderr,"duplicate selfpath policy\n"); return 1; }
+	if (plan.observe && devices>1) { fprintf(stderr,"duplicate selfpath device\n"); return 1; }
+	if (((has_backend || has_mean) && !plan.observe) ||
+	    !side_plan_allowed(&plan,side.mode,g_side_dev && *g_side_dev,g_side_contiguous)) {
+		fprintf(stderr,"observation requires --selfpath-observe, contiguous and latest15 or latest\n");
+		return 1;
+	}
+	side_cfg=recorder_side_config(plan);
 #endif
 	if ((g_detect_pipeline || g_side_dev) && (!g_detect || !g_npu_input_dmabuf || g_det_every != 1 || g_trig_path)) {
 		fprintf(stderr, "pipeline requires detect, NPU dmabuf, every=1 and no manual trigger\n"); return 1;
@@ -1441,6 +1499,16 @@ int recorder_run(int argc, char **argv, struct recorder_media *io)
 		fprintf(stderr, "invalid or too long event path\n");
 		return 1;
 	}
+#if defined(HAVE_RGA) && defined(HAVE_RKNN)
+	if (plan.observe) {
+		fprintf(stderr,"selfpath observe policy=%s output=%s mean=%s recording=disabled\n",
+		        side_name(side.mode),backend_name(plan.inference.backend),mean_name(plan.inference.mean));
+		if (!observation_model_ok(g_model)) {
+			fprintf(stderr,"observation model missing or digest mismatch\n");
+			return 1;
+		}
+	}
+#endif
 	if (!g_pipeline_selfcheck && start_volume(out)) {
 		fprintf(stderr, "recording volume preflight failed\n");
 		return 1;
@@ -1477,7 +1545,9 @@ int recorder_run(int argc, char **argv, struct recorder_media *io)
 
 #if defined(HAVE_RGA) && defined(HAVE_RKNN)
 	if (g_side_dev && g_frame_metrics_path) {
-		if (selfpath_log(&side,g_frame_metrics_path)) return 1;
+		if (side_trace_open(&side_log,g_frame_metrics_path)) return 1;
+		side_cfg.trace=side_trace_note;
+		side_cfg.trace_ctx=&side_log;
 	}
 	if (g_pipeline_selfcheck) {
 		int check;
@@ -1973,8 +2043,17 @@ link_fault:
 	 * "RGA+RKNN+编码三者串行 -> ~10 fps" 的可复核数字 */
 #if defined(HAVE_RKNN) && defined(HAVE_RGA)
 	if (g_side_dev && side_stop()) { rc=1; end_reason="worker_stop_error"; }
+	if (plan.observe) {
+		fprintf(stderr,"observation accepted=%" PRIu64 " samples=%" PRIu64
+		        " selected=%" PRIu64 " confirmations=%" PRIu64 " worker_fault=%d\n",
+		        observed_accepted,observed_samples,observed.selected,observed.confirmations,side.worker_fault);
+		if (!observed_accepted && !rc) { rc=1; end_reason="no_observations"; }
+	}
 	/* Keep the observation file open across worker retirement/reopen. */
-	if (side.log) { fclose(side.log); side.log = NULL; }
+	if (side_trace_close(&side_log)) ++side_log.errors;
+	if (side_log.errors || side_log.skipped)
+		fprintf(stderr,"side metrics errors=%u skipped=%" PRIu64 "\n",
+		        side_log.errors,side_log.skipped);
 	if (g_detect_pipeline && dp_stop()) { rc = 1; end_reason = "detection_error"; }
 #endif
 	stage_report();

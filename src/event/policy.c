@@ -2,6 +2,17 @@
 #include <limits.h>
 #include <string.h>
 
+int consume_confirmation(struct confirmation *pending,
+        unsigned epoch, unsigned generation, uint64_t now, uint64_t limit,
+        struct confirmation *out)
+{
+    *out = *pending;
+    *pending = (struct confirmation){0};
+    return out->accepted && out->epoch == epoch && out->generation == generation &&
+           out->stamp && out->stamp <= out->accepted && out->accepted <= now &&
+           now - out->stamp <= limit;
+}
+
 int event_streak(int previous, int positive)
 {
     if (!positive) return 0;

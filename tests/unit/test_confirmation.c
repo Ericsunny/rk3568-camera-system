@@ -45,7 +45,15 @@ int main(int argc,char **argv) {
     if (!worker) { alarm(8); for (;;) pause(); }
     assert(!sw_start(&g_writer,g_volume.fd,SW_BYTES,SW_PACKETS));
     side=(struct side_session){.fd=sv[0],.generation=1,.mode=SIDE_HALF,.pid=worker};
-    side_cfg=(struct side_config){.joint=1,.accept=side_apply,.reset=dp_reset_streak};
+    struct side_plan plan={.observe=mode>=10};
+    if (mode==10 || mode==11)
+        plan.inference=(struct inference_options){OUTPUT_NC8,RGB_SAMPLED};
+    if (mode==11) side.mode=SIDE_LATEST;
+    g_side_contiguous=1;
+    side_cfg=recorder_side_config(plan);
+    assert(side_cfg.joint && side_cfg.contiguous && side_cfg.plan.observe==(mode>=10));
+    assert(side_cfg.accept==(plan.observe ? side_observe : side_apply));
+    assert(side_cfg.reset==(plan.observe ? observe_reset : dp_reset_streak));
     struct event_runtime run={0};
     match_begin(&side.match,1,stamp(0));
     unsigned next=100;
@@ -66,8 +74,10 @@ int main(int argc,char **argv) {
             const uint64_t ready=stamp(next)+(next==104?70000000:55000000);
             if (ready>simulated_ns) break;
             struct side_packet m={.generation=1,.driver_seq=next,.driver_ns=stamp(next),
-                .ready_ns=ready,.serial=1+(next-100)/2,.skipped=next>100,
+                .ready_ns=ready,.serial=mode==11 ? next-99 : 1+(next-100)/2,.skipped=mode!=11 && next>100,
                 .detection={.hit=next!=106,.score=next!=106?.91f:0}};
+            if (mode==11 && next%2) m.detection.hit=0;
+            if (mode>=10) m.detection.mean=next==100 || mode==12 ? 0 : RGB_ABSENT;
             if (next==106) {
                 if (mode==5) ++m.generation;
                 if (mode==6) --m.driver_ns;
@@ -75,7 +85,7 @@ int main(int argc,char **argv) {
                 if (mode==8) m.detection.hit=1;
             }
             assert(send(sv[1],&m,sizeof m,0)==sizeof m);
-            next+=2;
+            next+=mode==11 ? 1 : 2;
         }
         if (mode==2 && (i==104 || i==105)) continue;
         if (mode==3 && i==106) g_policy.cooldown_until_ns=simulated_ns+1000000;
@@ -86,13 +96,25 @@ int main(int argc,char **argv) {
         monitor.latest.admission=0;
         assert(!g_confirmed.accepted);
     }
-    assert(side.match.totals[MATCH_ACCEPT]==((mode==5||mode==6)?3:4));
+    assert(side.match.totals[MATCH_ACCEPT]==((mode==5||mode==6)?3:mode==11?7:4));
+    if (mode>=10) {
+        assert(!g_streak && !g_trigger && !g_new_episode && !g_det_announced && !g_last_detect_ms);
+        assert(!g_confirmed.accepted && !g_writer.opened && !g_policy.merged);
+        assert(observed.selected==4 && observed.confirmations==1);
+        assert(g_detection.frames==(mode==11 ? 7u : 4u));
+        assert(g_detection.samples==(mode==12 ? 4u : 1u));
+        assert(observed_samples==g_detection.samples && observed_accepted==g_detection.frames);
+        printf("PASS observed mode=%s output=%s accepted=%u samples=%u selected=4 confirmations=1 business_hits=0 opens=0\n",
+               side_name(side.mode),backend_name(plan.inference.backend),g_detection.frames,g_detection.samples);
+    }
     assert(side.match.positive_total==(mode==8?4:3));
     if (mode==5) assert(side.match.totals[MATCH_GENERATION]==1);
     if (mode==6) assert(side.match.totals[MATCH_TIMESTAMP]==1);
     if (mode==9) assert(monitor.latest.open_reject[BLOCK_PREROLL]==1);
     assert(run.pre_ready && !g_history.gaps);
-    assert(!side_stop());
+    /* The dummy worker exits on SIGTERM. Observation must expose an
+     * unclean stop, while regular service retains its existing policy. */
+    assert(side_stop()==(mode>=10 ? -1 : 0));
     close(sv[1]);
     fclose(fp);
     simulated_ns=0;
@@ -106,13 +128,15 @@ int main(int argc,char **argv) {
     if (open) assert(g_event_trigger_source.driver_seq==104 && !g_policy.merged);
     if (mode==3) assert(g_policy.suppressed==1 && monitor.latest.open_reject[BLOCK_COOLDOWN]==1);
     if (mode==4) assert(monitor.latest.open_reject[BLOCK_BACKLOG]==1);
-    struct ep_detection hit={.hit=1};
-    struct main_sample sample={7,104,104,stamp(104)};
-    g_streak=2;
-    side_apply(&hit,&sample,stamp(105));
-    assert(g_confirmed.accepted);
-    dp_reset_streak();
-    assert(!g_confirmed.accepted);
+    if (!plan.observe) {
+        struct ep_detection hit={.hit=1};
+        struct main_sample sample={7,104,104,stamp(104)};
+        g_streak=2;
+        side_cfg.accept(&hit,&sample,stamp(105));
+        assert(g_confirmed.accepted);
+        side_cfg.reset();
+        assert(!g_confirmed.accepted);
+    }
     sw_destroy(&g_writer);
     discard_preroll();
     assert(!volume_close(&g_volume));
