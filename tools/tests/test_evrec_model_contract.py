@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-source = (Path(__file__).resolve().parents[1]/'evrec.c').read_text(encoding='utf-8')
+source = (Path(__file__).resolve().parents[2] / 'legacy/tools/evrec.c').read_text(encoding='utf-8')
 def function(signature):
     start=source.index(signature); opening=source.index('{',start); depth=0
     for i in range(opening,len(source)):

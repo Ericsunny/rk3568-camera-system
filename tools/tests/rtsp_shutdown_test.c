@@ -1,5 +1,9 @@
 /* Linux socketpair regression: stop in the middle of a fragmented H.264 NAL. */
-#include "../rtsp_hub.c"
+#ifdef ENTRANCE_NEXT
+#include "../../src/preview/rtsp_hub.c"
+#else
+#include "../../legacy/tools/rtsp_hub.c"
+#endif
 #ifndef RTSP_STOP_GRACE_MS
 #define RTSP_STOP_GRACE_MS 500
 #define TEST_OLD_SHUTDOWN 1

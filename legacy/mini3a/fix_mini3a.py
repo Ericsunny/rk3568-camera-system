@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 # fix_mini3a.py - 合并 mini3a.c 的 223/224 断行 + 清理 97 行注释警告
 import io
+from pathlib import Path
 
-p = r'D:\vm\github\rk3568-camera-driver\mini3a\mini3a.c'
+p = Path(__file__).resolve().with_name('mini3a.c')
 s = io.open(p, encoding='utf-8').read()
 
 # 1) 223/224 断行合并

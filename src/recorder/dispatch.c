@@ -1,6 +1,6 @@
 #include "dispatch.h"
 #include "../../tools/evrec_metrics.h"
-#include "../../tools/rtsp_hub.h"
+#include "../preview/rtsp_hub.h"
 #include <limits.h>
 
 int batch_fits(const struct frame_batch *batch, size_t limit, size_t len)

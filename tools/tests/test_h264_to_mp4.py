@@ -8,11 +8,12 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+ROOT = Path(__file__).resolve().parents[2]
+LEGACY = ROOT / "legacy/tools"
+sys.path.insert(0, str(LEGACY))
 from h264_to_mp4 import frame_count
 
-ROOT = Path(__file__).resolve().parents[2]
-SCRIPT = ROOT / "tools" / "h264_to_mp4.py"
+SCRIPT = LEGACY / "h264_to_mp4.py"
 FFMPEG = os.environ.get("CAMERA_TEST_FFMPEG", "ffmpeg")
 FFPROBE = os.environ.get("CAMERA_TEST_FFPROBE", "ffprobe")
 

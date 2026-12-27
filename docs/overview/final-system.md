@@ -1,5 +1,7 @@
 # 构建与运行
 
+下列前台示例使用 [#62 历史实现](../../legacy/README.md)。当前 #68 服务请从 [entrance-next 构建与部署](../improvement/entrance-delivery.md) 进入。两者共用部分依赖，产物与配置分开。
+
 ## 目标环境
 
 - 已验板为 iTOP RK3568、IMX415、Linux 4.19.232 #62、GCC/G++ 9.4，C++ 应用要求 C++17。运行前核对板钟、媒体图与已运行的厂商 rkaiq。此入口使用现有板卡镜像。

@@ -4,7 +4,7 @@
 
 ## 运行组合
 
-#68 上的 S21 录像服务使用单颗 IMX415、rkisp 双路、1080p30、GOP 15 和 eMMC。S22 仅增加独立网页监控路径。原终端命令保持 S21。旧构建仍可独立编译。重构目标通过 ENTRANCE_NEXT 选择新路径，入口与部分厂商适配保留在 tools/evrec.c。
+#68 上的 S21 录像服务使用单颗 IMX415、rkisp 双路、1080p30、GOP 15 和 eMMC。S22 仅增加独立网页监控路径。原终端命令保持 S21。旧构建仍可独立编译。当前 `entrance-next` 使用 [录像入口](../../src/recorder/evrec.c) 与 [预览分发](../../src/preview/rtsp_hub.c)。[旧实现](../../legacy/README.md)单独构建。
 
 | 问题 | 约束和处理 | 源码入口 |
 | --- | --- | --- |
@@ -20,7 +20,7 @@
 
 - `make -j2 test-entrance-next` 并行编译并运行所有权、主副路、事件、写入、健康和启动器合约检查。
 - `make test-rtsp-clients test-journal test-supervision test-delivery-queue` 依次检查双客户端解码、文件中断、进度与真实交付消费者。
-- `make -j2 test-entrance-sdk` 用 SDK 头文件检查替身媒体资源和检测解码，不使用板端摄像头。
+- `make -j2 test-entrance-sdk` 用 SDK 头文件检查替身媒体资源和检测解码，不使用板端摄像头。完整检出还会执行 `make test-legacy-yolo` 对比两版解码结果。仅含现役源码的包会明确提示跳过该历史对照。
 - `make -j2 entrance-next` 生成 build/entrance-next 下的 8 个程序、4 个配置及摘要。该目标只构建，不安装。
 - `node --test web/monitor/test.mjs` 在电脑上检查采样、重连与来源限制。实板采样的权限和退出方法见网页说明。
 

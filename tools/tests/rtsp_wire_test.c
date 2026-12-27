@@ -1,5 +1,9 @@
 /* Verify the named RTP constants retain their existing wire bytes. */
-#include "../rtsp_hub.c"
+#ifdef ENTRANCE_NEXT
+#include "../../src/preview/rtsp_hub.c"
+#else
+#include "../../legacy/tools/rtsp_hub.c"
+#endif
 
 static void check(int ok, const char *msg)
 {

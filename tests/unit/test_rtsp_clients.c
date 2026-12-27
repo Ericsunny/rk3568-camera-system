@@ -1,6 +1,6 @@
 /* Real TCP, one deliberately stalled reader and one FFmpeg decoder.
  * Keep the caller's Annex B frame alive and check it remains untouched. */
-#include "../../tools/rtsp_hub.c"
+#include "../../src/preview/rtsp_hub.c"
 #include <assert.h>
 #include <spawn.h>
 #include <sys/wait.h>

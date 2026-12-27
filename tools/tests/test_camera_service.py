@@ -12,7 +12,7 @@ import unittest
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT / "legacy/tools"))
 from camera_service import collect, finalize, sha256, DeliveryWorker
 from h264_to_mp4 import frame_count
 
@@ -188,7 +188,7 @@ if mode == 'sigterm':
 time.sleep(.5)
 sys.exit(5 if mode == 'fail' else 0)
 ''', encoding="utf-8")
-                command = [sys.executable, str(ROOT / "tools/camera_service.py"), str(run), "--",
+                command = [sys.executable, str(ROOT / "legacy/tools/camera_service.py"), str(run), "--",
                            sys.executable, str(producer), str(run), str(self.sample), mode]
                 proc = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
                 try:

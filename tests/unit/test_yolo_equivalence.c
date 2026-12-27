@@ -1,7 +1,7 @@
 // Differential oracle: compile the unchanged legacy decode with C and link
 // the same standalone decoder object used by the C++ candidate.
 #define main legacy_recorder_main
-#include "../../tools/evrec.c"
+#include "../../legacy/tools/evrec.c"
 #undef main
 #include "../../src/detect/yolo.h"
 #include <assert.h>

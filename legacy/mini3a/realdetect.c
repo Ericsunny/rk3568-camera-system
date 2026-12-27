@@ -1,6 +1,6 @@
 /*
  * realdetect.c — 历史教学骨架，转换/推理主循环尚未完成。
- * 当前检测运行入口为 tools/evrec.c --detect；本文件不作为检测成果证据。
+ * 现役检测见 src/detect/worker.c。本文件只保留教学框架。
  *
  * 数据流:
  *   采集线程(V4L2 MPLANE,DQBUF)──索引──→ 主循环:

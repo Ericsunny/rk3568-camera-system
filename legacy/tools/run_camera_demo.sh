@@ -1,5 +1,5 @@
 #!/bin/sh
-# Final-system entry: a fixed profile, never changes services or boot files.
+# Historical launcher for the repository-root evrec built by make entrance.
 set -eu
 
 profile=
@@ -15,12 +15,13 @@ if [ "$#" -ne 2 ] || { [ "$1" != detect ] && [ "$1" != manual ]; } ||
 fi
 mode=$1
 run_dir=$2
-root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+scripts=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+root=$(CDPATH= cd -- "$scripts/../.." && pwd)
 . "$root/config/final-demo.env"
 if [ -n "$profile" ]; then
     . "$root/config/$profile.env"
     command -v media-ctl >/dev/null 2>&1 || { echo 'missing media-ctl' >&2; exit 1; }
-    VIDEO=$(python3 "$root/tools/resolve_camera.py" "$profile") || exit 1
+    VIDEO=$(python3 "$scripts/resolve_camera.py" "$profile") || exit 1
 fi
 # Allow independent instances to listen on different ports while keeping the
 # configured default for existing single-camera invocations.
@@ -139,4 +140,4 @@ else
     set -- "$@" --trigger "$run_dir/trigger"
 fi
 printf '%s\n' "$@" > "$run_dir/argv.txt"
-exec python3 "$root/tools/camera_service.py" "$run_dir" -- "$@"
+exec python3 "$scripts/camera_service.py" "$run_dir" -- "$@"

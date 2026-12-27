@@ -52,7 +52,7 @@ CSV 无表头，依次为帧号、开启标志、PTS 微秒、字节数、提交
 
 ## 曝光请求到可见响应
 
-[mini3a](../../mini3a/mini3a.c#L115) 目前入环的是槽下标，按消费周期调节，缺少下述轨迹。参考版 rkaiq 的 SensorHw.cpp:1147–1156 用 frameid 和延迟配置（暂停时有例外）维护预计生效帧。其 rk_aiq_uapi_sysctl_getMetaData 入口返回失败。4.19 BSP 的 imx415.c:3051–3072 在运行时电源未激活时可直接返回，线性模式写 SHR0 = VTS − 曝光行数。dmarx.c:1089 起还区分同步计数和回读 ID。因此按四类证据分别对齐。没有修改 3A、传感器或驱动。
+[mini3a](../../legacy/mini3a/mini3a.c#L115) 目前入环的是槽下标，按消费周期调节，缺少下述轨迹。参考版 rkaiq 的 SensorHw.cpp:1147–1156 用 frameid 和延迟配置（暂停时有例外）维护预计生效帧。其 rk_aiq_uapi_sysctl_getMetaData 入口返回失败。4.19 BSP 的 imx415.c:3051–3072 在运行时电源未激活时可直接返回，线性模式写 SHR0 = VTS − 曝光行数。dmarx.c:1089 起还区分同步计数和回读 ID。因此按四类证据分别对齐。没有修改 3A、传感器或驱动。
 
 ```sh
 make exposure

@@ -4,7 +4,7 @@
 
 ## 为什么要量三个边界
 
-原面板只能看到 `npu_infer` 入口到返回约 47 ms。现役库在 `rknn_run` 和 `rknn_outputs_get` 中都执行了 RKNPU 提交。若仅量 get 或仅量 run，就会漏掉另一处等待。监控从目标 worker 的 maps 识别可执行映射，校验库文件设备号和 inode，再从 ELF 符号表取文件偏移，在私有 tracefs 实例跟踪该线程。成功取回输出后，应用检查张量并执行 YOLO 解码、NMS，进入 `rknn_outputs_release` 时结束这一段。释放返回后的最终命中判断计入 other。[应用数据路径](../../tools/evrec.c) · [运行库符号与事件安装](../../tools/rkcammon_timing.h) · [帧内配对逻辑](../../tools/rkcammon_phases.h) · [Linux uprobe 事件语法](https://docs.kernel.org/trace/uprobetracer.html)
+原面板只能看到 `npu_infer` 入口到返回约 47 ms。现役库在 `rknn_run` 和 `rknn_outputs_get` 中都执行了 RKNPU 提交。若仅量 get 或仅量 run，就会漏掉另一处等待。监控从目标 worker 的 maps 识别可执行映射，校验库文件设备号和 inode，再从 ELF 符号表取文件偏移，在私有 tracefs 实例跟踪该线程。成功取回输出后，应用检查张量并执行 YOLO 解码、NMS，进入 `rknn_outputs_release` 时结束这一段。释放返回后的最终命中判断计入 other。[应用数据路径](https://github.com/Ericsunny/rk3568-camera-system/blob/f92f49549ada0b966b46b1eb37708fe48b2393cb/tools/evrec.c) · [运行库符号与事件安装](../../tools/rkcammon_timing.h) · [帧内配对逻辑](../../tools/rkcammon_phases.h) · [Linux uprobe 事件语法](https://docs.kernel.org/trace/uprobetracer.html)
 
 采用同一单调时钟。run、get、post wall、other 是互斥的四段墙钟时间。另在 run 和 get 内关联本线程的 `rknpu_submit_ioctl` 入口、ioctl 退出、阻塞切出和唤醒，累计“已阻塞 → 被唤醒”的时长。驱动调度、硬件工作与完成通知都可能影响这段时间。CPU post 从 post wall 扣除本线程被切出到切回的区间，保留了极短中断和探针处理时间。返回失败、事件丢失或配对不完整时，对应分项排除此样本或整窗显示 n/a。每行给自己的有效调用数。
 

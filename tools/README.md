@@ -1,5 +1,7 @@
 # tools
 
+当前 #68 从 [C++ 入口](../src/recorder/main.cpp) 启动[录像主循环](../src/recorder/evrec.c)，预览由 [RTSP 分发](../src/preview/rtsp_hub.c) 处理。早期服务和独立实验的源码、构建方法见 [legacy](../legacy/README.md)。
+
 ## rkcammon 板端实时监控
 
 **S22 网页入口** · [使用说明](../web/monitor/README.md) · [实板记录](../evidence/2026-12-12-entrance-delivery/README.md)。新版工具的 `--dashboard` 按约 1 Hz 写出带主机指标的 v2 JSON 行。默认不开探针，标准输入字节 `1` 开启最多 60 秒分段计时，`0` 提前停止，EOF 退出。#68 使用单独安装的 `rkcammon-web`，原终端程序保持 S21。
@@ -27,9 +29,9 @@ RTSP 行在基础和详细模式都可见。当前客户端布局适配正式录
 
 > 本文含历史实验命令及当时的设备状态；执行前请核对当前代码和现场环境。覆盖 `/boot`、重启或替换现役库会影响共享设备，需事先获得授权。历史数字与验证不自动适用于当前版本。
 
-## `h264_to_mp4.py` —— 离线封装
+## [历史 MP4 封装工具](../legacy/tools/h264_to_mp4.py)
 
-`python tools/h264_to_mp4.py input.h264 output.mp4 --fps 15` 使用 FFmpeg 复制裸 H.264 码流到 MP4，并用 FFprobe 比较解码帧数。必须自行提供近似恒定帧率；无法恢复原始采集时间戳，帧数一致也不能证明时间或画面完全正确。工具拒绝覆盖已有文件；封装失败或帧数不匹配时输出不可用。输入和输出的验证范围及演示计划见 [事件录像演示计划](../docs/acceptance/recording-demo-plan.md)。
+`python3 legacy/tools/h264_to_mp4.py input.h264 output.mp4 --fps 15` 使用 FFmpeg 复制裸 H.264 码流到 MP4，并用 FFprobe 比较解码帧数。必须自行提供近似恒定帧率；无法恢复原始采集时间戳，帧数一致也不能证明时间或画面完全正确。工具拒绝覆盖已有文件；封装失败或帧数不匹配时输出不可用。当前服务的校验与恢复流程见[事件交付](../src/service/reconcile.cpp)。
 
 ## `iq_patch_smartrun.py`
 
@@ -101,7 +103,7 @@ aarch64-rockchip-linux-gnu-gcc -static -O2 -I$INC compat_test.c -o compat_test64
 注意 `#include <linux/videodev2.h>` 必须在 `rk-camera-module.h` 之前,
 否则 `BASE_VIDIOC_PRIVATE` 未定义、`RKMODULE_*` 全部编译不过。
 
-## `ab_awb.py` —— rkaiq AWB vs mini3a AWB 同场景对比
+## [历史 AWB 对照](../legacy/tools/ab_awb.py)
 
 三条路径、同一分辨率、同一场景、同一时长,分别抓帧统计:
 
@@ -109,7 +111,7 @@ aarch64-rockchip-linux-gnu-gcc -static -O2 -I$INC compat_test.c -o compat_test64
 |---|---|
 | baseline | 不跑任何 3A,DUT 直接出图(参考系) |
 | rkaiq | 起 `rkaiq_3A_server`,由 librkaiq 闭环 |
-| mini3a | 跑 `mini3a/mini3a`(自写的小 3A) |
+| mini3a | 运行 [mini3a](../legacy/mini3a/README.md) 的独立控制实验 |
 
 每条 arm 输出:末帧平均 Y、U/V 相对 128 的偏移、收敛所用帧号、最后 5 个采样点的
 抖动(峰峰值)。抓帧用 `grab`,统计只用原始 RAW10 的亮度/色度均值,不做 ISP 处理。
@@ -145,7 +147,7 @@ ssh root@192.168.10.2 'sync && reboot'
 `v4l2_async_unregister_subdev()` 拆 media 图时和 rkcif 撞成死锁,整机 hang(串口只剩
 tty 回显、网络全断、SysRq 不应答,只能断电)。这条教训在模块路线下依然成立。
 
-## `tools/ab/` —— 同场景 A/B(配对法)
+## [历史 3A 配对脚本](../legacy/tools/ab/)
 
 ```bash
 # 板上:拷到 /root/ 下直接跑,两轮 A/B 交替,间隔 <1 min
@@ -188,18 +190,18 @@ bash /root/install_rkaiq_2022.sh --rollback  # 回滚到 2024 版
 换完要 **reboot**:rkaiq 被杀后 ISP 可能停在 stream 未停的状态,紧接着开 `/dev/video5` 拿不到帧。
 装好后 2022 daemon 的 AE/AWB 才真的闭环(实测 15 ms/帧,mini3a 36.3 ms/帧)。
 
-## `camd.c --rknn` —— NPU 消费者(默认拷贝路径;`--npu-native` 为输入 native 实验)
+## 历史工具 [camd](../legacy/tools/camd.c) 的 `--rknn` —— NPU 消费者(默认拷贝路径;`--npu-native` 为输入 native 实验)
 
 > 口径:输入 native(RGA 直写输入 tensor dmabuf + `mem_sync(TO_DEVICE)`)仅 `--npu-native` 可选,
-> 输出仍走 `rknn_outputs_get` 拷回;输入+输出全 native 的只有历史实验 `zerocopy/` mode C。
+> 输出仍走 `rknn_outputs_get` 拷回;输入+输出全 native 的只有历史实验 [zerocopy](../legacy/zerocopy/README.md) mode C。
 > 输出 native 已试过并回退(~5%/帧字节差,FROM_DEVICE sync 无效,疑 runtime requant;见
 > `evidence/2026-10-25-质量保障线/`)。json 的 `cpu_copy_mb` 只统计输入侧。
 
 ```bash
-# 板上编译(需要 rknn 头 + librknnrt + librga)
+# 在仓库根目录编译（需要 rknn 头、librknnrt 和 librga）
 gcc -O2 -pthread -DHAVE_RGA -DHAVE_RKNN \
     -I/usr/include/rga -I/root/npu/3rdparty/rknpu2/include \
-    -o camd camd.c -lrga -lrknnrt
+    -o camd legacy/tools/camd.c -lrga -lrknnrt
 
 # ISP 出图通道(NV12)-> RGA 缩到 640x640 RGB -> 直写 NPU 输入 -> rknn_run
 /root/camd -d /dev/video5 -w 1920 -h 1080 -f NV12 -n 100 -b 4 \

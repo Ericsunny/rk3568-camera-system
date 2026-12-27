@@ -1,5 +1,5 @@
 /* Actual hub with linker barriers at the two sides of the lost-wakeup race. */
-#include "../../tools/rtsp_hub.c"
+#include "../../src/preview/rtsp_hub.c"
 #include <assert.h>
 
 enum schedule { FREE, BEFORE_LOCK, AT_WAIT };

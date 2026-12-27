@@ -5,7 +5,7 @@ import subprocess
 import tempfile
 
 root = Path(__file__).resolve().parents[2]
-source = (root / 'tools/evrec.c').read_text(encoding='utf-8')
+source = (root / 'legacy/tools/evrec.c').read_text(encoding='utf-8')
 
 
 def function(signature):
@@ -102,5 +102,5 @@ with tempfile.TemporaryDirectory(prefix='async-event-') as name:
     tmp = Path(name)
     (tmp / 'test.c').write_text(prelude + '\n'.join(function(n) for n in names) + test)
     subprocess.run(['cc', '-std=c11', '-pthread', '-Wall', '-Wextra', '-Werror',
-                    '-I', str(root / 'tools'), str(tmp / 'test.c'), '-o', str(tmp / 'test')], check=True)
+                    '-I', str(root / 'legacy/tools'), str(tmp / 'test.c'), '-o', str(tmp / 'test')], check=True)
     subprocess.run([str(tmp / 'test'), str(tmp)], check=True)

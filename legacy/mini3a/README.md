@@ -2,28 +2,28 @@
 
 `mini3a.c` 从 IMX415 的 NV12 图像统计亮度和色度，通过传感器 V4L2 controls 调整曝光/增益，通过 Rockchip ISP params 节点提交红/蓝数字增益。它是 `rkaiq` 之外的简化 AE/AWB 实验，没有实现自动对焦，也不代表完整 ISP Tuning。
 
-当前统计、控制和收敛循环均有实现。旧版残留的 TODO 注释曾使文档将其误判为纯骨架；本轮补齐的是错误传播、行对齐、线程退出和结果文件检查。历史[白平衡实验](../docs/image/awb.md)仍对应当时的程序和环境，新版的主机检查不能代替板端闭环或画质验证。
+当前统计、控制和收敛循环均有实现。旧版残留的 TODO 注释曾使文档将其误判为纯骨架；本轮补齐的是错误传播、行对齐、线程退出和结果文件检查。历史[白平衡实验](../../docs/image/awb.md)仍对应当时的程序和环境，新版的主机检查不能代替板端闭环或画质验证。
 
-2026-11-08 的[真实设备验证](../evidence/2026-11-08-event-service/README.md)发现并修复了 ISP21 params 缓冲分配大小不匹配；#57 上 AE 调整后亮度达到目标。该次图像的 UV 恒为128，因此程序打印 AWB LOCKED 只表示均值判据满足，不能证明白平衡效果。本版将 mini3a 用于 AE 诊断与参数接口实验，主视频继续使用 rkaiq。
+2026-11-08 的[真实设备验证](../../evidence/2026-11-08-event-service/README.md)发现并修复了 ISP21 params 缓冲分配大小不匹配；#57 上 AE 调整后亮度达到目标。该次图像的 UV 恒为128，因此程序打印 AWB LOCKED 只表示均值判据满足，不能证明白平衡效果。本版将 mini3a 用于 AE 诊断与参数接口实验，主视频继续使用 rkaiq。
 
 ## 构建
 
 需要 Linux、C11 编译器及与目标 BSP 匹配的 vendor UAPI。例如在编译 VM：
 
 ```sh
-make -C mini3a BSP_UAPI=/path/to/kernel/include/uapi
+make -C legacy/mini3a BSP_UAPI=/path/to/kernel/include/uapi
 ```
 
-板端已安装匹配的 `rkisp21-config.h`、`rkisp2-config.h` 等头文件时可以直接 `make -C mini3a`；交叉编译可覆盖 `CC`。不需要 RGA/RKNN 库。完整构建和主机测试见[本轮记录](../evidence/2026-11-08-mini3a-host/README.md)。
+板端已安装匹配的 `rkisp21-config.h`、`rkisp2-config.h` 等头文件时可以直接 `make -C legacy/mini3a`；交叉编译可覆盖 `CC`。不需要 RGA/RKNN 库。完整构建和主机测试见[本轮记录](../../evidence/2026-11-08-mini3a-host/README.md)。
 
 ## 运行与结果
 
-**仅在已确认没有其他 3A 程序控制同一链路的测试环境运行。** 不要直接停止现役 `rkaiq` 后立即运行；历史记录中这种操作可能使 ISP 链路卡住。服务变更、重启和恢复需要按现场状态另行批准，见[复现约束](../docs/acceptance/reproduction.md)。
+**仅在已确认没有其他 3A 程序控制同一链路的测试环境运行。** 不要直接停止现役 `rkaiq` 后立即运行；历史记录中这种操作可能使 ISP 链路卡住。服务变更、重启和恢复需要按现场状态另行批准，见[复现约束](../../docs/acceptance/reproduction.md)。
 
 节点必须通过媒体拓扑核对，以下节点号只是历史环境示例：
 
 ```sh
-./mini3a/mini3a -d /dev/video5 -s /dev/v4l-subdev6 -p /dev/video13 \
+./legacy/mini3a/mini3a -d /dev/video5 -s /dev/v4l-subdev6 -p /dev/video13 \
   -w 3840 -h 2160 -n 300 -o /path/to/new-run/final.nv12
 ```
 
@@ -35,9 +35,9 @@ make -C mini3a BSP_UAPI=/path/to/kernel/include/uapi
 
 ## 其他源码的位置
 
-- `realdetect.c` 和 `Makefile.yolov8` 保留早期模型工具练习，其中 RGB 转换及推理主循环尚未完成，**不作为当前检测运行入口**。检测入口为 [`evrec --detect`](../tools/evrec.c)；采集队列和输入 native 实验见 [`camd`](../tools/camd.c)及[历史零拷贝实验](../zerocopy/README.md)。
+- `realdetect.c` 和 `Makefile.yolov8` 保留早期模型工具练习，其中 RGB 转换及推理主循环尚未完成，**不作为当前检测运行入口**。当前检测入口见[副路进程](../../src/detect/worker.c)；采集队列和输入 native 实验见 [`camd`](../tools/camd.c)及[历史零拷贝实验](../zerocopy/README.md)。
 - `isp_wb.c` 保留直接写 ISP 寄存器的旧实验；当前 `mini3a` 使用 params 节点，不需要加载该模块。`params_poke.c` 是旧接口探针。
-- OV8858 在本项目走 CIF RAW10，不属于这条 ISP AE/AWB 路径；RAW 保存、预览和双路实验见[双摄记录](../docs/pipeline/dual-camera.md)。
+- OV8858 在本项目走 CIF RAW10，不属于这条 ISP AE/AWB 路径；RAW 保存、预览和双路实验见[双摄记录](../../docs/pipeline/dual-camera.md)。
 
 ## 不接板的检查
 

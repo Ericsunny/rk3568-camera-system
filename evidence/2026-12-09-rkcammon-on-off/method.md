@@ -10,7 +10,7 @@
 
 ## 双方共用的独立观测
 
-服务实际参数未开逐帧 CSV。在独立 tracefs 实例内注册两个只针对已核实 TID 的 uprobe，8 窗使用同一套探针。记录工作进程成功完成检测并尝试发送结果的点，以及录像进程通过代次、帧号、时间戳等检查后将结果用于业务的点。观测器读取业务自己写入的 CLOCK_MONOTONIC 纳秒值，面板的计时始终独立。采集依据当前 ELF 哈希、可执行段、调用点及参数布局校验。[前置指纹](before.txt) · [现役指令](boundaries.txt) · [结果包和接受逻辑](../../tools/evrec_selfpath.h)
+服务实际参数未开逐帧 CSV。在独立 tracefs 实例内注册两个只针对已核实 TID 的 uprobe，8 窗使用同一套探针。记录工作进程成功完成检测并尝试发送结果的点，以及录像进程通过代次、帧号、时间戳等检查后将结果用于业务的点。观测器读取业务自己写入的 CLOCK_MONOTONIC 纳秒值，面板的计时始终独立。采集依据当前 ELF 哈希、可执行段、调用点及参数布局校验。[前置指纹](before.txt) · [现役指令](boundaries.txt) · [结果包和接受逻辑](https://github.com/Ericsunny/rk3568-camera-system/blob/f92f49549ada0b966b46b1eb37708fe48b2393cb/tools/evrec_selfpath.h)
 
 1. Worker 在发包返回处记录 generation、driver_seq、driver_ns、hit、ready_ns 和发送返回值。按 ready_ns 位于核心 30 秒半开区间选择完成调用。使用代次、驱动序号和源时间戳配对主路接受记录，同时交叉核对 ready_ns 和 hit。保留区间结束后才到达主路的匹配结果。
 2. 用窗口两端的 /proc/worker/stat 中 utime+stime 差值，除以 CLK_TCK=100 和实际完成次数，换算为 ms/完成检测。单线程 worker 同步读取 schedstat 第一项的纳秒增量作独立复核。两端的单调时钟还记录了读取计数器所用时间。[Linux 调度统计字段](https://docs.kernel.org/scheduler/sched-stats.html#proc-pid-schedstat)

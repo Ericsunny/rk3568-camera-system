@@ -14,7 +14,7 @@
 |---|---|
 | 这块板子能不能做 HDR | **能，但当前不能"开个开关就好"**：传感器驱动里的 HDR 模式表被 `#if 0` 编译掉了，生效的只有 linear 模式 |
 | ISP / 3A 侧支不支持 | **支持**：rkisp 驱动有 HDR 采集与回读路径，2022 版 rkaiq 带完整 amerge/AHDR 算法，IQ 里 `amerge_calib` 也在 |
-| 最快的落地方式 | **软件多帧融合（路线 A）**：零内核改动，板端 C 实现已跑通（`tools/hdr_demo.c`），高光溢出 5.74% → **0.00%**，暗部占比 73.5% → **7.07%** |
+| 最快的落地方式 | **软件多帧融合（路线 A）**：零内核改动，板端 C 实现已跑通（`legacy/tools/hdr_demo.c`），高光溢出 5.74% → **0.00%**，暗部占比 73.5% → **7.07%** |
 | 真正的硬件 HDR | 需要**新增 2-lane HDR 寄存器表**（路线 B）或**改 4-lane 走线**（路线 C）。带宽核算结论：**1080p DOL X2 ≈ 15 fps 可行，4K DOL X2 不可行** |
 | 建议 | A 已落地（板端 1080p 融合 346 ms/帧）；B 按 1080p 目标投；C 只在硬件确认支持 4-lane 后再谈 |
 
@@ -55,9 +55,9 @@
 - 工程位置：可放进现有的 mini3a 架构（它已经有手动曝光控制 + 取帧循环），不碰内核。
 - 偏色说明：上图偏绿是因为**没有跑 AWB**（3A 关闭），只用于验证动态范围，不代表最终色彩。
 
-#### 路线 A 的板端实现：`tools/hdr_demo.c`
+#### 路线 A 的板端实现：`legacy/tools/hdr_demo.c`
 
-上面那份是 PC 上 numpy 版的结果（用来先验证算法）。真正落地的是板端 C 版本：`tools/hdr_demo`，一条命令完成"设曝光 → 抓 3 档 → 融合 → 存 NV12"，并打出各阶段耗时。
+上面那份是 PC 上 numpy 版的结果（用来先验证算法）。真正落地的是板端 C 版本：`./hdr_demo`（仓库根目录执行 `make hdr_demo`），一条命令完成"设曝光 → 抓 3 档 → 融合 → 存 NV12"，并打出各阶段耗时。
 
 ```bash
 /root/hdr_demo -d /dev/video5 -s /dev/v4l-subdev6 -w 3840 -h 2160 \
@@ -205,7 +205,7 @@ systemctl enable rkaiq_3A && systemctl start rkaiq_3A
 
 ```bash
 # 三档曝光各抓一帧后
-python tools/hdr_fuse.py --in dim.nv12 mid.nv12 bright.nv12 --out fused.nv12 --size 3840x2160
+python3 legacy/tools/hdr_fuse.py --in dim.nv12 mid.nv12 bright.nv12 --out fused.nv12 --size 3840x2160
 ```
 
 ---

@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-source = (Path(__file__).resolve().parents[1] / 'evrec.c').read_text(encoding='utf-8')
+source = (Path(__file__).resolve().parents[2] / 'legacy/tools/evrec.c').read_text(encoding='utf-8')
 def extract(signature):
     start = source.index(signature)
     opening = source.index('{', start)
@@ -81,6 +81,6 @@ with tempfile.TemporaryDirectory(prefix='preroll-') as tmp:
         'static int evw_consume(', 'static int evw_finish_io(', 'static int evw_enqueue('))
     (path/'test.c').write_text(prelude+writer+select_function+function+test)
     subprocess.run(['cc','-std=c11','-pthread','-Wall','-Wextra','-Werror',
-                    '-I',str(Path(__file__).resolve().parents[1]),
+                    '-I',str(Path(__file__).resolve().parents[2] / 'legacy/tools'),
                     str(path/'test.c'),'-o',str(path/'test')],check=True)
     subprocess.run([str(path/'test'),str(path)],check=True)

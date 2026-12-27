@@ -8,7 +8,7 @@
 static FILE *fake_fopen(const char *, const char *);
 #define fopen fake_fopen
 #define main evrec_original_main
-#include "../evrec.c"
+#include "../../legacy/tools/evrec.c"
 #undef main
 #undef fopen
 

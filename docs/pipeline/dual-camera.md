@@ -30,7 +30,7 @@
 
 本节对照的是采集层帧率等指标;两路接入 NPU 后存在争用,见 §7,不应将本节结论推广到推理层。
 
-工具:`zerocopy/capbench.c`(固定时长数帧,自报 fps / 每帧耗时 / 进程 CPU)
+工具:`legacy/zerocopy/capbench.c`(固定时长数帧,自报 fps / 每帧耗时 / 进程 CPU)
 
 ```
 ./capbench /dev/video0 8 1632 1224 BG10
@@ -82,7 +82,7 @@
 
 ```
 /dev/video5 (NV12 3840×2160)
-   ├─[A] 零拷贝分析:v4l2 EXPBUF → dmabuf → RGA 缩放/色彩 → NPU(yolov8)     ← 已实现(zerocopy/)
+   ├─[A] 零拷贝分析:v4l2 EXPBUF → dmabuf → RGA 缩放/色彩 → NPU(yolov8)     ← 已实现(legacy/zerocopy/)
    ├─[B] 编码:H.264/H.265 硬件编码器(MPP),用于录像/推流
    └─[C] 显示:DRM(card0)直接 import dmabuf 上屏,全程零拷贝
 ```
@@ -146,7 +146,7 @@ L3 原本排在 L1-B/零拷贝之后作为"储备",这次**提前做掉**,因为
 
 ## 7. 双路都接 NPU:争用实测(2026-10-21,对应"下一步 1")
 
-工具:`zerocopy/zc_dual.cpp`
+工具:`legacy/zerocopy/zc_dual.cpp`
 
 - **通道 A**:IMX415 NV12 3840×2160 → EXPBUF dmabuf → RGA → 640×640 → NPU(与零拷贝链路同构)
 - **通道 B**:OV8858 RAW10 1632×1224 → memcpy → **解包 5:4 成灰度**(5 字节取前 4 字节即高 8 位)→ RGA(YCbCr_400→RGB)→ NPU

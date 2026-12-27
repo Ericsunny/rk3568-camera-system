@@ -50,7 +50,15 @@ __pycache__/
 /ioctlspy.so
 /build/entrance-next/
 /build/host-next/
-/mini3a/mini3a
+/legacy/mini3a/mini3a
+/legacy/zerocopy/zc_s1
+/legacy/zerocopy/zc_s23b
+/legacy/zerocopy/zc_npu
+/legacy/zerocopy/zc_pipe
+/legacy/zerocopy/zc_dual
+/legacy/zerocopy/ystat
+/legacy/zerocopy/npu_info
+/legacy/zerocopy/capbench
 
 # push 前三查脚本:本地维护,不入库(含凭据匹配模式)
 tools/check_secrets.sh
