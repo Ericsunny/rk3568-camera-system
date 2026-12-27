@@ -83,6 +83,8 @@ STORAGE_HEADERS := src/storage/names.h src/storage/volume.h src/storage/journal.
 NEXT_HEADERS := src/preview/rtsp_hub.h src/recorder/evrec_detect_pipeline.h tools/evrec_metrics.h tools/evrec_pipeline.h src/health/progress_guard.h src/preview/rtsp_policy.h $(WRITER_SRC:.c=.h)
 NEXT_CPP_HEADERS := src/resource/unique.h src/storage/target.h tools/camera_process.h tools/camera_json.h tools/camera_retention.h src/config/candidate.h src/detect/sampling.h
 NEXT_HEADERS += src/detect/sampling.h
+NEXT_RECORDER += src/health/capture_gaps.c
+NEXT_HEADERS += src/health/capture_gaps.h src/capture/sequence.h
 HOST_CC ?= cc
 HOST_CXX ?= g++
 HOST_CXX_OPT ?= -O2
@@ -189,8 +191,16 @@ test-selfpath: | $(HOST_NEXT)
 		-Wl,--wrap=clock_gettime -o $(HOST_NEXT)/test_selfpath
 	timeout 15 $(HOST_NEXT)/test_selfpath
 
+.PHONY: test-capture-gaps
+test-capture-gaps: | $(HOST_NEXT)
+	$(HOST_CC) -std=c11 -O2 -g -Wall -Wextra -Werror tests/unit/test_capture_gaps.c src/health/capture_gaps.c -o $(HOST_NEXT)/test_capture_gaps
+	$(HOST_NEXT)/test_capture_gaps
+	$(HOST_CC) -std=c11 -O2 -g -Wall -Wextra -Werror tests/unit/test_capture_gap_source.c src/health/capture_gaps.c \
+		-Wl,--wrap=ioctl,--wrap=open,--wrap=lseek,--wrap=read,--wrap=close -o $(HOST_NEXT)/test_capture_gap_source
+	$(HOST_NEXT)/test_capture_gap_source
+
 .PHONY: test-frame
-test-frame: | $(HOST_NEXT)
+test-frame: test-capture-gaps | $(HOST_NEXT)
 	$(HOST_CC) -std=c11 -O2 -g -Wall -Wextra -Werror tests/unit/test_frame.c src/capture/frame.c -o $(HOST_NEXT)/test_frame
 	$(HOST_NEXT)/test_frame
 
@@ -258,6 +268,10 @@ test-legacy-yolo: tests/unit/test_yolo_equivalence.c legacy/tools/evrec.c | $(HO
 # Native Linux, with the same SDK headers but no board or vendor libraries.
 .PHONY: test-entrance-sdk
 test-entrance-sdk: test-detector test-media-lifetime | $(HOST_NEXT)
+	$(HOST_CC) $(SDK_HOST_FLAGS) -DENTRANCE_NEXT tests/integration/replay_capture_gaps.c \
+		src/health/capture_gaps.c src/health/progress_guard.c -Wl,--gc-sections -lm -o $(HOST_NEXT)/replay_capture_gaps
+	for mode in 0 1; do printf 'a 1 1 100\nb 1 4 200\nc 2 1 300\n' | $(HOST_NEXT)/replay_capture_gaps $$mode | \
+		grep -x "c,$$mode,2,1,1,1,2,0,0,1,1" || exit 1; done
 	$(HOST_CXX) -std=c++17 $(SDK_HOST_FLAGS) -Wextra -c src/capture/device.cpp -o $(HOST_NEXT)/capture_device.o
 	$(HOST_CC) -O1 -g -Wall -Werror -ffunction-sections -fdata-sections $(PTH) \
 		$(DEFS) $(INCS) -DENTRANCE_NEXT tests/unit/test_capture_wait.c src/health/progress_guard.c $(EVENT_SRC) $(SESSION_SRC) $(HOST_NEXT)/capture_device.o -lstdc++ \

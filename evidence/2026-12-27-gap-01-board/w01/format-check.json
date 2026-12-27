@@ -1,0 +1,212 @@
+{
+  "before": [
+    {
+      "error": "'int' object has no attribute 'get'",
+      "id": "G00"
+    },
+    {
+      "error": "'int' object has no attribute 'get'",
+      "id": "G01"
+    },
+    {
+      "error": "'int' object has no attribute 'get'",
+      "id": "G02"
+    },
+    {
+      "event": "verdict",
+      "run": "M01",
+      "issues": [],
+      "hz": null,
+      "coverage": null,
+      "main": null,
+      "age": null,
+      "min10": null,
+      "gap": null,
+      "peakt": 53250
+    },
+    {
+      "event": "verdict",
+      "run": "D00",
+      "issues": [],
+      "hz": 15,
+      "coverage": 1.0,
+      "main": null,
+      "age": null,
+      "min10": null,
+      "gap": null,
+      "peakt": 53250
+    },
+    {
+      "event": "verdict",
+      "run": "R00",
+      "issues": [],
+      "hz": 15,
+      "coverage": 1.0,
+      "main": null,
+      "age": null,
+      "min10": null,
+      "gap": null,
+      "peakt": 53250
+    },
+    {
+      "event": "verdict",
+      "run": "SB1",
+      "issues": [],
+      "hz": 30,
+      "coverage": 1.0,
+      "main": null,
+      "age": null,
+      "min10": null,
+      "gap": null,
+      "peakt": 53250
+    },
+    {
+      "event": "verdict",
+      "run": "SF1",
+      "issues": [],
+      "hz": 30,
+      "coverage": 1.0,
+      "main": null,
+      "age": null,
+      "min10": null,
+      "gap": null,
+      "peakt": 53250
+    },
+    {
+      "event": "verdict",
+      "run": "W00",
+      "issues": [],
+      "hz": null,
+      "coverage": null,
+      "main": null,
+      "age": null,
+      "min10": null,
+      "gap": null,
+      "peakt": 53250
+    },
+    {
+      "event": "verdict",
+      "run": "CB1",
+      "issues": [],
+      "hz": 30,
+      "coverage": null,
+      "main": null,
+      "age": null,
+      "min10": null,
+      "gap": null,
+      "peakt": 53250
+    },
+    {
+      "event": "verdict",
+      "run": "CF1",
+      "issues": [],
+      "hz": 30,
+      "coverage": null,
+      "main": null,
+      "age": null,
+      "min10": null,
+      "gap": null,
+      "peakt": 53250
+    },
+    {
+      "event": "verdict",
+      "run": "LF1",
+      "issues": [],
+      "hz": 30,
+      "coverage": null,
+      "main": null,
+      "age": null,
+      "min10": null,
+      "gap": null,
+      "peakt": 53250
+    }
+  ],
+  "after": [
+    {
+      "event": "verdict",
+      "run": "G00",
+      "issues": [],
+      "peakt": 53125,
+      "summary": "G00/result.json"
+    },
+    {
+      "event": "verdict",
+      "run": "G01",
+      "issues": [],
+      "peakt": 53125,
+      "summary": "G01/result.json"
+    },
+    {
+      "event": "verdict",
+      "run": "G02",
+      "issues": [],
+      "peakt": 53125,
+      "summary": "G02/result.json"
+    },
+    {
+      "event": "verdict",
+      "run": "M01",
+      "issues": [],
+      "peakt": 53250,
+      "summary": "M01/result.json"
+    },
+    {
+      "event": "verdict",
+      "run": "D00",
+      "issues": [],
+      "peakt": 53250,
+      "summary": "D00/result.json"
+    },
+    {
+      "event": "verdict",
+      "run": "R00",
+      "issues": [],
+      "peakt": 53250,
+      "summary": "R00/result.json"
+    },
+    {
+      "event": "verdict",
+      "run": "SB1",
+      "issues": [],
+      "peakt": 53250,
+      "summary": "SB1/result.json"
+    },
+    {
+      "event": "verdict",
+      "run": "SF1",
+      "issues": [],
+      "peakt": 53250,
+      "summary": "SF1/result.json"
+    },
+    {
+      "event": "verdict",
+      "run": "W00",
+      "issues": [],
+      "peakt": 53250,
+      "summary": "W00/result.json"
+    },
+    {
+      "event": "verdict",
+      "run": "CB1",
+      "issues": [],
+      "peakt": 53250,
+      "summary": "CB1/result.json"
+    },
+    {
+      "event": "verdict",
+      "run": "CF1",
+      "issues": [],
+      "peakt": 53250,
+      "summary": "CF1/result.json"
+    },
+    {
+      "event": "verdict",
+      "run": "LF1",
+      "issues": [],
+      "peakt": 53250,
+      "summary": "LF1/result.json"
+    }
+  ],
+  "real_fixture": "G00",
+  "other": "synthetic field layouts"
+}

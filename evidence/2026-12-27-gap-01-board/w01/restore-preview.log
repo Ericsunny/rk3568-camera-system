@@ -1,0 +1,45 @@
+#format: frame checksums
+#version: 2
+#hash: MD5
+#software: Lavf58.29.100
+#tb 0: 1/90000
+#media_type 0: video
+#codec_id 0: rawvideo
+#dimensions 0: 16x16
+#sar 0: 0/1
+#stream#, dts,        pts, duration,     size, hash
+0,          0,          0,        0,      384, dc44de25308e31332c17c361cb6bc23a
+0,       2998,       2998,        0,      384, 83bda9fb4d25b231b611c416b2efbfde
+0,       5998,       5998,        0,      384, e5284a3d21754c4bf6e5e9f3af98f0e1
+0,       8999,       8999,        0,      384, 3fcccc307ab47945ed48984b44d7198a
+0,      11999,      11999,        0,      384, 2d1f503dcf2b8fa8f91834148deeb11c
+0,      14996,      14996,        0,      384, 35b195b1a91fb269a12546be19b758dd
+0,      17996,      17996,        0,      384, 55937e6bcf3ba246b4b9fa5b3f5e77b8
+0,      20995,      20995,        0,      384, a71ef0cb4e794dec2286c4a0d54fd9bf
+0,      23996,      23996,        0,      384, 09397dbe43af9bbbcf772f454c4976c0
+0,      26995,      26995,        0,      384, 5679d86c6a6b05977ab7d96d5f09481c
+0,      30000,      30000,        0,      384, 0723a4bf8852ab6a3307cd16d94d6c3c
+0,      32997,      32997,        0,      384, 327d970e875b7631486a16da67017aab
+0,      36000,      36000,        0,      384, 00c76b005979687b999ffd532b6197ca
+0,      38993,      38993,        0,      384, 2e8d52458781865f0bb9e6c4f22cc10e
+0,      42001,      42001,        0,      384, e409ebdda0dfa29f43e72305045ee564
+0,      44998,      44998,        0,      384, 49241e84d841a89cf17c04e37c816c17
+0,      47999,      47999,        0,      384, 48a6b7cbaf6cea968be4725252697256
+0,      50998,      50998,        0,      384, be9f3fb9fa98cb1687d423a5c8a4ca39
+0,      53994,      53994,        0,      384, d3a6da1c09885ead44534d3b2584593e
+0,      56994,      56994,        0,      384, b6864564db484306d19ff9bb42932906
+0,      59997,      59997,        0,      384, 91936116a6c0a64e200f62fce3726f9f
+0,      62998,      62998,        0,      384, 72e77329f628cf35b18fa3c20da0437c
+0,      65994,      65994,        0,      384, 784f5ff8a72fb9ae5d7709f58ab073f3
+0,      68993,      68993,        0,      384, 59365d0523535359eedef72184ea5365
+0,      71999,      71999,        0,      384, 9ee21a561af79cfe5c9732d6d3e597dd
+0,      74995,      74995,        0,      384, 8fee3503514b9c2bb8dc740fdd5857e5
+0,      77993,      77993,        0,      384, 174db163df2ab00268335069a1974667
+0,      80993,      80993,        0,      384, 3ce537c3689ee18521c2a3fb0981e3a8
+0,      83998,      83998,        0,      384, 0ca1dc9660a201ad42bbb601a34a5adc
+0,      86995,      86995,        0,      384, 0d829aacd589c2cc2bf87dbf12117f2c
+0,      89998,      89998,        0,      384, 7a8f0bd4e9b5c9858ef2e687c9e5d302
+librga fail to get driver version! Compatibility mode will be enabled.
+
+161 im2d_rga_impl rga_version_below_minimun_range_user_driver(304): The driver may be compatible, but it is best to update the driver to version 1.2.4. You can try to update the SDK or update the <SDK>/kernel/drivers/video/rockchip/rga3 directory individually. current version: librga 1.9.2, driver .
+rga_api version 1.9.2_[1]

@@ -39,7 +39,9 @@
 #include "../../tools/evrec_pipeline.h"
 #include "../health/progress_guard.h"
 #include "../health/channel.h"
+#include "../health/capture_gaps.h"
 static struct progress_channel monitor;
+static struct capture_gaps main_gaps;
 #include "../config/recorder_options.h"
 #include "../storage/names.h"
 #include "../storage/volume.h"
@@ -166,6 +168,16 @@ static int cap_open(const char *dev, int w, int h, int nbufs)
 	progress_guard_on_streamon(&g_progress, ep_now());
 	evm_new_epoch(&g_frame_metrics);
 	return 0;
+}
+
+/* Only validated DQBUF metadata crosses this boundary. Independent of
+ * status publication, packet count and whether the recorder is supervised. */
+static void note_main_dq(uint32_t seq, uint64_t driver_ns, uint64_t dq_ns)
+{
+	progress_guard_on_dq(&g_progress, dq_ns);
+	monitor.latest.gaps=capture_gaps_dq(&main_gaps,g_capture_epoch,seq,driver_ns);
+	monitor.latest.dq_ns=dq_ns;
+	monitor.latest.driver_seq=seq;
 }
 
 /* ---------------- OSD: 源帧 seq + 相对时间(烧在 NV12 的 Y 平面) ---------------- */
@@ -1543,6 +1555,7 @@ int recorder_run(int argc, char **argv, struct recorder_media *io)
 		app_release(); volume_close(&g_volume);
 		return 1;
 	}
+	capture_gaps_init(&main_gaps,getenv("CAMERA_GAP_KMSG"),cap.fd);
 	for (;;) {
 		struct v4l2_buffer b;
 		struct v4l2_plane pl;
@@ -1683,11 +1696,7 @@ int recorder_run(int argc, char **argv, struct recorder_media *io)
 			break;
 		}
 		previous_cap_ms = cap_ms;
-		progress_guard_on_dq(&g_progress, source_dq_ns);
-		if (monitor.latest.dq_ns && monitor.latest.epoch==g_capture_epoch &&
-		    b.sequence!=monitor.latest.driver_seq+1u) ++monitor.latest.gaps;
-		monitor.latest.dq_ns=source_dq_ns;
-		monitor.latest.driver_seq=b.sequence;
+		note_main_dq(b.sequence, g_ts_flags == 1 ? origin_ns+media_ns : 0, source_dq_ns);
 		/* 帧序号在这里 +1: 一次 DQBUF = 一个源帧。编码器一帧可能吐出
 		 * 多个包(SPS/PPS 单独成包等), 但包循环里只读 frame_seq, 所以
 		 * OSD 的 # 与 .json 的 seq 永远按源帧递增, 不会被包数带偏。 */
@@ -1877,6 +1886,7 @@ int recorder_run(int argc, char **argv, struct recorder_media *io)
 		}
 		++monitor.latest.completed;
 		monitor.latest.complete_ns=g_progress.last_complete_ns;
+		capture_gaps_report(&main_gaps,monitor.latest.complete_ns);
 #if defined(HAVE_RKNN) && defined(HAVE_RGA)
 		if (g_side_dev) { side_tick(); g_side_available = side.online; }
 		if (g_detect_pipeline && dp_drain()) { end_reason = "detection_error"; rc = 1; break; }
@@ -1908,6 +1918,7 @@ int recorder_run(int argc, char **argv, struct recorder_media *io)
 		continue;
 
 link_fault:
+		capture_gaps_report(&main_gaps,0);
 		/* 采集链路故障: 只重建 V4L2, MPP 编码器与 RTSP 服务端不动 */
 		{
 			int used;
@@ -1961,6 +1972,7 @@ link_fault:
 			recover_used = used;
 			events.preroll_unready_since = now_ms(CLOCK_MONOTONIC);
 			++monitor.latest.recovery_count;
+			capture_gaps_bind(&main_gaps,getenv("CAMERA_GAP_KMSG"),cap.fd);
 			fprintf(stderr, "capture reopened epoch=%u next_seq=%u used=%d stream_on_ns=%llu\n",
 				g_capture_epoch, seq, used, (unsigned long long)g_progress.stream_on_ns);
 			printf(">>> 恢复成功, 继续采集(frame_seq 从 %u 起)\n",
@@ -1969,6 +1981,7 @@ link_fault:
 		}
 	}
 
+	capture_gaps_close(&main_gaps);
 	/* P9: 检测开启时收尾打一行三阶段均值(每 5 s 也打过), 作为
 	 * "RGA+RKNN+编码三者串行 -> ~10 fps" 的可复核数字 */
 #if defined(HAVE_RKNN) && defined(HAVE_RGA)

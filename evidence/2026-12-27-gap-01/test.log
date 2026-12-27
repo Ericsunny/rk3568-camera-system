@@ -1,0 +1,86 @@
+host simulated devices, process-local mocks
+capture_gap reason=unknown epoch=1 prev_epoch=1 seq=5 prev_seq=1 missing=3 missing_known=1 from_ns=950000000 to_ns=1083000000
+capture_gap_summary gaps=1 missing=3 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=1 duplicate=0 backward=0 reopen_boundaries=0 incomplete=0
+capture_gap reason=reopen epoch=2 prev_epoch=1 seq=16 prev_seq=2147483652 missing=0 missing_known=0 from_ns=1186000000 to_ns=3300000000
+capture_gap_summary gaps=4 missing=3 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=1 duplicate=1 backward=2 reopen_boundaries=1 incomplete=0
+capture_gap reason=reopen epoch=4 prev_epoch=2 seq=4294967294 prev_seq=16 missing=0 missing_known=0 from_ns=3300000000 to_ns=5300000000
+capture_gap_summary gaps=4 missing=3 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=1 duplicate=1 backward=2 reopen_boundaries=2 incomplete=0
+capture_gap_summary gaps=5 missing=5 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=2 duplicate=1 backward=2 reopen_boundaries=2 incomplete=0
+capture_gap reason=isp_pressure_hint epoch=1 prev_epoch=1 seq=103 prev_seq=101 missing=1 missing_known=1 from_ns=133000000 to_ns=200000000
+capture_gap_summary gaps=1 missing=1 isp_pressure_hint=1 link_error_hint=0 conflict=0 unknown=0 duplicate=0 backward=0 reopen_boundaries=0 incomplete=0
+capture_gap reason=reopen epoch=2 prev_epoch=1 seq=4294967294 prev_seq=110 missing=0 missing_known=0 from_ns=566000000 to_ns=2200000000
+capture_gap_summary gaps=6 missing=7 isp_pressure_hint=1 link_error_hint=1 conflict=1 unknown=1 duplicate=1 backward=1 reopen_boundaries=1 incomplete=0
+capture_gap_summary gaps=8 missing=9 isp_pressure_hint=2 link_error_hint=1 conflict=1 unknown=2 duplicate=1 backward=1 reopen_boundaries=1 incomplete=0
+capture_gap reason=unknown epoch=1 prev_epoch=1 seq=3 prev_seq=1 missing=1 missing_known=1 from_ns=100000000 to_ns=166000000
+capture_gap_summary gaps=1 missing=1 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=1 duplicate=0 backward=0 reopen_boundaries=0 incomplete=1
+capture_gap_summary gaps=1 missing=1 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=1 duplicate=0 backward=0 reopen_boundaries=0 incomplete=1
+capture_gap reason=unknown epoch=1 prev_epoch=1 seq=3 prev_seq=1 missing=1 missing_known=1 from_ns=100000000 to_ns=166000000
+capture_gap_summary gaps=1 missing=1 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=1 duplicate=0 backward=0 reopen_boundaries=0 incomplete=1
+capture_gap_summary gaps=1 missing=1 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=1 duplicate=0 backward=0 reopen_boundaries=0 incomplete=1
+capture_gap reason=unknown epoch=1 prev_epoch=1 seq=3 prev_seq=1 missing=1 missing_known=1 from_ns=0 to_ns=166000000
+capture_gap_summary gaps=1 missing=1 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=1 duplicate=0 backward=0 reopen_boundaries=0 incomplete=0
+capture_gap reason=unknown epoch=1 prev_epoch=1 seq=7 prev_seq=5 missing=1 missing_known=1 from_ns=166000000 to_ns=2166000000
+capture_gap_summary gaps=3 missing=3 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=3 duplicate=0 backward=0 reopen_boundaries=0 incomplete=0
+capture_gap_summary gaps=4 missing=4 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=4 duplicate=0 backward=0 reopen_boundaries=0 incomplete=0
+capture_gap reason=unknown epoch=1 prev_epoch=1 seq=3 prev_seq=1 missing=1 missing_known=1 from_ns=100000000 to_ns=166000000
+capture_gap_summary gaps=1 missing=1 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=1 duplicate=0 backward=0 reopen_boundaries=0 incomplete=0
+capture_gap_summary gaps=2 missing=2 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=2 duplicate=0 backward=0 reopen_boundaries=0 incomplete=0
+capture_gap_summary gaps=2 missing=2 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=2 duplicate=0 backward=0 reopen_boundaries=0 incomplete=0
+capture_gap evidence=unavailable
+capture_gap reason=unknown epoch=1 prev_epoch=1 seq=3 prev_seq=1 missing=1 missing_known=1 from_ns=100000000 to_ns=166000000
+capture_gap_summary gaps=1 missing=1 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=1 duplicate=0 backward=0 reopen_boundaries=0 incomplete=0
+capture_gap_summary gaps=1 missing=1 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=1 duplicate=0 backward=0 reopen_boundaries=0 incomplete=0
+PASS continuity, stall, forward and wrapped loss, duplicate, backward, epoch changes
+PASS exact ISP, link, conflict, adjacent windows, foreign device, rollover and recovery
+PASS truncated, over-budget, missing clock, repeated stamp, stale window and terminal DQ
+PASS impossible clocks, delayed live summary, failed route lookup
+capture_gap evidence=unavailable
+capture_gap evidence=unavailable
+capture_gap evidence=unavailable
+capture_gap evidence=unavailable
+capture_gap evidence=unavailable
+capture_gap evidence=rkisp-vir0
+capture_gap reason=isp_pressure_hint epoch=1 prev_epoch=1 seq=4 prev_seq=2 missing=1 missing_known=1 from_ns=100000000 to_ns=166000000
+capture_gap_summary gaps=1 missing=1 isp_pressure_hint=1 link_error_hint=0 conflict=0 unknown=0 duplicate=0 backward=0 reopen_boundaries=0 incomplete=0
+capture_gap evidence=unavailable
+capture_gap reason=reopen epoch=2 prev_epoch=1 seq=1000 prev_seq=6 missing=0 missing_known=0 from_ns=233000000 to_ns=1800000000
+capture_gap_summary gaps=2 missing=2 isp_pressure_hint=1 link_error_hint=0 conflict=0 unknown=1 duplicate=0 backward=0 reopen_boundaries=1 incomplete=1
+capture_gap_summary gaps=2 missing=2 isp_pressure_hint=1 link_error_hint=0 conflict=0 unknown=1 duplicate=0 backward=0 reopen_boundaries=1 incomplete=1
+PASS disabled, route mismatch, denied, seek failure, no read before release, overrun, rebind
+host SDK recorder metadata, no kernel hints
+capture_gap reason=unknown epoch=1 prev_epoch=1 seq=103 prev_seq=101 missing=1 missing_known=1 from_ns=133333000 to_ns=200000000
+capture_gap_summary gaps=1 missing=1 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=1 duplicate=0 backward=0 reopen_boundaries=0 incomplete=0
+capture_gap reason=reopen epoch=2 prev_epoch=1 seq=4294967294 prev_seq=110 missing=0 missing_known=0 from_ns=566666000 to_ns=2200000000
+capture_gap_summary gaps=6 missing=7 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=4 duplicate=1 backward=1 reopen_boundaries=1 incomplete=0
+capture_gap_summary gaps=7 missing=8 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=5 duplicate=1 backward=1 reopen_boundaries=1 incomplete=0
+first,0,1,100,0,0,0,0,0,0,0
+normal,0,1,101,0,0,0,0,0,0,0
+isp,0,1,103,1,0,1,0,0,0,1
+link,0,1,107,2,0,4,0,0,0,2
+mixed,0,1,109,3,0,5,0,0,0,3
+unknown,0,1,112,4,0,7,0,0,0,4
+duplicate,0,1,112,5,0,7,1,0,0,4
+backwards,0,1,110,6,0,7,1,1,0,4
+reopen,0,2,4294967294,6,1,7,1,1,1,4
+normal,0,2,4294967295,6,1,7,1,1,1,4
+wrap,0,2,0,6,1,7,1,1,1,4
+forward,0,2,2,7,1,8,1,1,1,5
+capture_gap reason=unknown epoch=1 prev_epoch=1 seq=103 prev_seq=101 missing=1 missing_known=1 from_ns=133333000 to_ns=200000000
+capture_gap_summary gaps=1 missing=1 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=1 duplicate=0 backward=0 reopen_boundaries=0 incomplete=0
+capture_gap reason=reopen epoch=2 prev_epoch=1 seq=4294967294 prev_seq=110 missing=0 missing_known=0 from_ns=566666000 to_ns=2200000000
+capture_gap_summary gaps=6 missing=7 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=4 duplicate=1 backward=1 reopen_boundaries=1 incomplete=0
+capture_gap_summary gaps=7 missing=8 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=5 duplicate=1 backward=1 reopen_boundaries=1 incomplete=0
+first,1,1,100,0,0,0,0,0,0,0
+normal,1,1,101,0,0,0,0,0,0,0
+isp,1,1,103,1,0,1,0,0,0,1
+link,1,1,107,2,0,4,0,0,0,2
+mixed,1,1,109,3,0,5,0,0,0,3
+unknown,1,1,112,4,0,7,0,0,0,4
+duplicate,1,1,112,5,0,7,1,0,0,4
+backwards,1,1,110,6,0,7,1,1,0,4
+reopen,1,2,4294967294,6,1,7,1,1,1,4
+normal,1,2,4294967295,6,1,7,1,1,1,4
+wrap,1,2,0,6,1,7,1,1,1,4
+forward,1,2,2,7,1,8,1,1,1,5
+verify build inputs
+PASS host inputs unchanged

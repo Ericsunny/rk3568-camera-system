@@ -1,0 +1,31 @@
+=== G00 ===
+capture_gap_summary gaps=0 missing=0 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=0 duplicate=0 backward=0 reopen_boundaries=0 incomplete=0
+event summary ended=0 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=0 failed=0 refused=0 peak_bytes=0 peak_packets=0
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=625
+frame-metrics: enabled=1 seen=625 stored=625 completed=625 cpu_user_ms=389.774 cpu_system_ms=587.931
+>>> 收到 SIGTERM, 已停止
+=== G01 ===
+capture_gap evidence=rkisp-vir0
+capture_gap_summary gaps=0 missing=0 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=0 duplicate=0 backward=0 reopen_boundaries=0 incomplete=0
+event summary ended=0 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=0 failed=0 refused=0 peak_bytes=0 peak_packets=0
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=744
+frame-metrics: enabled=1 seen=744 stored=744 completed=744 cpu_user_ms=520.705 cpu_system_ms=623.887
+>>> 收到 SIGTERM, 已停止
+[service] capture exit=0 last_completed=744
+[service] last sample=51 opened=0 sealed=0 seal_ns=0 preview_stop_ns=135333 encoder_failures=0 return_failures=0
+[service] peak=0 delivered=0 retries=0 errors=0 scans=25 failed=0
+=== G02 ===
+capture_gap evidence=rkisp-vir0
+>>> [fault-sim] 第 120 次 DQBUF 注入失败
+capture_gap evidence=rkisp-vir0
+capture reopened epoch=2 next_seq=119 used=1 stream_on_ns=22891380037071
+capture_gap reason=reopen epoch=2 prev_epoch=1 seq=2 prev_seq=120 missing=0 missing_known=0 from_ns=22891147703000 to_ns=22891527268000
+capture_gap_summary gaps=0 missing=0 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=0 duplicate=0 backward=0 reopen_boundaries=1 incomplete=0
+capture_gap_summary gaps=0 missing=0 isp_pressure_hint=0 link_error_hint=0 conflict=0 unknown=0 duplicate=0 backward=0 reopen_boundaries=1 incomplete=0
+event summary ended=0 gaps=0 preroll_rejected=0 suppressed=0
+writer sealed=0 failed=0 refused=0 peak_bytes=0 peak_packets=0
+>>> 输入统计 mode=dmabuf copy_bytes=0 returned=816
+frame-metrics: enabled=1 seen=816 stored=816 completed=816 cpu_user_ms=482.318 cpu_system_ms=843.693
+>>> 收到 SIGTERM, 已停止

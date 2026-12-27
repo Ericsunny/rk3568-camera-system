@@ -1,0 +1,21 @@
+{
+  "owner": 1403848,
+  "recorder": 1403898,
+  "instance": 6051204390615673,
+  "decoded": 31,
+  "pts_min": 2993,
+  "pts_max": 3008,
+  "n": 63,
+  "elapsed_ns": 62264832340,
+  "completed": 1868,
+  "accepted": 934,
+  "valid_ns": 62265648423,
+  "fps": 30.000883802267378,
+  "hz": 15.000245298256532,
+  "gaps": 0,
+  "errors": 0,
+  "last_complete": 2952,
+  "last_accepted": 1474,
+  "boot_ready": true,
+  "armed_default": true
+}

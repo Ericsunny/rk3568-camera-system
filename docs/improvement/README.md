@@ -2,6 +2,7 @@
 
 [重构版实现与编译](entrance-delivery.md) · [#68 验收与局限](../../evidence/2026-12-12-entrance-delivery/README.md) · [S22 网页监控](../../web/monitor/README.md)
 
+- [GAP-01 主路采集缺口](gap-01-capture.md) · 计数、重开边界、内核信号与未知原因。[#68 正常流和恢复](../../evidence/2026-12-27-gap-01-board/report.md)。
 - [rkcammon 观测原理与数据入口](camera-perf-tool-design.md)
 - [正式服务监控开关对照](../../evidence/2026-12-09-rkcammon-on-off/README.md)
 - [零路和一路 RTSP/TCP 的逐帧延迟对照](../../evidence/2026-12-09-rkcammon-rtsp-load/README.md)

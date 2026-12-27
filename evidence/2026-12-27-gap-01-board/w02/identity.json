@@ -1,0 +1,43 @@
+{
+  "task": "GAP-01",
+  "base": "2a185027c6a8603d7d9fcf550c57581b4e659de2",
+  "branch": "fix/gap-01-capture-causes",
+  "overlay_sha256": "7e647d23bb1fb543c6818889aebe11fdaf3875715abee9b29e0e58c955002147",
+  "build_inputs": "546bde108ecd4cb63ba92111b498fff0eab5d7f4003f40dda805b3b24649a181",
+  "inputs": 331,
+  "source_tgz": "eb1bf1f55d06f980cccb8e416f8e0e19c440ae1de79a07ebd61ace78b581a4d5",
+  "executable": "5f05406c5e7aaa0a5bc6ad21e1241fa0ae92c986242a197b870eae635138e9de",
+  "package_manifest": "b9f509ef6038dbd5d875d9c8cc122389377bd8b4d7ff441ac2e9503751122b4d",
+  "transfer_sha256": "f8fcb153e9dc0848bdfb308d119bfb9935ea177f6205e9b56a91f5b8f7224cd3",
+  "kernel": "Linux 4.19.232 #68",
+  "test_archive_excludes_media": true,
+  "round": "window-02",
+  "monotonic": {
+    "pause": 22836857944009,
+    "service_active": 25777071721474
+  },
+  "test_bundle_sha256": "4e886d526c2451de3b970cf69d6d7a4f4a86b2006d2680d0e7030a5f85786a49",
+  "control_manifest": "fa0e12dbc206c30e48ea492b8c3343e7d9c650c6df35ee5547b6b4ef736790eb",
+  "matrix": "ab42b43595cc3130aab826446aa021677c9845f901b6b31c35f154a0ebf8d159",
+  "raw_board_archive": "66a325027362096accba4d1302efd5cea4b7dbdaea24603c9270ad88773380e7",
+  "raw_board_manifest": "b4a0174c2fd0c4dcdb40466dc72afe7bdf9c963a9cd3366cbcc9c82299e1d238",
+  "recovery_sha256": "202860e6ca8b1c96d9456cd7254a3189e67ae6ca80461808d25dc657feab4c7f",
+  "recovery_cmd_sha256": "2a98adde70cf2352845cb4b9514f411bc4ab0bb3b36639d44645664409be8c11",
+  "media_before": "49a19fd9c7eb933b8678f3a244fe41e72a44212b92c07b257f8ca8885b5a636a",
+  "media_after": "49a19fd9c7eb933b8678f3a244fe41e72a44212b92c07b257f8ca8885b5a636a",
+  "kernel_records": "c13143cc261c9504e91247036a020faf6687dc2b9bbb81133a41b3d111defd3a",
+  "kernel_before": "fd8ddce7ff25524ccbdb708541608778a53db28c787d38946274e79e498e36d2",
+  "kernel_after": "c8660cb29f9193604af815a6eabe1b40895446816d8656ea6084b03236c9b36c",
+  "controller_unmodified": [
+    "guard.py",
+    "review.py",
+    "assess.py",
+    "after_stop.sh",
+    "gates.py",
+    "targets.sha256",
+    "isolation.sh",
+    "matrix.csv",
+    "check_guard.py",
+    "orphan.sh"
+  ]
+}
