@@ -17,6 +17,8 @@ static int polls, dqs, opens, starts, fail_idr, notified, fail_qbuf, fail_dq;
 static unsigned stride = 1920;
 static unsigned queues, streamoffs;
 static int inflight_gate=-1;
+static int fail_open_once;
+static pid_t old_worker;
 
 int __real_poll(struct pollfd *, nfds_t, int);
 
@@ -54,6 +56,17 @@ int __wrap_ioctl(int fd, unsigned long request, ...)
     case VIDIOC_S_FMT: {
         struct v4l2_pix_format_mplane *p = &((struct v4l2_format *)arg)->fmt.pix_mp;
         ++opens;
+        if (fail_open_once) {
+            fail_open_once=0;
+            /* A failed open can already use up the SIGTERM grace period. */
+            ns+=300000000;
+            errno=EIO;
+            return -1;
+        }
+        if (old_worker>0) {
+            assert(!side.pid);
+            assert(waitpid(old_worker,NULL,WNOHANG)<0 && errno==ECHILD);
+        }
         p->num_planes = 1;
         p->plane_fmt[0].bytesperline = stride;
         p->plane_fmt[0].sizeimage = stride * 1080 * 3 / 2;
@@ -166,7 +179,7 @@ static void repeat_capture(void)
 
 static void forget(void) {}
 
-static void recovery_overlap(int reject_idr)
+static void recovery_overlap(int reject_idr, int retry, int observe)
 {
     int sockets[2],gate[2];
     stride=1920;
@@ -186,6 +199,7 @@ static void recovery_overlap(int reject_idr)
         assert(send(sockets[1],&msg,sizeof(msg),MSG_NOSIGNAL)==sizeof(msg));
         char mark;
         assert(read(gate[0],&mark,1)==1 && mark=='M');
+        if (retry) for (;;) pause();  /* model cleanup stalls after ACK */
         _exit(0);
     }
     close(sockets[1]); close(gate[0]);
@@ -193,13 +207,21 @@ static void recovery_overlap(int reject_idr)
     assert(recv(sockets[0],&mark,1,0)==1 && mark=='R');
     side=(struct side_session){.fd=sockets[0],.pid=pid,.generation=9,.online=1};
     side.match.have_main=1;
-    side_cfg=(struct side_config){.reset=forget,.plan.observe=1};
+    side_cfg=(struct side_config){.reset=forget,.plan.observe=observe};
     g_side_dev="fixture"; g_side_available=1;
     fail_idr=reject_idr;
-    int old=notified;
+    int old=notified, before=opens;
     inflight_gate=gate[1];
-    assert(link_recover("/dev/zero",1920,1080,0)==(reject_idr ? -1 : 1));
-    assert(inflight_gate<0 && !side.pid && !side.worker_fault && notified==old+!reject_idr);
+    old_worker=retry ? pid : 0;
+    fail_open_once=retry;
+    g_recover=1+retry;
+    int fault=retry && observe;
+    int expected=(reject_idr || fault) ? -1 : g_recover;
+    assert(link_recover("/dev/zero",1920,1080,0)==expected);
+    assert(opens-before==(fault ? 1 : g_recover));
+    assert(inflight_gate<0 && !side.pid && side.worker_fault==fault);
+    assert(notified==old+(expected>0));
+    old_worker=0;
     assert(waitpid(pid,NULL,WNOHANG)<0 && errno==ECHILD);
     close(gate[1]);
     cap_release();
@@ -256,8 +278,11 @@ int main(void)
     assert(!g_history.slots[0].data && !g_history.slots[PREROLL_CAPACITY-1].data);
     puts("PASS wait / stop / budget / QBUF / IDR / stride / preroll");
     repeat_capture();
-    recovery_overlap(0);
-    recovery_overlap(1);
+    recovery_overlap(0,0,1);
+    recovery_overlap(1,0,1);
+    recovery_overlap(0,1,0);
+    recovery_overlap(0,1,1);
+    puts("PASS first reopen fails, stalled worker reaped before retry, observe rejects forced exit");
     puts("PASS recorder waits for capture release, overlaps model cleanup and reaps on IDR success/failure");
     return 0;
 }

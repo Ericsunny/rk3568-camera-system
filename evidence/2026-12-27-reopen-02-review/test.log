@@ -1,0 +1,78 @@
+[GitHub Actions job 161167639020]
+2026-12-27T14:19:11.4916530Z ##[group]Run make -C tools/media-lab -j2 check kms
+2026-12-27T14:19:12.3153507Z g++ -std=c++17 -Wall -Wextra -Werror -O2 -I../../src/capture -Immap-only -static vivid.cpp ../../src/capture/device.cpp out/frame.o out/session.o -o out/vivid-lab
+2026-12-27T14:19:12.6348625Z ../../src/capture/device.cpp: In member function ‘int capture_device::shutdown()’:
+2026-12-27T14:19:12.6349827Z ../../src/capture/device.cpp:36:47: error: no match for ‘operator!=’ (operand types are ‘void’ and ‘<unnamed enum>’)
+2026-12-27T14:19:12.6350532Z    36 |             if (input && mpp_buffer_put(input)!=MPP_OK) status=-1;
+2026-12-27T14:19:12.6351732Z ../../src/capture/device.cpp:37:59: error: no match for ‘operator!=’ (operand types are ‘void’ and ‘<unnamed enum>’)
+2026-12-27T14:19:12.6352835Z    37 |         if (view.group && mpp_buffer_group_put(view.group)!=MPP_OK) status=-1;
+2026-12-27T14:19:12.6461500Z make: *** [Makefile:19: out/vivid-lab] Error 1
+2026-12-27T14:19:13.1268303Z ##[error]Process completed with exit code 2.
+
+[GitHub Actions job 161167639555]
+2026-12-27T14:19:05.6459152Z ##[group]Run make -C tools/media-lab -j2 check kms
+2026-12-27T14:19:06.9000166Z g++ -std=c++17 -Wall -Wextra -Werror -O2 -I../../src/capture -Immap-only -static vivid.cpp ../../src/capture/device.cpp out/frame.o out/session.o -o out/vivid-lab
+2026-12-27T14:19:07.5227465Z ../../src/capture/device.cpp: In member function ‘int capture_device::shutdown()’:
+2026-12-27T14:19:07.5228454Z ../../src/capture/device.cpp:36:47: error: no match for ‘operator!=’ (operand types are ‘void’ and ‘<unnamed enum>’)
+2026-12-27T14:19:07.5229076Z    36 |             if (input && mpp_buffer_put(input)!=MPP_OK) status=-1;
+2026-12-27T14:19:07.5230160Z ../../src/capture/device.cpp:37:59: error: no match for ‘operator!=’ (operand types are ‘void’ and ‘<unnamed enum>’)
+2026-12-27T14:19:07.5230858Z    37 |         if (view.group && mpp_buffer_group_put(view.group)!=MPP_OK) status=-1;
+2026-12-27T14:19:07.5516549Z make: *** [Makefile:19: out/vivid-lab] Error 1
+2026-12-27T14:19:08.1356968Z ##[error]Process completed with exit code 2.
+
+[VM labred-media exit 2]
+../../src/capture/device.cpp:36:47: error: no match for ‘operator!=’ (operand types are ‘void’ and ‘<unnamed enum>’)
+   36 |             if (input && mpp_buffer_put(input)!=MPP_OK) status=-1;
+../../src/capture/device.cpp:37:59: error: no match for ‘operator!=’ (operand types are ‘void’ and ‘<unnamed enum>’)
+   37 |         if (view.group && mpp_buffer_group_put(view.group)!=MPP_OK) status=-1;
+make: *** [Makefile:19: out/vivid-lab] Error 1
+
+[VM labgreen-media exit 0]
+labgreen-lab.tgz: OK
+epoch=20 case=clean buffers=4 delivered=6 gaps=0 wrap=1 observed=clean pass=1
+ABBA sample pairing, quality and bitrate gates OK
+ROI geometry OK
+HS 1024x8000 YUYV, VS controls 26/34, lifecycle and stale returns OK
+KMS layout, modifier lookup, gradient, 9 failure/cleanup paths OK
+PASS_MEDIA_OFFLINE
+
+[VM retryred-gates exit 134]
+>>> 恢复 第 1/2 次: 重开设备 失败
+selfpath released gen=9 begin_ns=17000000 end_ns=17000000 received_ns=17000000
+S_FMT: Input/output error
+gate: tests/unit/test_capture_wait.c:67: __wrap_ioctl: Assertion `!side.pid' failed.
+
+[VM retrygreen-gates exit 0]
+>>> 恢复 第 1/2 次: 重开设备 失败
+>>> 恢复 第 2/2 次: 重开设备 成功
+>>> 恢复 第 1/2 次: 重开设备 失败
+PASS first reopen fails, stalled worker reaped before retry, observe rejects forced exit
+PASS recorder waits for capture release, overlaps model cleanup and reaps on IDR success/failure
+PASS early release with cleanup held, late packet ignored, old PID reaped before reuse
+PASS sync fallback on stale/short/long/bad-time/no ACK/EOF, hung and failed children detected
+PASS_RETRY_BOTH_MODES
+observation worker stop gen=9 status=9
+
+[VM sim02-target exit 0]
+PASS first reopen fails, stalled worker reaped before retry, observe rejects forced exit
+PASS sync fallback on stale/short/long/bad-time/no ACK/EOF, hung and failed children detected
+PASS first reopen fails, stalled worker reaped before retry, observe rejects forced exit
+PASS sync fallback on stale/short/long/bad-time/no ACK/EOF, hung and failed children detected
+PASS first reopen fails, stalled worker reaped before retry, observe rejects forced exit
+PASS sync fallback on stale/short/long/bad-time/no ACK/EOF, hung and failed children detected
+PASS first reopen fails, stalled worker reaped before retry, observe rejects forced exit
+PASS sync fallback on stale/short/long/bad-time/no ACK/EOF, hung and failed children detected
+PASS first reopen fails, stalled worker reaped before retry, observe rejects forced exit
+PASS sync fallback on stale/short/long/bad-time/no ACK/EOF, hung and failed children detected
+PASS first reopen fails, stalled worker reaped before retry, observe rejects forced exit
+PASS sync fallback on stale/short/long/bad-time/no ACK/EOF, hung and failed children detected
+PASS first reopen fails, stalled worker reaped before retry, observe rejects forced exit
+PASS sync fallback on stale/short/long/bad-time/no ACK/EOF, hung and failed children detected
+PASS first reopen fails, stalled worker reaped before retry, observe rejects forced exit
+PASS sync fallback on stale/short/long/bad-time/no ACK/EOF, hung and failed children detected
+SANITIZED_8
+gate-arm64:  ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, for GNU/Linux 4.19.0, with debug_info, not stripped
+child-arm64: ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, for GNU/Linux 4.19.0, with debug_info, not stripped
+PASS first reopen fails, stalled worker reaped before retry, observe rejects forced exit
+PASS sync fallback on stale/short/long/bad-time/no ACK/EOF, hung and failed children detected
+PASS_ARM64_SIM

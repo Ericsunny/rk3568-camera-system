@@ -46,7 +46,7 @@ static void peer(int fd, int gate, enum scenario mode)
     _exit(mode==EXIT_ERROR ? 19 : 0);
 }
 
-static void exercise(enum scenario mode)
+static void exercise(enum scenario mode, int observe)
 {
     int pair[2],gate[2];
     assert(!socketpair(AF_UNIX,SOCK_SEQPACKET,0,pair) && !pipe(gate));
@@ -60,7 +60,7 @@ static void exercise(enum scenario mode)
     char ready;
     assert(recv(pair[0],&ready,1,0)==1 && ready=='R');
     struct side_session s={.pid=child,.fd=pair[0],.generation=8,.online=1,.pending=1};
-    struct side_config cfg={.reset=reset,.plan.observe=1};
+    struct side_config cfg={.reset=reset,.plan.observe=observe};
     resets=0;
     int rc=selfpath_prepare_reopen(&s,&cfg);
     assert(s.fd<0 && !s.pending && !s.online && resets && s.generation==8);
@@ -70,7 +70,7 @@ static void exercise(enum scenario mode)
         rc=selfpath_stop(&s,&cfg);
     }
     assert(!s.pid);
-    int failed=mode==EXIT_ERROR || mode==STUCK;
+    int failed=observe && (mode==EXIT_ERROR || mode==STUCK);
     assert((rc!=0)==failed && s.worker_fault==failed);
     assert(waitpid(child,NULL,WNOHANG)<0 && errno==ECHILD);
     close(gate[1]);
@@ -79,7 +79,9 @@ static void exercise(enum scenario mode)
 int main(void)
 {
     alarm(12);
-    for (int mode=RELEASE;mode<=STUCK;++mode) exercise(mode);
+    for (int mode=RELEASE;mode<=STUCK;++mode) exercise(mode,1);
+    exercise(EXIT_ERROR,0);
+    exercise(STUCK,0);
     struct side_session s={.fd=-1};
     struct side_config cfg={.reset=reset};
     assert(!selfpath_prepare_reopen(&s,&cfg) && !s.pid);

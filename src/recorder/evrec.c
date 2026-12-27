@@ -757,59 +757,54 @@ static int capture_matches_encoder(int w, int h, unsigned stride, size_t capacit
 	return 1;
 }
 
-static int reopen_main(const char *dev, int w, int h, int used)
+/* Return the cumulative attempt count on success, zero for a retryable
+ * open failure, or -1 when capture must stop. */
+static int reopen_main_once(const char *dev, int w, int h, int i, unsigned expected_stride)
 {
-	int i;
-	unsigned expected_stride = cap.stride;
-
 	if (g_shared_frame || g_submitted_task) {
 		fprintf(stderr, "capture recovery refused: MPP still owns input\n");
 		return -1;
 	}
-	for (i = used; i < g_recover; i++) {
-		int r;
-
-		/* SIGTERM 后不再重开: 保证优雅退出的 2s 上限不被坏设备拖长 */
-		if (g_stop)
-			return -1;
-		uint64_t start_ns=ep_now();
+	/* SIGTERM 后不再重开: 保证优雅退出的 2s 上限不被坏设备拖长 */
+	if (i >= g_recover || g_stop)
+		return -1;
+	uint64_t start_ns=ep_now();
+	cap_release();
+	uint64_t released_ns=ep_now();
+	if (g_stop)
+		return -1;
+	int r = cap_open(dev, w, h, 4);
+	if (g_frame_metrics.enabled)
+		fprintf(stderr,"capture recovery main_close_ns=%llu released_ns=%llu open_done_ns=%llu rc=%d\n",
+			(unsigned long long)start_ns,(unsigned long long)released_ns,
+			(unsigned long long)ep_now(),r);
+	printf(">>> 恢复 第 %d/%d 次: 重开设备 %s\n", i + 1, g_recover,
+	       r == 0 ? "成功" : "失败");
+	fflush(stdout);
+	if (r < 0)
+		return 0;
+	if (!capture_matches_encoder(w, h, expected_stride, g_fsize)) {
+		fprintf(stderr,
+			">>> 恢复格式与编码器不一致: %ux%u stride=%u, 原为 %dx%d stride=%u; 停止恢复\n",
+			cap.w, cap.h, cap.stride, w, h, expected_stride);
 		cap_release();
-		uint64_t released_ns=ep_now();
-		if (g_stop)
-			return -1;
-		r = cap_open(dev, w, h, 4);
-		if (g_frame_metrics.enabled)
-			fprintf(stderr,"capture recovery main_close_ns=%llu released_ns=%llu open_done_ns=%llu rc=%d\n",
-				(unsigned long long)start_ns,(unsigned long long)released_ns,
-				(unsigned long long)ep_now(),r);
-		printf(">>> 恢复 第 %d/%d 次: 重开设备 %s\n", i + 1, g_recover,
-		       r == 0 ? "成功" : "失败");
-		fflush(stdout);
-		if (r < 0)
-			continue;
-		if (!capture_matches_encoder(w, h, expected_stride, g_fsize)) {
-			fprintf(stderr,
-				">>> 恢复格式与编码器不一致: %ux%u stride=%u, 原为 %dx%d stride=%u; 停止恢复\n",
-				cap.w, cap.h, cap.stride, w, h, expected_stride);
-			cap_release();
-			return -1;
-		}
-		enc_drain_packets();
-		/* 恢复后立刻要一个 IDR: 录像环/事件切片从这里重新对齐; RTSP
-		 * 发送端等 IDR, EACH_IDR 模式下参数集随该 IDR 一起补发 */
-		if (g_stop || g_mpi->control(g_ctx, MPP_ENC_SET_IDR_FRAME, NULL) != MPP_OK) {
-			fprintf(stderr, "capture recovery: IDR unavailable\n");
-			cap_release();
-			return -1;
-		}
-		rtsp_hub_notify_recover();	/* H1: hub 内部重置发送端状态 */
-		return i + 1;
+		return -1;
 	}
-	return -1;
+	enc_drain_packets();
+	/* 恢复后立刻要一个 IDR: 录像环/事件切片从这里重新对齐; RTSP
+	 * 发送端等 IDR, EACH_IDR 模式下参数集随该 IDR 一起补发 */
+	if (g_stop || g_mpi->control(g_ctx, MPP_ENC_SET_IDR_FRAME, NULL) != MPP_OK) {
+		fprintf(stderr, "capture recovery: IDR unavailable\n");
+		cap_release();
+		return -1;
+	}
+	rtsp_hub_notify_recover();	/* H1: hub 内部重置发送端状态 */
+	return i + 1;
 }
 
 /* The previous generation may only own its private detector during
- * reopen_main. No new frames, matches or worker launches until reaped. */
+ * the first reopen attempt. No new frames, matches, retries or worker
+ * launches until reaped. */
 static int link_recover(const char *dev, int w, int h, int used)
 {
 #if defined(HAVE_RKNN) && defined(HAVE_RGA)
@@ -822,17 +817,23 @@ static int link_recover(const char *dev, int w, int h, int used)
 		match_begin(&side.match,side.generation,ep_now());
 	}
 #endif
-	int result=reopen_main(dev,w,h,used);
+	/* An unsuccessful open clears cap. Keep the original encoder layout
+	 * across retries, and never carry a retired worker into another try. */
+	const unsigned expected_stride=cap.stride;
+	do {
+		int result=reopen_main_once(dev,w,h,used,expected_stride);
 #if defined(HAVE_RKNN) && defined(HAVE_RGA)
-	if (g_side_dev && side.pid>0) {
-		int rc=side_stop();
-		if (g_frame_metrics.enabled)
-			fprintf(stderr,"capture recovery old_gen=%u reap_done_ns=%llu rc=%d\n",
-				side.generation,(unsigned long long)ep_now(),rc);
-		if (rc) return -1;
-	}
+		if (g_side_dev && side.pid>0) {
+			int rc=side_stop();
+			if (g_frame_metrics.enabled)
+				fprintf(stderr,"capture recovery old_gen=%u reap_done_ns=%llu rc=%d\n",
+					side.generation,(unsigned long long)ep_now(),rc);
+			if (rc) return -1;
+		}
 #endif
-	return result;
+		if (result) return result;
+	} while (++used < g_recover);
+	return -1;
 }
 
 /* 预览分发由 src/preview/rtsp_hub.c 管理，各连接独立推进。 */
