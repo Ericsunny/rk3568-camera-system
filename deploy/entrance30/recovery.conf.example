@@ -1,0 +1,14 @@
+# Example only. Validate on an isolated service with a managed "next" directory.
+# Keep all existing preflight and readiness checks. Do not install by default.
+[Unit]
+# Also enforce the recorder archive's persistent two-retry budget.
+StartLimitIntervalSec=600
+StartLimitBurst=3
+StartLimitAction=none
+
+[Service]
+Environment=CAMERA_RECOVERY=guarded
+Restart=no
+RestartForceExitStatus=
+RestartForceExitStatus=75
+RestartSec=15s

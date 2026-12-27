@@ -50,12 +50,29 @@ Batch scan(const fs::path& root,const fs::path& live,bool managed,
                 if (journal_valid_name(stem.c_str()) && n!=stem+".keep")
                     groups[stem].push_back(e.path());
             }
+            // A writer can acquire its lease before creating the first payload.
+            // Include bare locks, but do not turn an idle lease into an orphan.
+            if (exists_at(jobs)) for (auto& e:fs::directory_iterator(jobs)) {
+                auto n=e.path().filename().string();
+                auto dot=n.find('.');
+                auto stem=n.substr(0,dot);
+                if (dot==n.npos || !journal_valid_name(stem.c_str())) {
+                    reply.incomplete=true;
+                    continue;
+                }
+                auto suffix=n.substr(dot);
+                if (suffix==".lock") groups.try_emplace(stem);
+                else if (suffix.rfind(".failure-",0)==0 && suffix.size()>9 &&
+                         suffix.find('.',1)==suffix.npos && regular(e.path(),st,root_stat.st_dev)) {
+                    continue; // archived failure evidence
+                } else if (suffix!=".raw" && suffix!=".output") reply.incomplete=true;
+            }
             for (auto& [stem,paths]:groups) {
                 auto claimed=[&] {
                     return exists_at(jobs/(stem+".raw")) || exists_at(jobs/(stem+".output")) ||
                         exists_at(dir/(stem+".retiring")) || exists_at(jobs/(stem+".retire"));
                 };
-                if (claimed()) continue;
+                if (claimed()) { reply.incomplete=true; continue; }
                 // A read-only audit must not create a missing lease or journal.
                 camera::UniqueFd lock;
                 auto key=jobs/(stem+".lock");
@@ -66,13 +83,21 @@ Batch scan(const fs::path& root,const fs::path& live,bool managed,
                         !regular(key,st,root_stat.st_dev) || pinned.st_dev!=st.st_dev ||
                         pinned.st_ino!=st.st_ino) { ++reply.conflicts; continue; }
                     if (flock(lock.get(),LOCK_SH|LOCK_NB)) {
+                        reply.incomplete=true;
                         if (errno!=EWOULDBLOCK) ++reply.conflicts;
                         continue;
                     }
                 }
-                if (claimed()) continue;
+                if (claimed()) { reply.incomplete=true; continue; }
+                if (paths.empty()) {
+                    if (lock.get()<0) reply.incomplete=true;
+                    continue;
+                }
                 auto finding=audit::inspect(dir,stem,root_stat.st_dev,paths);
-                if (claimed() || (lock.get()<0 && exists_at(key))) continue;
+                if (claimed() || (lock.get()<0 && exists_at(key))) {
+                    reply.incomplete=true;
+                    continue;
+                }
                 if (finding.status!="orphan") {
                     if (finding.status=="present") continue;
                     if (finding.status=="invalid_receipt") ++reply.invalid_receipts;
@@ -105,10 +130,14 @@ Batch scan(const fs::path& root,const fs::path& live,bool managed,
             auto dot=n.find('.');
             if (dot==n.npos) continue;
             auto stem=n.substr(0,dot),suffix=n.substr(dot);
+            if ((final || audit) && (suffix==".retire" || suffix==".hold")) reply.incomplete=true;
             if (suffix!=".raw" && suffix!=".output") continue;
             if (!journal_valid_name(stem.c_str())) { ++reply.conflicts; continue; }
             if (suffix==".output" && exists_at(jobs/(stem+".raw"))) continue;
-            if (exists_at(dir/(stem+".retiring")) || exists_at(jobs/(stem+".retire"))) continue;
+            if (exists_at(dir/(stem+".retiring")) || exists_at(jobs/(stem+".retire"))) {
+                reply.incomplete=true;
+                continue;
+            }
             auto path=dir/(stem+".json");
             bool complete=exists_at(dir/(stem+".delivery.json"));
             if (!exists_at(e.path())) continue; // concurrent commit cleanup
@@ -160,15 +189,25 @@ Batch scan(const fs::path& root,const fs::path& live,bool managed,
                 if (j.at("schema").number()!=2 || j.at("write_error").type!=camera::Json::Bool ||
                     j.at("write_error").boolean || fs::path(j.at("file").text).filename()!=stem+".h264")
                     throw std::runtime_error("invalid sealed segment");
-            } catch (const store::Busy&) { continue; }
+            } catch (const store::Busy&) { reply.incomplete=true; continue; }
               catch (const std::exception&) { ++reply.conflicts; continue; }
             if (batch.size()==limit) { batch.erase(std::prev(batch.end())); reply.more=1; }
             batch.insert(key);
         }
     };
     if (!managed) visit(live);
-    else for (auto& entry:fs::directory_iterator(root))
-        if (retention::enrolled(entry.path())) visit(entry.path());
+    else {
+        bool saw_live=false;
+        for (auto& entry:fs::directory_iterator(root)) {
+            if (retention::enrolled(entry.path())) {
+                visit(entry.path());
+                if (entry.path()==live) saw_live=true;
+            } else if ((final || audit) && retention::run_name(entry.path())) {
+                reply.incomplete=true;
+            }
+        }
+        if ((final || audit) && !saw_live) reply.incomplete=true;
+    }
     for (auto& key:batch) {
         if (key.size()>=sizeof reply.keys[0]) throw std::runtime_error("invalid candidate key");
         std::memcpy(reply.keys[reply.count++],key.c_str(),key.size()+1);

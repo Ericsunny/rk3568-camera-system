@@ -1,6 +1,7 @@
 // Real supervisor and process groups. Disposable camera and delivery doubles.
 #include "../../src/health/channel.h"
 #include "../../src/health/status.h"
+#include "../../src/storage/volume.h"
 #include "../../tools/camera_json.h"
 #include "../../src/storage/journal.h"
 #include "../../tools/camera_process.h"
@@ -11,6 +12,7 @@
 #include <iostream>
 #include <sys/socket.h>
 #include <sys/prctl.h>
+#include <sys/file.h>
 #include <sys/stat.h>
 namespace fs=std::filesystem;
 using namespace camera;
@@ -37,6 +39,7 @@ int producer(const fs::path& dir) {
     auto& p=channel.latest;
     p.epoch=1;
     p.generation=1;
+    const std::string guard=getenv("TEST_GUARD_CASE") ? getenv("TEST_GUARD_CASE") : "";
     uint64_t start=stamp();
     std::ofstream(dir/"started")<<getpid();
     if (name=="blocked") {
@@ -47,7 +50,22 @@ int producer(const fs::path& dir) {
     do {
         auto now=stamp();
         auto ms=(now-start)/1000000;
-        if (name!="stall" || !p.completed) {
+        if (!guard.empty()) {
+            p.preroll_ready=1;
+            p.writer_ns=now;
+            p.volume_sample_ms=now/1000000;
+            p.volume_state=guard=="disk" ? VOL_LOW : VOL_READY;
+            p.free_mb=4096;
+            if (guard=="epoch" && p.completed>=48 && p.completed<50) {
+                p.epoch=2;
+                ++p.completed;
+                p.complete_ns=p.dq_ns=now;
+            } else if (guard!="startup" && (p.completed<48 || guard=="observe")) {
+                p.completed+=16;
+                p.complete_ns=p.dq_ns=now;
+            }
+            if (guard=="stop" && ms>250) kill(getppid(),SIGTERM);
+        } else if (name!="stall" || !p.completed) {
             ++p.completed;
             p.complete_ns=p.dq_ns=now;
         }
@@ -69,15 +87,31 @@ int producer(const fs::path& dir) {
         channel_publish(&channel,now,CAPTURING);
         if (name=="real" && fs::exists(dir/"event-033.delivery.json")) break;
         if ((name=="pressure" || name=="budget") && ms>1700) break;
-        if (name=="quick" || name=="run-00000002" || name=="permanent" || name=="transient") break;
+        if (name=="quick" || (guard.empty() && name=="run-00000002") || name=="permanent" || name=="transient") break;
         if (name=="load" && ms>3000) break;
         if (name=="timeout" && ms>2800) break;
         if (ms>50000) return 3;
         usleep(40000);
     } while (!stopped);
     if (stopped) std::ofstream(dir/"term")<<p.completed;
+    if (guard=="no-final") return 0;
+    if (!guard.empty()) {
+        p.preview_stop_ns=1000;
+        p.writer_ns=stamp();
+        if (guard=="ownership") p.return_failures=1;
+        if (guard=="unsealed") ++p.admitted;
+        if (guard=="writer") p.busy=1;
+        if (guard=="marker") std::ofstream(dir.parent_path().parent_path()/".needs-maintenance")<<"";
+        if (guard=="orphan") std::ofstream(dir/"event-001.part")<<"unfinished";
+        if (guard=="damage") std::ofstream(dir/"event-001.delivery.json")<<"";
+        if (guard=="enrollment") {
+            std::ofstream(dir/".camera-retention-v1")<<"damaged";
+            std::ofstream(dir/"event-001.part")<<"unfinished";
+        }
+        if (guard=="retiring") std::ofstream(dir/"event-001.retiring")<<"unfinished";
+    }
     channel_publish(&channel,stamp(),DRAINING);
-    return 0;
+    return guard=="nonzero" ? 75 : 0;
 }
 int deliver(fs::path path) {
     auto dir=path.parent_path();
@@ -170,6 +204,113 @@ void exercise(const fs::path& root,const fs::path& service,const std::string& mo
         std::cout<<r.err<<std::flush;
         assert(r.status==expected && r.err.find(marker)!=r.err.npos);
     };
+    if (mode=="observe" || mode=="observe-lease" || mode=="observe-lock" || mode=="observe-conflict") {
+        auto archive=root/"recordings", dir=archive/"run-00000003";
+        setenv("CAMERA_STORAGE","local",1);
+        setenv("CAMERA_RETENTION_ROOT",archive.c_str(),1);
+        setenv("TEST_GUARD_CASE","observe",1);
+        prepare(dir,0);
+        int held=-1;
+        if (mode!="observe") {
+            auto old=archive/"run-00000001";
+            prepare(old,0);
+            std::ofstream(old/".camera-retention-v1")<<"";
+            if (mode!="observe-lock") std::ofstream(old/"event-001.part")<<"unfinished";
+            if (mode=="observe-conflict") fs::create_directory(old/".jobs/event-001.lock");
+            else {
+                held=open((old/".jobs/event-001.lock").c_str(),O_CREAT|O_RDONLY|O_CLOEXEC,0600);
+                assert(held>=0 && !flock(held,LOCK_EX|LOCK_NB));
+            }
+        }
+        int owner=spawn(cmd(dir));
+        for (int i=0;i<200 && !fs::exists(dir/"started");++i) usleep(20000);
+        assert(owner>0 && fs::exists(dir/"started"));
+        // A normal one-second scan cannot certify a previously failed audit.
+        if (mode=="observe-conflict") usleep(1500000);
+        auto r=run({service.parent_path()/"camera_health",std::to_string(owner)},5);
+        std::cout<<mode<<" rc="<<r.status<<" "<<r.out<<std::flush;
+        assert(!kill(owner,SIGTERM));
+        int status=0;
+        assert(waitpid(owner,&status,0)==owner && status_code(status)==(mode=="observe-conflict" ? 1 : 0));
+        if (held>=0) close(held);
+        auto report=parse_json(r.out);
+        assert(report.at("recording_path").boolean && report.at("detector").boolean);
+        assert(report.at("archive_clean").boolean==(mode=="observe"));
+        assert(r.status==(mode=="observe" ? 0 : 1));
+        return;
+    }
+    if (mode=="guarded" || mode=="guarded-damage" || mode=="guarded-orphan" ||
+        mode=="guarded-lease" || mode=="guarded-enrollment" || mode=="guarded-retiring" ||
+        mode=="guarded-lock" || mode=="guarded-temp" || mode=="guarded-retiretmp" ||
+        mode=="guarded-historical" || mode=="guarded-budget" || mode=="guarded-budgetbad" ||
+        mode=="guarded-epoch") {
+        auto archive=root/"recordings";
+        setenv("CAMERA_STORAGE","local",1);
+        setenv("CAMERA_RETENTION_ROOT",archive.c_str(),1);
+        unsigned n=0;
+        auto trial=[&](const char *name,int expected) {
+            char run_name[32];
+            snprintf(run_name,sizeof run_name,"run-%08u",++n);
+            auto dir=archive/run_name;
+            prepare(dir,0);
+            int held=-1;
+            if (!strcmp(name,"temp")) std::ofstream(dir/".jobs/event-001.raw.tmp")<<"torn";
+            if (!strcmp(name,"retiretmp")) std::ofstream(dir/".jobs/event-001.retire.tmp")<<"torn";
+            if (!strcmp(name,"historical")) {
+                std::ofstream(dir/".jobs/event-001.lock")<<"";
+                std::ofstream(dir/".jobs/event-001.failure-hold")<<"prior";
+            }
+            if (!strcmp(name,"lease") || !strcmp(name,"lock")) {
+                if (!strcmp(name,"lease")) std::ofstream(dir/"event-001.part")<<"unfinished";
+                held=open((dir/".jobs/event-001.lock").c_str(),O_CREAT|O_RDONLY|O_CLOEXEC,0600);
+                assert(held>=0 && !flock(held,LOCK_EX|LOCK_NB));
+            }
+            setenv("TEST_GUARD_CASE",name,1);
+            auto r=run(cmd(dir),10);
+            if (held>=0) close(held);
+            std::cout<<name<<" rc="<<r.status<<"\n"<<r.err<<std::flush;
+            assert(r.status==expected);
+            assert((r.err.find("guarded retry")!=r.err.npos)==(expected==75));
+            assert(fs::exists(dir/"term"));
+            if (expected==75) {
+                int stopped_pid=std::stoi(read(dir/"started"));
+                assert(kill(stopped_pid,0)<0 && errno==ESRCH);
+            }
+        };
+        if (mode=="guarded-budget" || mode=="guarded-budgetbad") {
+            setenv("CAMERA_RECOVERY","guarded",1);
+            if (mode=="guarded-budgetbad") {
+                fs::create_directories(archive/".camera-retry-1");
+                trial("clean",1);
+                assert(!fs::exists(archive/".camera-retry-2"));
+            } else {
+                trial("clean",75);
+                trial("clean",75);
+                trial("clean",1);
+                assert(fs::is_regular_file(archive/".camera-retry-1"));
+                assert(fs::is_regular_file(archive/".camera-retry-2"));
+                trial("stop",0);
+            }
+            return;
+        }
+        if (mode!="guarded") {
+            setenv("CAMERA_RECOVERY","guarded",1);
+            trial(mode.substr(8).c_str(),mode=="guarded-historical" ? 75 : 1);
+            return;
+        }
+        unsetenv("CAMERA_RECOVERY");
+        trial("default",1);
+        setenv("CAMERA_RECOVERY","guarded",1);
+        trial("clean",75);
+        trial("stop",0);
+        for (auto name:{"startup","disk","ownership","nonzero","no-final","unsealed","writer"})
+            trial(name,1);
+        trial("clean",75);
+        trial("marker",1);
+        assert(fs::exists(root/".needs-maintenance"));
+        std::cout<<"PASS guarded exit is opt-in, clean shutdown only, no implicit relaunch\n";
+        return;
+    }
     if (mode=="baseline") {
         prepare(root/"baseline",40);
         check(root/"baseline",1,"capacity exceeded");
@@ -339,6 +480,8 @@ int main(int argc,char **argv) {
     assert(argc==3);
     umask(0077);
     unsetenv("CAMERA_RETENTION_ROOT");
+    unsetenv("CAMERA_RECOVERY");
+    unsetenv("TEST_GUARD_CASE");
     wire();
     char folder[]="/tmp/supervisor-XXXXXX";
     assert(mkdtemp(folder));

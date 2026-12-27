@@ -56,6 +56,8 @@ make test-rtsp-clients test-journal test-supervision test-delivery-queue
 
 准备匹配的 Rockchip BSP、rkaiq、MPP、RGA、RKNN 和 YOLOv8n 模型。仓库不含厂商 SDK 或模型。先核对[依赖、设备权限和模型摘要](docs/overview/final-system.md)，确认没有其他服务占用采集节点。
 
+[服务健康与恢复条件](docs/improvement/rel-01-service-health.md)提供独立的只读检查，区分录制、检测、归档和时钟异常。仅在明确启用且完整收尾后才可请求重试。[#68 隔离实测](evidence/2026-12-27-rel-01-board/README.md)在三次受控进度超时后依次返回 75、75、1。默认启动策略保持不变。
+
 **当前重构路径（#68）** 在配好目标工具链和 SDK 的环境中构建并检查清单。
 
 ```sh
