@@ -8,7 +8,7 @@ extern "C" {
 #endif
 
 enum volume_state { VOL_UNKNOWN, VOL_READY, VOL_LOW, VOL_FAILED };
-enum volume_check { VOL_OK, VOL_LOST, VOL_ERROR };
+enum volume_check { VOL_OK, VOL_LOST, VOL_ERROR, VOL_DETACHED };
 
 struct volume_policy {
     enum volume_state state;
@@ -23,6 +23,11 @@ struct volume {
     char directory[512], identity[96];
     pthread_mutex_t lock;
     struct volume_policy policy;
+    /* Identity loss on removable media requires a new run. Never adopt a
+     * replacement device through a stale, but still readable, mount. */
+    char uuid_path[64];
+    uint64_t block_inode, fault_seq;
+    int detached, first_error;
 };
 
 #define VOL_INTERVAL_MS 10000u
@@ -38,6 +43,12 @@ int volume_ready(struct volume_policy *p, uint64_t now_ms);
 int volume_open_at(struct volume *v, const char *directory, unsigned minimum, int pinned,
                    const char *expected);
 int volume_open(struct volume *v, const char *directory, unsigned minimum);
+int volume_matches_fd(int fd, const char *identity);
+int volume_same_mount(int parent, int child);
+/* Check the pinned run and, for SD, the device. Storage workers only. May block. */
+int volume_attached(const struct volume *v);
+/* Returns 1 only when a storage fault was recorded. */
+int volume_fault(struct volume *v, int error, const char *stage);
 int volume_same(const char *directory, const char *identity);
 int volume_sample(struct volume *v);
 int volume_monitor(struct volume *v);

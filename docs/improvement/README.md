@@ -12,6 +12,7 @@
 - [结果与取舍](project-review.md)：版本、条件、收益及限制。
 - [ARCH-02 推理分层](arch-02-camera-inference.md) · 默认 latest15、只观测的 SDK 与 NC8 对照、[离线验收](../../evidence/2026-12-27-arch-02-impl/report.md)与[实板结果](../../evidence/2026-12-27-arch-02-board/report.md)。
 - [架构与所有权](../overview/architecture.md)：缓冲归还、交接、过载和停止。
+- [录像写入保护](rec-04-tf-storage.md) · 默认 eMMC、目录身份与可选 TF 卡的故障处理。
 - [测量口径](measurement-contract.md)：吞吐、损失、CPU、检测年龄和显示延迟。
 - [可复算数据](../../evidence/2026-11-17-single-camera-release/README.md)：CSV/meta、摘要和来源哈希。
 - [维护记录](worklog.md)：问题、选择、实现和验证。

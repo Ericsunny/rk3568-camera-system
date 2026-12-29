@@ -1,5 +1,7 @@
 #pragma once
 #include "../resource/unique.h"
+#include "volume.h"
+#include <cstdint>
 #include <cstdlib>
 #include <cstring>
 #include <filesystem>
@@ -73,6 +75,27 @@ inline void verify_card(int fd) {
               static_cast<long>(kind.f_type),!(flags.f_flag&ST_RDONLY),medium};
     if (!info.matches())
         throw std::runtime_error("expected a separate writable ext4 SD mount matching UUID");
+}
+
+// Upper bound, not current free space. A full but sufficiently large card
+// must still allow the cleaner to reclaim its own completed recordings.
+inline uint64_t sd_capacity_mib(const struct statvfs& fs) {
+    if (!fs.f_frsize || fs.f_bavail>fs.f_bfree || fs.f_bfree>fs.f_blocks ||
+        fs.f_blocks>UINT64_MAX/fs.f_frsize)
+        throw std::runtime_error("invalid SD capacity");
+    return (fs.f_blocks-(fs.f_bfree-fs.f_bavail))*uint64_t(fs.f_frsize)/(1024*1024);
+}
+inline void require_sd_capacity(const struct statvfs& fs,unsigned minimum,unsigned keep) {
+    const auto capacity=sd_capacity_mib(fs);
+    const uint64_t required=VOL_TARGET(uint64_t(minimum))+keep;
+    if (capacity<required)
+        throw std::runtime_error("SD recovery target unreachable: capacity_mib="+
+            std::to_string(capacity)+" required_mib="+std::to_string(required));
+}
+inline void require_sd_capacity(int fd,unsigned minimum,unsigned keep) {
+    struct statvfs fs{};
+    if (fstatvfs(fd,&fs)) throw std::runtime_error("cannot inspect SD capacity");
+    require_sd_capacity(fs,minimum,keep);
 }
 
 // Explicit #68 deployment only. An absent SD card never selects eMMC.

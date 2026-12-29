@@ -6,6 +6,8 @@
 /* Owned by the single writer thread. */
 struct segment_io {
     struct segment_lease lease;
+    struct volume *volume;
+    int reported;
     FILE *video, *index;
     void (*observe)(void *context, int entering);
     void *context;
@@ -16,5 +18,6 @@ struct segment_io {
     int have_data;
 };
 int segment_open(struct segment_io *io, int dirfd, const struct segment_spec *spec);
+int segment_open_volume(struct segment_io *io, struct volume *v, const struct segment_spec *spec);
 int segment_write(struct segment_io *io, const struct rec *p);
 int segment_finish(struct segment_io *io, int dirfd, const struct segment_slot *s, int error);

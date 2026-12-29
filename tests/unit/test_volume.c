@@ -8,8 +8,9 @@
 #include <sys/statvfs.h>
 #include <unistd.h>
 
-static enum { REAL, LOW, DROP, ROOT_ONLY, READ_ONLY, ENOUGH, PROBE_FAIL, FAULT } scenario;
+static enum { REAL, FULL, LOW, DROP, ROOT_ONLY, READ_ONLY, ENOUGH, PROBE_FAIL, FAULT } scenario;
 static unsigned queries;
+static struct volume *interrupt_sample;
 int __real_fstatvfs(int fd, struct statvfs *fs);
 int __wrap_fstatvfs(int fd, struct statvfs *fs)
 {
@@ -19,7 +20,7 @@ int __wrap_fstatvfs(int fd, struct statvfs *fs)
         errno = scenario == FAULT ? EIO : ENOENT;
         return -1;
     }
-    *fs = (struct statvfs){.f_frsize = 1024 * 1024, .f_bavail = scenario == LOW ? 500 : 2000,
+    *fs = (struct statvfs){.f_frsize = 1024 * 1024, .f_bavail = scenario == FULL ? 0 : scenario == LOW ? 500 : 2000,
                            .f_flag = scenario == READ_ONLY ? ST_RDONLY : 0};
     return 0;
 }
@@ -33,6 +34,11 @@ int __wrap_statvfs(const char *path, struct statvfs *fs)
 int __real_fdatasync(int fd);
 int __wrap_fdatasync(int fd)
 {
+    if (interrupt_sample) {
+        /* Inject after the sampler has copied its candidate for recovery. */
+        volume_fault(interrupt_sample,EIO,"during-probe");
+        interrupt_sample=NULL;
+    }
     if (scenario != PROBE_FAIL) return __real_fdatasync(fd);
     errno = EIO;
     return -1;
@@ -77,6 +83,8 @@ int main(void)
     assert(!volume_open(&v,folder,1000));
     assert(v.policy.state==VOL_READY && v.policy.free_mb==2000);
     puts("PASS first freshly probed sample is immediately usable");
+    scenario=FULL;
+    assert(!volume_sample(&v) && v.policy.state==VOL_LOW && v.policy.low_latched);
     scenario=LOW;
     assert(!volume_sample(&v) && v.policy.low_latched);
     scenario=DROP;
@@ -91,6 +99,19 @@ int main(void)
     assert(!volume_sample(&v) && v.policy.state==VOL_FAILED);
     scenario=ENOUGH;
     assert(!volume_sample(&v) && volume_sample(&v));
+    volume_fault(&v,EPROTO,"protocol");
+    assert(v.policy.state==VOL_READY);
+    volume_fault(&v,EIO,"flush");
+    assert(!volume_sample(&v) && v.policy.consecutive==1);
+    interrupt_sample=&v;
+    assert(!volume_sample(&v) && !interrupt_sample && v.policy.state==VOL_FAILED);
+    assert(v.policy.consecutive==0 && v.first_error==EIO);
+    volume_fault(&v,ENOSPC,"late-pressure");
+    assert(v.policy.state==VOL_FAILED && v.policy.low_latched && v.first_error==EIO);
+    assert(!volume_sample(&v) && volume_sample(&v) && !v.first_error);
+    volume_fault(&v,EDQUOT,"quota");
+    assert(v.policy.state==VOL_LOW && v.policy.low_latched && volume_sample(&v));
+    puts("PASS stale sample cannot clear newer fault, quota pressure and protocol isolation");
     unsigned before=queries;
     for (int i=0; i<10000; ++i) {
         int ok;

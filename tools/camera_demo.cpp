@@ -125,6 +125,8 @@ int main(int argc,char** argv) {
             if (setenv("MAX_EVENTS","1",1)) throw std::runtime_error("cannot limit events");
             cfg["DISK_MIN_MB"]="256";
         }
+        if (storage==recording::Mode::Card)
+            recording::require_sd_capacity(parent.get(),std::stoul(cfg.at("DISK_MIN_MB")),retention::Policy{}.low);
         const bool production=getenv("CAMERA_DEPLOYMENT")!=nullptr;
         if (slot && (source!="30" || cfg["WIDTH"]!="1920" || cfg["HEIGHT"]!="1080"))
             throw std::runtime_error("entrance30 requires 1920x1080 at 30 FPS");

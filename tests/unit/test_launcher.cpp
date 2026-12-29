@@ -28,6 +28,11 @@ static int substitute(const std::string& name, const Args& args) {
                          "--selfpath-contiguous --selfpath-poll\n";
             if (!getenv("TEST_LEGACY_EVREC")) std::cout << "--selfpath-policy\n";
         } else {
+            if (getenv("ENTRANCE_ARCHIVE_IDENTITY")) {
+                const char *run=getenv("ENTRANCE_RUN_NAME");
+                if (!run || std::string(run)!="run-00000001" || !getenv("ENTRANCE_RUN_IDENTITY"))
+                    return 3;
+            }
             std::ofstream out(fs::canonical("/proc/self/exe").parent_path() / "received");
             for (auto& s : args) out << s << '\n';
             return out.good() ? 0 : 1;
@@ -156,7 +161,8 @@ static void exercise(const fs::path& root) {
     const auto unit=read("deploy/entrance30/91-s21.conf");
     const std::string package="/opt/entrance/releases/s21";
     const auto archive=package+"/recordings";
-    check(unit.find("WorkingDirectory="+package+"\n")!=unit.npos &&
+    check(unit.find("Environment=CAMERA_STORAGE=emmc\n")!=unit.npos &&
+          unit.find("WorkingDirectory="+package+"\n")!=unit.npos &&
           unit.find("Environment=CAMERA_RETENTION_ROOT="+archive+"\n")!=unit.npos &&
           unit.find("ExecStart="+package+"/camera_demo imx415-isp entrance30 "+archive+"/next\n")!=unit.npos,
           "unit mixes release and archive paths");
@@ -173,6 +179,13 @@ static void exercise(const fs::path& root) {
     auto wrong=launch("manual",root/"recordings/next");
     check(wrong.status && fs::is_empty(root/"recordings"),"unmounted root accepted");
     unsetenv("CAMERA_SD_UUID");
+    setenv("CAMERA_STORAGE","emmc",1);
+    setenv("CAMERA_SD_UUID","01234567-89ab-0123-4567-0123456789ab",1);
+    auto mixed=launch("entrance30",root/"recordings/next");
+    check(mixed.status && mixed.err.find("CAMERA_SD_UUID requires sd storage")!=mixed.err.npos &&
+          fs::is_empty(root/"recordings"),"unexpected SD settings accepted for eMMC");
+    unsetenv("CAMERA_SD_UUID");
+    std::cout<<"PASS eMMC rejects mixed SD settings before creating a run\n";
     setenv("CAMERA_STORAGE","local",1);
     setenv("CAMERA_DEPLOYMENT","entrance30",1);
     check(launch("entrance30",root/"recordings/next").status!=0,"local production bypass");
@@ -183,6 +196,33 @@ static void exercise(const fs::path& root) {
     unsetenv("CAMERA_RETENTION_ROOT");
     unsetenv("CAMERA_STORAGE");
     check(launch("manual",root/"recordings/unmanaged").status!=0,"bypass with unset root");
+    struct statvfs cap{};
+    cap.f_frsize=1;
+    const uint64_t mib=1024*1024;
+    cap.f_blocks=3000*mib;
+    cap.f_bfree=1132*mib;
+    cap.f_bavail=1000*mib;
+    auto accepts=[&](unsigned min,unsigned low) {
+        try { recording::require_sd_capacity(cap,min,low); return true; }
+        catch (const std::runtime_error&) { return false; }
+    };
+    check(accepts(1000,768),"capacity exactly target plus retained budget");
+    check(!accepts(1001,768) && !accepts(1000,769),"custom watermarks ignored");
+    --cap.f_bavail;
+    check(!accepts(1000,768),"capacity one byte short");
+    cap.f_bavail=0;
+    cap.f_bfree=0;
+    check(accepts(1000,768),"allow cleaner on full but adequate media");
+    cap.f_bavail=1;
+    check(!accepts(1000,768),"invalid available blocks");
+    cap.f_bfree=cap.f_blocks+1;
+    check(!accepts(1000,768),"invalid free blocks");
+    cap.f_bfree=1;
+    cap.f_frsize=0;
+    check(!accepts(1000,768),"invalid fragment size");
+    cap.f_frsize=UINT64_MAX;
+    check(!accepts(1000,768),"capacity overflow");
+    std::cout<<"PASS SD capacity boundaries, reserved blocks, full but reclaimable, overflow\n";
     recording::Card card{9,8,8,9,EXT4_SUPER_MAGIC,true,"SD"};
     check(card.matches(),"valid card");
     auto bad=card; bad.writable=false; check(!bad.matches(),"read-only");

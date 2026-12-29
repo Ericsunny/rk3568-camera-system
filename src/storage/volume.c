@@ -10,6 +10,7 @@
 #include <sys/stat.h>
 #include <sys/statvfs.h>
 #include <sys/syscall.h>
+#include <sys/sysmacros.h>
 #include <time.h>
 #include <unistd.h>
 
@@ -38,7 +39,7 @@ void volume_update(struct volume_policy *p, enum volume_check check, long mb,
     p->free_mb = check == VOL_OK ? mb : -1;
     if (check != VOL_OK || mb < 0) {
         if (mb == 0) p->low_latched = 1;
-        p->state = check == VOL_ERROR ? VOL_FAILED : VOL_UNKNOWN;
+        p->state = check == VOL_LOST ? VOL_UNKNOWN : VOL_FAILED;
         p->consecutive = 0;
     } else if ((unsigned long)mb < p->minimum ||
                (p->low_latched && (unsigned long)mb < VOL_RESUME(p->minimum))) {
@@ -59,7 +60,7 @@ void volume_update(struct volume_policy *p, enum volume_check check, long mb,
 
 /* mnt_id also distinguishes a bind mount of the very same inode. Available
  * via fdinfo on the target's pre-statx-mount-id kernel. Fail closed if absent. */
-static int identify(int fd, char id[96])
+static int identify(int fd, char id[96], unsigned long *mount_id)
 {
     struct stat st;
     if (fstat(fd, &st) || !S_ISDIR(st.st_mode) || st.st_uid != geteuid() ||
@@ -72,6 +73,7 @@ static int identify(int fd, char id[96])
     while (fgets(line, sizeof line, f))
         if (sscanf(line, "mnt_id: %lu", &mount) == 1) break;
     if (fclose(f) || !mount) return -1;
+    if (mount_id) *mount_id = mount;
     int n = snprintf(id, 96, "%lu/%llu/%llu", mount,
                      (unsigned long long)st.st_dev, (unsigned long long)st.st_ino);
     return n > 0 && n < 96 ? 0 : -1;
@@ -82,35 +84,79 @@ static int directory_fd(const char *path)
     return open(path, O_DIRECTORY | O_CLOEXEC | O_RDONLY | O_NOFOLLOW);
 }
 
+int volume_matches_fd(int fd, const char *identity)
+{
+    char id[96];
+    return !identify(fd, id, NULL) && !strcmp(id, identity);
+}
+
+int volume_same_mount(int parent, int child)
+{
+    char id[96];
+    unsigned long a, b;
+    return !identify(parent, id, &a) && !identify(child, id, &b) && a == b;
+}
+
 int volume_same(const char *directory, const char *identity)
 {
     int fd = directory_fd(directory);
     if (fd < 0) return 0;
-    char id[96];
-    int match = !identify(fd, id) && !strcmp(id, identity);
+    int match = volume_matches_fd(fd, identity);
     close(fd);
     return match;
 }
 
 static int probe(int fd)
 {
-    char name[64];
-    snprintf(name, sizeof name, ".probe-%ld", (long)getpid());
-    int tmp = openat(fd, name, O_CLOEXEC | O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW, 0600);
+    char name[64], done[80], byte;
+    snprintf(name, sizeof name, ".probe-%ld-%llu", (long)getpid(), (unsigned long long)mono_ms());
+    snprintf(done, sizeof done, "%s.done", name);
+    int tmp = openat(fd, name, O_CLOEXEC | O_RDWR | O_CREAT | O_EXCL | O_NOFOLLOW, 0600);
     if (tmp < 0) return -1;
     int bad = write(tmp, "1", 1) != 1 || fdatasync(tmp);
     if (close(tmp)) bad = 1;
-    if (unlinkat(fd, name, 0) || fsync(fd)) bad = 1;
+    int moved = !bad && !volume_publish(fd, name, done);
+    if (!moved || fsync(fd)) bad = 1;
+    if (!bad) {
+        int check = openat(fd, done, O_CLOEXEC | O_RDONLY | O_NOFOLLOW | O_NONBLOCK);
+        if (check < 0) bad = 1;
+        else {
+            if (read(check, &byte, 1) != 1 || byte != '1') bad = 1;
+            if (close(check)) bad = 1;
+        }
+    }
+    if (unlinkat(fd, moved ? done : name, 0) || fsync(fd)) bad = 1;
     return bad ? -1 : 0;
+}
+
+/* fstatvfs and even the old mount identity can survive SD removal. Check
+ * both the configured block alias and the original kernel device object. */
+static uint64_t block_inode(const struct volume *v)
+{
+    struct stat dir, dev, block;
+    char sys[80];
+    if (fstat(v->fd, &dir) || stat(v->uuid_path, &dev) ||
+        !S_ISBLK(dev.st_mode) || dev.st_rdev != dir.st_dev) return 0;
+    snprintf(sys, sizeof sys, "/sys/dev/block/%u:%u", major(dir.st_dev), minor(dir.st_dev));
+    return stat(sys, &block) ? 0 : block.st_ino;
+}
+
+int volume_attached(const struct volume *v)
+{
+    /* The run can be renamed even on fixed storage. Only the device
+     * object check is SD-specific. Never reopen the path for writing. */
+    return (!v->block_inode || block_inode(v) == v->block_inode) &&
+           volume_same(v->directory, v->identity);
 }
 
 static enum volume_check inspect(struct volume *v, long *mb)
 {
     struct statvfs fs;
-    if (!volume_same(v->directory, v->identity)) return VOL_LOST;
+    if (!volume_attached(v)) return v->block_inode ? VOL_DETACHED : VOL_LOST;
     if (fstatvfs(v->fd, &fs))
         return errno == EIO || errno == EROFS ? VOL_ERROR : VOL_LOST;
-    if (fs.f_flag & ST_RDONLY) return VOL_ERROR;
+    if (fs.f_flag & ST_RDONLY) return v->block_inode ? VOL_DETACHED : VOL_ERROR;
+    if (fs.f_files && !fs.f_favail) return VOL_ERROR;
     if (!fs.f_frsize || fs.f_bavail > UINT64_MAX / fs.f_frsize) return VOL_LOST;
     *mb = (long)((uint64_t)fs.f_bavail * fs.f_frsize / (1024 * 1024));
     if (!fs.f_bavail) return VOL_ERROR;
@@ -132,16 +178,24 @@ int volume_open_at(struct volume *v, const char *directory, unsigned minimum, in
     if (v->fd < 0) return -1;
     long mb;
     uint64_t at = mono_ms();
-    if (identify(v->fd, v->identity) || (expected && strcmp(expected,v->identity)) ||
-        inspect(v, &mb) != VOL_OK || probe(v->fd) ||
-        mono_ms() - at > 2 * VOL_INTERVAL_MS || pthread_mutex_init(&v->lock, NULL)) {
-        close(v->fd);
-        v->fd = -1;
-        return -1;
+    const char *mode = getenv("CAMERA_STORAGE");
+    if (mode ? !strcmp(mode, "sd") : getenv("CAMERA_RETENTION_ROOT") != NULL) {
+        const char *uuid = getenv("CAMERA_SD_UUID");
+        if (!uuid || strlen(uuid) != 36 || strchr(uuid, '/')) goto fail;
+        snprintf(v->uuid_path, sizeof v->uuid_path, "/dev/disk/by-uuid/%s", uuid);
+        v->block_inode = block_inode(v);
+        if (!v->block_inode) goto fail;
     }
+    if (identify(v->fd, v->identity, NULL) || (expected && strcmp(expected,v->identity)) ||
+        inspect(v, &mb) != VOL_OK || probe(v->fd) ||
+        mono_ms() - at > 2 * VOL_INTERVAL_MS || pthread_mutex_init(&v->lock, NULL)) goto fail;
     v->policy = (struct volume_policy){.state = VOL_READY, .minimum = minimum, .sampled_ms = at};
     volume_update(&v->policy, VOL_OK, mb, at, 1);
     return 0;
+fail:
+    close(v->fd);
+    v->fd = -1;
+    return -1;
 }
 
 long volume_space(struct volume *v, uint64_t now, int *allowed)
@@ -156,25 +210,60 @@ long volume_space(struct volume *v, uint64_t now, int *allowed)
     return mb;
 }
 
+/* A writer failure fences both in-flight samples and queued new segments.
+ * Protocol, lock and queue errors do not describe the medium. */
+int volume_fault(struct volume *v, int error, const char *stage)
+{
+    int space = error == ENOSPC || error == EDQUOT;
+    int lost = error == ENODEV || error == ENXIO || error == ESTALE || error == EROFS;
+    if (!v || (!space && !lost && error != EIO)) return 0;
+    pthread_mutex_lock(&v->lock);
+    ++v->fault_seq;
+    if (!v->first_error) v->first_error = error;
+    if (lost && v->block_inode) v->detached = 1;
+    if (space) v->policy.low_latched = 1;
+    /* A later quota error must not shorten recovery from a media error. */
+    int pressure = space && !v->detached &&
+                   (v->policy.state == VOL_READY || v->policy.state == VOL_LOW);
+    v->policy.state = pressure ? VOL_LOW : VOL_FAILED;
+    v->policy.consecutive = 0;
+    v->policy.free_mb = -1;
+    v->policy.sampled_ms = mono_ms();
+    pthread_mutex_unlock(&v->lock);
+    fprintf(stderr, "volume write failure stage=%s errno=%d\n", stage, error);
+    return 1;
+}
+
 int volume_sample(struct volume *v)
 {
-    uint64_t at = mono_ms();
-    long mb = -1;
-    enum volume_check check = inspect(v, &mb);
     pthread_mutex_lock(&v->lock);
     struct volume_policy prior = v->policy;
+    uint64_t seq = v->fault_seq;
+    int detached = v->detached;
     pthread_mutex_unlock(&v->lock);
+    uint64_t at = mono_ms();
+    long mb = -1;
+    enum volume_check check = detached ? VOL_DETACHED : inspect(v, &mb);
+    /* Zero available blocks on an otherwise verified mount is pressure.
+     * Preserve the low watermark so the managed cleaner can still run. */
+    if (check == VOL_ERROR && mb == 0 && prior.minimum) check = VOL_OK;
     int tested = 0;
     if (check == VOL_OK && !volume_ready(&prior, at) &&
         mb >= (long)(prior.low_latched ? VOL_RESUME(prior.minimum) : prior.minimum)) {
         tested = !probe(v->fd);
-        if (!tested) check = VOL_ERROR;
+        check = tested ? inspect(v, &mb) : VOL_ERROR;
     }
-    /* No filesystem calls while holding the publication lock. */
     pthread_mutex_lock(&v->lock);
+    if (seq != v->fault_seq) {
+        pthread_mutex_unlock(&v->lock);
+        return 0;
+    }
+    if (check == VOL_DETACHED) v->detached = 1;
     volume_update(&v->policy, check, mb, at, tested);
     volume_ready(&v->policy, mono_ms());
     struct volume_policy next = v->policy;
+    if (prior.state == VOL_READY && next.state != VOL_READY) ++v->fault_seq;
+    if (next.state == VOL_READY) v->first_error = 0;
     pthread_mutex_unlock(&v->lock);
     if (next.state != prior.state)
         fprintf(stderr, "volume transition=%d->%d mb=%ld sample_ms=%llu\n",
@@ -242,8 +331,9 @@ int volume_unused(int dirfd, const char *base)
     struct stat st;
     for (size_t i = 0; i < sizeof suffix / sizeof suffix[0]; ++i) {
         int n = snprintf(name, sizeof name, "%s%s", leaf(base), suffix[i]);
-        if (n < 0 || n >= (int)sizeof name) return 0;
-        if (!fstatat(dirfd, name, &st, AT_SYMLINK_NOFOLLOW) || errno != ENOENT) return 0;
+        if (n < 0 || n >= (int)sizeof name) { errno = ENAMETOOLONG; return 0; }
+        if (!fstatat(dirfd, name, &st, AT_SYMLINK_NOFOLLOW)) { errno = EEXIST; return 0; }
+        if (errno != ENOENT) return 0;
     }
     return 1;
 }
@@ -253,7 +343,7 @@ FILE *volume_create(int dirfd, const char *path)
     int fd = openat(dirfd, leaf(path), O_WRONLY | O_CLOEXEC | O_CREAT | O_EXCL | O_NOFOLLOW, 0600);
     if (fd < 0) return NULL;
     FILE *f = fdopen(fd, "w");
-    if (!f) close(fd);
+    if (!f) { int error = errno; close(fd); errno = error; }
     return f;
 }
 

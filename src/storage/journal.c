@@ -49,20 +49,27 @@ int journal_acquire(struct segment_lease *l, int run, const char *base)
 {
     const char *s=stem(base);
     struct stat root, st;
-    if (!journal_valid_name(s) || fstat(run,&root) || !S_ISDIR(root.st_mode) ||
+    if (fstat(run,&root)) return errno;
+    if (!journal_valid_name(s) || !S_ISDIR(root.st_mode) ||
         root.st_uid!=geteuid() || (root.st_mode&0077)) return EACCES;
     if (mkdirat(run,".jobs",0700) && errno!=EEXIST) return errno;
     int jobs=openat(run,".jobs",O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC|O_RDONLY);
     if (jobs<0) return errno;
-    if (fstat(jobs,&st) || st.st_uid!=geteuid() || (st.st_mode&0077) ||
-        st.st_dev!=root.st_dev || fsync(run)) { close(jobs); return EACCES; }
+    int rc=0;
+    if (fstat(jobs,&st)) rc=errno;
+    else if (st.st_uid!=geteuid() || (st.st_mode&0077) || st.st_dev!=root.st_dev || !volume_same_mount(run,jobs)) rc=EACCES;
+    else if (fsync(run)) rc=errno;
+    if (rc) { close(jobs); return rc; }
     char name[192];
     snprintf(name,sizeof name,"%s.lock",s);
     int lock=openat(jobs,name,O_CREAT|O_RDWR|O_NOFOLLOW|O_CLOEXEC|O_NONBLOCK,0600);
-    if (lock<0 || fstat(lock,&st) || !owned(jobs,&st) || (st.st_mode&0077)) {
+    if (lock<0 || fstat(lock,&st)) rc=errno;
+    else if (!S_ISREG(st.st_mode) || st.st_nlink!=1 || st.st_dev!=root.st_dev ||
+             st.st_uid!=geteuid() || (st.st_mode&0077)) rc=EACCES;
+    if (rc) {
         if (lock>=0) close(lock);
         close(jobs);
-        return EACCES;
+        return rc;
     }
     if (flock(lock,LOCK_EX|LOCK_NB)) {
         int error=errno==EWOULDBLOCK ? EBUSY : errno;

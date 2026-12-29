@@ -166,7 +166,7 @@ $(HOST_NEXT)/camera_service $(HOST_NEXT)/camera_retention $(HOST_NEXT)/camera_de
 $(HOST_NEXT)/camera_demo $(HOST_NEXT)/camera_service $(HOST_NEXT)/camera_retention $(HOST_NEXT)/camera_delivery: $(HOST_NEXT)/%: tools/%.cpp $(NEXT_CPP_HEADERS) $(STORAGE_HEADERS) | $(HOST_NEXT)
 	$(HOST_CXX) $(HOST_FLAGS) -DENTRANCE_NEXT -o $@ $(strip tools/$*.cpp $(filter src/%.cpp %.o,$^))
 
-$(HOST_NEXT)/test_launcher: tests/unit/test_launcher.cpp tools/camera_process.h src/storage/target.h src/resource/unique.h | $(HOST_NEXT)
+$(HOST_NEXT)/test_launcher: tests/unit/test_launcher.cpp tools/camera_process.h src/storage/target.h src/storage/volume.h src/resource/unique.h | $(HOST_NEXT)
 	$(HOST_CXX) $(HOST_FLAGS) -Itools -o $@ $<
 
 $(HOST_NEXT)/test_progress_guard: tests/unit/test_progress_guard.c src/health/progress_guard.c src/health/progress_guard.h | $(HOST_NEXT)
@@ -185,6 +185,7 @@ test-ownership: | $(HOST_NEXT)
 .PHONY: test-segment-writer
 test-segment-writer: | $(HOST_NEXT)
 	$(HOST_CC) -O1 -g -Wall -Wextra -Werror -pthread tests/unit/test_segment_writer.c \
+		-Wl,--wrap=ferror,--wrap=fclose \
 		$(WRITER_SRC) src/storage/volume.c src/event/preroll.c \
 		-Wl,--wrap=fdatasync,--wrap=fwrite,--wrap=malloc -o $(HOST_NEXT)/test_segment_writer
 	timeout 15 $(HOST_NEXT)/test_segment_writer

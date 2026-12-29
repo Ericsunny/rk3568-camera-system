@@ -1,0 +1,149 @@
+[red-host]
+OBSERVATION control pending_on_replacement= 0 complete= 1
+OBSERVATION empty pending_on_replacement= 0 complete= 0
+OBSERVATION same-name pending_on_replacement= 1 complete= 0
+trial=1 open=0 write=0 finish=5 hits=1 sample_probe_hits=0 state=1 volume_ready=1 free_mib=10430
+trial=2 open=0 write=0 finish=5 hits=2 sample_probe_hits=0 state=1 volume_ready=1 free_mib=10430
+trial=3 open=0 write=0 finish=5 hits=3 sample_probe_hits=0 state=1 volume_ready=1 free_mib=10430
+exit=0
+
+[red-small]
+device=179:1 available_mib=1836 minimum_mib=1000
+PASS accepted-correct-ext4-sd
+device=179:1 available_mib=1836 minimum_mib=1000
+device=179:1 available_mib=1836 minimum_mib=1000
+device=179:1 available_mib=1836 minimum_mib=1000
+exit=0
+
+[em-red]
+event=14 opened=1 phase=3 errno=0 expected=116
+test_emmc_current_run_replaced_before_lease (__main__.DeliveryPaths) ... FAIL
+exit=1
+
+[pr-red]
+event=17 opened=1 phase=4 errno=5 expected=28
+exit=2
+
+[final-reg]
+Linux 5.4.0-216-generic x86_64
+gcc (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0
+ffmpeg version 4.2.7-0ubuntu0.1 Copyright (c) 2000-2022 the FFmpeg developers
++ make -j2 test-entrance-next build/host-next/camera_delivery
+PASS stale sample cannot clear newer fault, quota pressure and protocol isolation
+event=9 segment=0 opened=1 terminal=failed errno=5
+event=10 segment=0 opened=0 terminal=failed errno=125
+event=11 segment=0 opened=1 terminal=sealed errno=0
+event=12 segment=0 opened=1 terminal=failed errno=28
+PASS volume-bound writer: EIO cancels queued event, rejects new event until two probes, ENOSPC gates admission
+event=14 segment=0 opened=1 terminal=failed errno=116
+event=15 segment=0 opened=0 terminal=failed errno=116
+event=16 segment=0 opened=1 terminal=sealed errno=0
+event=17 segment=0 opened=1 terminal=failed errno=28
+event=18 segment=0 opened=1 terminal=failed errno=105
+PASS full-count stream error and close fault during abort, original reason retained
+PASS emmc mode: replaced run rejected at seal and open, original recovered, replacement empty
+PASS eMMC rejects mixed SD settings before creating a run
++ make -f tests/recording/Makefile sd recovery search delivery-paths
+PASS stale sample cannot clear newer fault, quota pressure and protocol isolation
+PASS eMMC rejects mixed SD settings before creating a run
+Ran 5 tests in 11.207s
+Ran 8 tests in 1.628s
+test_control (__main__.DeliveryPaths) ... ok
+test_emmc_current_run (__main__.DeliveryPaths) ... ok
+test_emmc_current_run_replaced_before_lease (__main__.DeliveryPaths) ... ok
+test_emmc_previous_enrolled_run (__main__.DeliveryPaths) ... ok
+test_empty_replacement (__main__.DeliveryPaths) ... ok
+test_same_name_replacement (__main__.DeliveryPaths) ... ok
+Ran 6 tests in 1.781s
+Ran 9 tests in 3.303s
++ make -j2 test-journal
+PASS 14 commit interruptions, 6 conflicts, 6 reclaim interruptions, repeat repair
++ make test-supervision test-delivery-queue
+PASS backlog byte limit paused new segments then resumed
++ make -f tests/reliability/Makefile test
+PASS SD background work blocked on missing, failed or stale samples, low space permits cleanup
+PASS explicit inode exhaustion, read-only and insufficient blocks veto a retry
+exit=0
+
+[final-sanit]
+PASS stale sample cannot clear newer fault, quota pressure and protocol isolation
+PASS volume-bound writer: EIO cancels queued event, rejects new event until two probes, ENOSPC gates admission
+PASS full-count stream error and close fault during abort, original reason retained
+PASS emmc mode: replaced run rejected at seal and open, original recovered, replacement empty
+exit=0
+
+[final-emguard]
+camera_demo exit=1
+PASS non-MMC VM disk rejected by eMMC production selector, no run created
+OBSERVATION control pending_on_replacement= 0 complete= 1
+OBSERVATION empty pending_on_replacement= 0 complete= 0
+OBSERVATION same-name pending_on_replacement= 0 complete= 0
+trial=1 open=0 write=0 finish=5 hits=1 sample_probe_hits=1 state=3 volume_ready=0 free_mib=-1
+trial=2 open=0 write=0 finish=5 hits=3 sample_probe_hits=1 state=3 volume_ready=0 free_mib=-1
+trial=3 open=0 write=0 finish=5 hits=5 sample_probe_hits=1 state=3 volume_ready=0 free_mib=-1
+exit=0
+
+[final-entry]
+SD rejected: SD recovery target unreachable: capacity_mib=1836 required_mib=2868
+PASS refused-capacity-before-start
+PASS entry=launcher rc=1 capacity rejected
+PASS entry=cleaner rc=1 capacity rejected
+PASS entry=supervisor rc=1 capacity rejected
+SD rejected: SD recovery target unreachable: capacity_mib=1836 required_mib=2868
+SD rejected: SD recovery target unreachable: capacity_mib=1836 required_mib=2868
+SD rejected: SD recovery target unreachable: capacity_mib=1836 required_mib=2868
+SD rejected: SD recovery target unreachable: capacity_mib=1836 required_mib=2868
+PASS no startup artifacts on undersized card
+OK-SD-VERIFIED
+exit=0
+
+[final-async2]
+QEMU emulator version 4.2.1 (Debian 1:4.2-3ubuntu6.30)
+PASS refused-unmounted
+PASS accepted-correct-ext4-sd
+PASS refused-uuid
+PASS refused-readonly
+PASS refused-fat32
+FAT magic=0x4d44 original=700 chmod0400_rc=0 observed=700 fdatasync_rc=0 noreplace_rc=0 dirsync_rc=0
+PASS old_mount=27/45825/2 new_mount=29/45825/2 old_refused=2 new_run=ready
+async event=1 phase=3 error=0 state_before_sample=1 first_errno=0
+event=2 opened and packet consumed before SD removal
+async event=2 phase=4 error=5 state_before_sample=3 first_errno=5
+PASS next rejected before sampling; sealed=1 failed=1 refused=1
+PASS refused-pci-removed
+guest underlying directory remained empty in segment probe
+OK-SD-VERIFIED
+exit=0
+
+[final-media]
+case=0 opened=1 sealed=1 failed=0
+case=1 opened=1 sealed=1 failed=0
+case=2 opened=1 sealed=1 failed=0
+case=3 opened=0 sealed=0 failed=0
+case=4 opened=0 sealed=0 failed=0
+case=5 opened=0 sealed=0 failed=0
+case=6 opened=0 sealed=0 failed=0
+case=7 opened=0 sealed=0 failed=0
+case=8 opened=1 sealed=1 failed=0
+case=9 opened=0 sealed=0 failed=0
+case=10 opened=0 sealed=0 failed=0
+case=11 opened=0 sealed=0 failed=0
+case=12 opened=0 sealed=0 failed=0
+exit=0
+
+[final-cross]
+build/entrance-next/camera_demo:      ELF 64-bit LSB executable, ARM aarch64, version 1 (GNU/Linux), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, for GNU/Linux 4.19.0, not stripped
+build/entrance-next/camera_delivery:  ELF 64-bit LSB executable, ARM aarch64, version 1 (GNU/Linux), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, for GNU/Linux 4.19.0, not stripped
+build/entrance-next/camera_retention: ELF 64-bit LSB executable, ARM aarch64, version 1 (GNU/Linux), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, for GNU/Linux 4.19.0, not stripped
+build/entrance-next/camera_service:   ELF 64-bit LSB executable, ARM aarch64, version 1 (GNU/Linux), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, for GNU/Linux 4.19.0, not stripped
+build/entrance-next/evrec:            ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, for GNU/Linux 4.19.0, not stripped
+6d74a02f4e5a24d4f47b6d1ca447541b2efcf0c1ec6b941e1ede1330848c939b  build/entrance-next/camera_demo
+f1a60b5c4014afd5cd42f8637fea7ff1eb330dc65fbf5c56179c53eb88d31e35  build/entrance-next/camera_delivery
+1a144d6b5eaeb25e3cd0d3386d0e34e7cd8dfa91da6ba0634d27aef3a04ecd75  build/entrance-next/camera_retention
+07f3c1ec38b78eadc1346efc07300fa5ba06cb77d391fca4db29246b8afb6587  build/entrance-next/camera_service
+7d975146475d4fba3deafced476aba68bf2855f629c5f7dc77ede5d05021f394  build/entrance-next/evrec
+exit=0
+
+[pub-history]
+test_historical_tables (test_timeline.Replay.test_historical_tables) ... ok
+exit=0

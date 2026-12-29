@@ -1,5 +1,6 @@
 #define _GNU_SOURCE
 #include "../../src/storage/segment_writer.h"
+#include "../../src/storage/volume.h"
 #include <assert.h>
 #include <errno.h>
 #include <fcntl.h>
@@ -8,6 +9,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
+#include <sys/stat.h>
 
 static atomic_int delayed, blocked, release_sync, short_write, fail_sync;
 static _Thread_local int allocation;
@@ -30,14 +32,39 @@ int __wrap_fdatasync(int fd)
     if (error) { errno=error; return -1; }
     return __real_fdatasync(fd);
 }
+static atomic_int flag_write, fail_close;
+static _Thread_local FILE *flagged_stream, *close_stream;
+int __real_ferror(FILE *);
+int __wrap_ferror(FILE *f)
+{
+    if (f==flagged_stream) { flagged_stream=NULL; return 1; }
+    return __real_ferror(f);
+}
+int __real_fclose(FILE *);
+int __wrap_fclose(FILE *f)
+{
+    if (f!=close_stream) return __real_fclose(f);
+    close_stream=NULL;
+    assert(!__real_fclose(f));
+    errno=EIO;
+    return EOF;
+}
 size_t __real_fwrite(const void *,size_t,size_t,FILE *);
 size_t __wrap_fwrite(const void *p,size_t sz,size_t n,FILE *f)
 {
     if (atomic_exchange(&short_write,0)) {
+        assert(n>1 && __real_fwrite(p,sz,n-1,f)==n-1);
         errno=ENOSPC;
         return n-1;
     }
-    return __real_fwrite(p,sz,n,f);
+    if (atomic_exchange(&fail_close,0)) close_stream=f;
+    size_t wrote=__real_fwrite(p,sz,n,f);
+    if (atomic_exchange(&flag_write,0)) {
+        assert(wrote==n);
+        flagged_stream=f;
+        errno=ENOSPC;
+    }
+    return wrote;
 }
 
 static uint64_t now(void)
@@ -72,6 +99,9 @@ static void ack(unsigned id,unsigned seg,int expected)
     struct segment_ack a;
     for (int i=0;i<4000;++i) {
         if (!sw_collect(&writer,&a)) { usleep(1000); continue; }
+        if (a.error!=expected)
+            fprintf(stderr,"event=%u opened=%d phase=%d errno=%d expected=%d\n",
+                    a.event,a.opened,a.phase,a.error,expected);
         assert(a.event==id && a.segment==seg && a.error==expected);
         assert(a.phase==(expected ? SW_FAILED : SW_SEALED));
         char name[64];
@@ -175,6 +205,80 @@ int main(void)
     ack(7,1,ENOBUFS);
     assert(writer.published->capacity_rejects==1);
     finish();
+
+    /* Exercise the shared writer below device selection. No fixed-MMC
+     * identity is fabricated on a host filesystem. */
+    assert(!setenv("CAMERA_STORAGE","emmc",1));
+    assert(!setenv("CAMERA_RETENTION_ROOT",dir,1));
+    assert(!unsetenv("CAMERA_SD_UUID"));
+    struct volume v;
+    assert(!volume_open(&v,dir,0) && !v.block_inode);
+    assert(!sw_start_volume(&writer,&v,SW_BYTES,32));
+    delayed=1;
+    release_sync=0;
+    assert(!begin(9,0,45) && !sw_seal(&writer,"fault",0));
+    while (!blocked) usleep(1000);
+    /* Another event can already be queued while the old one is syncing. */
+    assert(!begin(10,0,45) && !sw_seal(&writer,"queued",0));
+    fail_sync=EIO;
+    release_sync=1;
+    ack(9,0,EIO);
+    ack(10,0,ECANCELED);
+    assert(v.policy.state==VOL_FAILED && v.first_error==EIO);
+    assert(begin(11,0,45)<0 && !writer.count && !writer.bytes);
+    assert(faccessat(directory,"event-10-0.part",F_OK,0)<0 && errno==ENOENT);
+    assert(faccessat(directory,"event-11-0.part",F_OK,0)<0 && errno==ENOENT);
+    assert(!volume_sample(&v) && begin(11,0,45)<0);
+    assert(volume_sample(&v) && !begin(11,0,45) && !sw_seal(&writer,"recovered",0));
+    ack(11,0,0);
+    assert(writer.failed==2 && writer.sealed==1 && writer.refused==2);
+    short_write=1;
+    assert(!begin(12,0,45));
+    (void)sw_seal(&writer,"pressure",0);
+    ack(12,0,ENOSPC);
+    assert(v.first_error==ENOSPC && v.policy.low_latched && v.policy.state==VOL_LOW);
+    struct stat partial;
+    assert(!fstatat(directory,"event-12-0.part",&partial,0) && partial.st_size==6);
+    assert(begin(13,0,45)<0);
+    finish();
+    assert(!volume_close(&v));
+    puts("PASS volume-bound writer: EIO cancels queued event, rejects new event until two probes, ENOSPC gates admission");
+    /* Replace the run between periodic samples, both after and before open. */
+    char held[96];
+    snprintf(held,sizeof held,"%s.held",dir);
+    assert(!volume_open(&v,dir,0) && !sw_start_volume(&writer,&v,SW_BYTES,32));
+    assert(!begin(14,0,45));
+    for (int i=0;sw_opened(&writer,14,0)!=1;++i) { assert(i<4000); usleep(1000); }
+    assert(!rename(dir,held) && !mkdir(dir,0700));
+    assert(!sw_seal(&writer,"replaced",0));
+    ack(14,0,ESTALE);
+    assert(v.policy.state==VOL_FAILED && !v.detached && begin(15,0,45)<0);
+    assert(!rmdir(dir) && !rename(held,dir));
+    assert(!volume_sample(&v) && volume_sample(&v));
+    assert(!rename(dir,held) && !mkdir(dir,0700));
+    assert(!begin(15,0,45));
+    (void)sw_seal(&writer,"replaced-before-open",0);
+    ack(15,0,ESTALE);
+    assert(faccessat(directory,"event-15-0.part",F_OK,0)<0 && errno==ENOENT);
+    assert(!rmdir(dir) && !rename(held,dir));
+    assert(!volume_sample(&v) && volume_sample(&v));
+    assert(!begin(16,0,45) && !sw_seal(&writer,"restored",0));
+    ack(16,0,0);
+    flag_write=1;
+    assert(!begin(17,0,45));
+    (void)sw_seal(&writer,"stream-error",0);
+    ack(17,0,ENOSPC);
+    assert(!flag_write && v.first_error==ENOSPC && volume_sample(&v));
+    fail_close=1;
+    assert(!begin(18,0,45));
+    for (int i=0;fail_close;++i) { assert(i<4000); usleep(1000); }
+    sw_abort(&writer,ENOBUFS);
+    ack(18,0,ENOBUFS);
+    assert(v.first_error==EIO && v.policy.state==VOL_FAILED && begin(19,0,45)<0);
+    puts("PASS full-count stream error and close fault during abort, original reason retained");
+    finish();
+    assert(!volume_close(&v));
+    puts("PASS emmc mode: replaced run rejected at seal and open, original recovered, replacement empty");
 
     assert(!sw_start(&writer,directory,1,SW_PACKETS));
     assert(begin(8,0,45)<0 && !writer.bytes);
