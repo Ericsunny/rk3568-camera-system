@@ -40,6 +40,21 @@ jobs:
           bash tools/ci/check-native.sh "${{ matrix.arch }}"
           make -Bn legacy >/dev/null
 
+      - name: Entrance baseline replay and native v4 publisher
+        env:
+          ASAN_OPTIONS: halt_on_error=1:detect_leaks=1
+        run: |
+          python3 -B - <<'PY'
+          import platform
+          import unittest
+
+          print("Entrance baseline host=" + platform.machine(), flush=True)
+          suite = unittest.defaultTestLoader.discover("tools/validation/entrance")
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          if not result.testsRun or result.skipped or not result.wasSuccessful():
+              raise SystemExit(1)
+          PY
+
       - name: rkcammon 构建与主机回归
         run: |
           make rkcammon CXXFLAGS="-O2 -std=c++17 -Wall -Wextra -Werror"
