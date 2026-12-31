@@ -2,7 +2,7 @@
 
 **RK3568 端侧智能相机系统** · 单颗 IMX415 经 ISP 输出两路图像。主路持续编码 H.264，提供事件预录和 RTSP/TCP 预览。副路独立执行人员检测。连续命中后，系统从预录环提取前情，写入事件片段并核验 MP4 交付。
 
-[快速开始](#快速开始) · [架构决策](docs/adr.md) · [同板验收](evidence/2026-12-12-entrance-delivery/README.md) · [文档索引](docs/README.md)
+[快速开始](#快速开始) · [架构决策](docs/adr.md) · [同板验收](evidence/2026-12-12-entrance-delivery/README.md) · [双版本验收](docs/improvement/entrance-baseline.md) · [文档索引](docs/README.md)
 
 ![rkcammon 离线回放，展示主路帧率、检测接受频率和结果年龄分解](docs/demo.gif)
 
