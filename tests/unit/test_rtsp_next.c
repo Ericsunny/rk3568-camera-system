@@ -54,7 +54,7 @@ static int connect_local(void)
     return fd;
 }
 
-static void request(int fd, const char *verb, const char *expected)
+static uint32_t request(int fd, const char *verb, const char *expected)
 {
     char buf[4096];
     int n = snprintf(buf, sizeof(buf), "%s rtsp://untrusted.example/live RTSP/1.0\r\n"
@@ -79,6 +79,53 @@ static void request(int fd, const char *verb, const char *expected)
         }
     }
     assert(strstr(buf, "200 OK") && strstr(buf, expected) && !strstr(buf, "untrusted"));
+    if (strcmp(verb, "SETUP")) return 0;
+    const char *id = strstr(buf, ";ssrc=");
+    assert(id);
+    id += strlen(";ssrc=");
+    assert(strspn(id, "0123456789abcdefABCDEF") == 8 && !strncmp(id + 8, "\r\n", 2));
+    uint32_t ssrc = (uint32_t)strtoul(id, NULL, 16);
+    assert(ssrc != 0);
+    return ssrc;
+}
+
+static void ssrc_cases(void)
+{
+    int fd[2];
+    uint32_t expected[2];
+    assert(!pkb_start(4) && !rtsp_start(0));
+    for (int i = 0; i < 2; ++i) {
+        fd[i] = connect_local();
+        expected[i] = request(fd[i], "SETUP", "interleaved=0-1");
+        request(fd[i], "PLAY", "url=rtsp://127.0.0.1:");
+    }
+    assert(expected[0] != expected[1]);
+
+    /* Publish after both PLAY responses so request() cannot consume RTP.
+     * SPS, PPS, then an IDR large enough for two FU-A fragments. */
+    uint8_t frame[sizeof(sample) + 1500];
+    memcpy(frame, sample, sizeof(sample));
+    memset(frame + sizeof(sample), 0x55, sizeof(frame) - sizeof(sample));
+    pkb_push(frame, sizeof(frame), 1, 1, 0);
+    for (int i = 0; i < 2; ++i) {
+        for (int j = 0; j < 4; ++j) {
+            uint8_t header[4], rtp[12 + RTP_H264_PAYLOAD_MAX];
+            assert(recv(fd[i], header, 4, MSG_WAITALL) == 4);
+            assert(header[0] == '$' && header[1] == 0);
+            size_t n = (header[2] << 8) | header[3];
+            assert(n >= 13 && n <= sizeof(rtp));
+            assert(recv(fd[i], rtp, n, MSG_WAITALL) == (ssize_t)n);
+            assert(rtp[0] == 0x80 && (rtp[1] & 0x7f) == 96);
+            assert((rtp[12] & 31) == (j < 2 ? 7 + j : 28));
+            uint32_t source;
+            memcpy(&source, rtp + 8, sizeof(source));
+            assert(ntohl(source) == expected[i]);
+        }
+        close(fd[i]);
+    }
+    rtsp_stop();
+    pkb_stop();
+    fprintf(stderr, "PASS two distinct SETUP SSRCs match all 8 RTP packets over TCP\n");
 }
 
 static void shutdown_cases(void)
@@ -196,6 +243,7 @@ int main(void)
     assert(freopen("/dev/null", "w", stdout));
     assert(!setenv("RTSP_BIND_IPV4", "127.0.0.1", 1));
     unsetenv("RTSP_PUBLISH_IPV4");
+    ssrc_cases();
     bounds();
     snapshot_cases();
     shutdown_cases();
