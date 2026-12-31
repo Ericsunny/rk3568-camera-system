@@ -20,7 +20,7 @@ struct sw_node;
 enum segment_phase { SW_FREE, SW_PENDING, SW_OPENED, SW_SEALED, SW_FAILED };
 struct segment_slot {
     struct segment_spec spec;
-    uint64_t ticket;
+    uint64_t ticket, fault_seq;
     enum segment_phase phase;
     int closing, error, opened;
     char reason[64];
@@ -35,6 +35,7 @@ struct segment_ack {
     char reason[64];
 };
 struct segment_writer {
+    struct volume *volume;
     pthread_mutex_t lock;
     pthread_cond_t changed;
     pthread_t thread;
@@ -52,6 +53,8 @@ struct segment_writer {
  * the old slot and admits the overlapping IDR in one critical section.
  * No file I/O or thread waits on begin, append, seal, abort or collect. */
 int sw_start(struct segment_writer *w, int dirfd, size_t bytes, size_t packets);
+/* Production binds the sampled volume for the entire thread lifetime. */
+int sw_start_volume(struct segment_writer *w, struct volume *v, size_t bytes, size_t packets);
 int sw_begin(struct segment_writer *w, const struct segment_spec *spec,
              struct preroll *history, int from, int rotate, unsigned merged);
 int sw_append(struct segment_writer *w, unsigned event, unsigned segment, const struct rec *p);

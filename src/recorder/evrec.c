@@ -1175,9 +1175,15 @@ static enum tick_result event_tick(struct event_runtime *run, unsigned frame_seq
 	if (decision.action == EVENT_REJECT) {
 		unsigned reason = !strcmp(decision.reason,"cooldown") ? BLOCK_COOLDOWN :
 		                  !strcmp(decision.reason,"disk_low") ? BLOCK_SPACE : BLOCK_PREROLL;
+		const char *why=decision.reason;
+		if (reason==BLOCK_SPACE) {
+			pthread_mutex_lock(&g_volume.lock);
+			if (g_volume.policy.state!=VOL_LOW) { why="storage_unavailable"; reason=BLOCK_WRITER; }
+			pthread_mutex_unlock(&g_volume.lock);
+		}
 		++monitor.latest.open_reject[reason];
 		fprintf(stderr, "event rejected reason=%s epoch=%u driver=%u pre=%s\n",
-			decision.reason, tail->epoch, tail->driver_seq,
+			why, tail->epoch, tail->driver_seq,
 			run->pre_ready ? "ready" : preroll_reason(gap));
 	} else if (decision.action == EVENT_OPEN) {
 		if (monitor.latest.admission) {
@@ -1656,7 +1662,7 @@ int recorder_run(int argc, char **argv, struct recorder_media *io)
 		}
 	}
 
-	if (sw_start(&g_writer,g_volume.fd,SW_BYTES,SW_PACKETS)) {
+	if (sw_start_volume(&g_writer,&g_volume,SW_BYTES,SW_PACKETS)) {
 		fprintf(stderr,"segment writer start failed\n");
 		pkb_set_stop(); rtsp_stop(); pkb_stop();
 		app_release(); volume_close(&g_volume);

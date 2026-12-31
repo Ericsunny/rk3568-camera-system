@@ -52,7 +52,8 @@ int main(int argc, char **argv) {
         auto mib = capacity.f_bavail * uint64_t(capacity.f_frsize) / retention::mib;
         std::cout << "device=" << major(st.st_dev) << ":" << minor(st.st_dev)
                   << " available_mib=" << mib << " minimum_mib=1000\n";
-        require(mib >= 1000, "below entrance30 minimum");
+        recording::require_sd_capacity(capacity,VOL_LIMIT_MB,policy.low);
+        require(mib >= VOL_LIMIT_MB, "below entrance30 minimum");
         recording::same_directory(fd.get(), dir);
         std::cout << "mount=verified write_test=not_run\n";
         return 0;

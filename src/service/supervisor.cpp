@@ -103,7 +103,7 @@ struct Group {
 
 struct Supervisor {
     fs::path bin,dir,root;
-    bool once=false;
+    bool once=false, pause_jobs=false;
     bool guarded=false, timed_out=false, retry_veto=false;
     unsigned stable_epoch=0;
     uint64_t epoch_base=0;
@@ -149,6 +149,8 @@ struct Supervisor {
             if (++i==argc || !recorder_number("--disk-min-mb",argv[i])) throw std::runtime_error("invalid recording watermarks");
             minimum=std::stoul(argv[i]);
         }
+        if (choice==recording::Mode::Card)
+            recording::require_sd_capacity(parent.get(),minimum,retention::Policy{}.low);
         if (volume_open_at(&run,dir.c_str(),minimum,output.get(),nullptr) || setenv("ENTRANCE_RUN_IDENTITY",run.identity,1) ||
             setenv("ENTRANCE_VOLUME_MIN_MB",std::to_string(minimum).c_str(),1))
             throw std::runtime_error("recording directory preflight failed");
@@ -156,11 +158,13 @@ struct Supervisor {
         if (const char *path=getenv("CAMERA_RETENTION_ROOT")) {
             managed=true;
             root=path;
-            if (volume_open_at(&storage,path,minimum,parent.get(),nullptr) || setenv("ENTRANCE_ARCHIVE_IDENTITY",storage.identity,1))
+            if (volume_open_at(&storage,path,minimum,parent.get(),nullptr) ||
+                setenv("ENTRANCE_ARCHIVE_IDENTITY",storage.identity,1) ||
+                setenv("ENTRANCE_RUN_NAME",dir.filename().c_str(),1))
                 throw std::runtime_error("archive preflight failed");
             retention::Policy limits;
             interval=limits.interval;
-            archive.reset(retention::enroll(root,dir));
+            archive.reset(retention::enroll(root,dir,storage.fd,run.fd));
             retention_budget=limits.high*retention::mib;
         } else retention_budget=1024*retention::mib;
         const char *policy=getenv("CAMERA_RECOVERY");
@@ -347,7 +351,7 @@ struct Supervisor {
             }
             next_scan=b.more || finished || (!scan_final && closing) ? now : now+second;
         }
-        if (final_scan || now<next_scan || (closing && !finished)) return;
+        if (pause_jobs || final_scan || now<next_scan || (closing && !finished)) return;
         if (finished && !jobs.empty() && !last.more && now<scanner.started+second) return;
         bool hold=std::any_of(jobs.begin(),jobs.end(),[](auto& j){return j.tries>3;});
         if (!hold && jobs.size()==capacity && now<scanner.started+second) return;
@@ -384,7 +388,7 @@ struct Supervisor {
             }
             if (last.more || finished || worker.code) next_scan=0;
         }
-        if (jobs.empty() || (closing && !finished)) return;
+        if (pause_jobs || jobs.empty() || (closing && !finished)) return;
         auto it=std::find_if(jobs.begin(),jobs.end(),[&](auto& j){return j.tries<=3 && j.due<=now;});
         if (it==jobs.end()) return;
         if (it!=jobs.begin()) std::iter_swap(it,jobs.begin());
@@ -399,7 +403,7 @@ struct Supervisor {
             if (recorder.reap()) {
                 finished=closing=true;
                 // The final writer receipt can arrive between progress() and waitpid().
-                if (guarded && timed_out) progress(now_ns());
+                if (run.block_inode || (guarded && timed_out)) progress(now_ns());
                 failed|=recorder.code!=0;
                 drain_until=now+delivery_limit;
                 next_scan=0;
@@ -425,11 +429,24 @@ struct Supervisor {
                 if (now>cleaner.stopping+3*second) throw std::runtime_error("retention not released");
             }
         }
-        if (managed && !closing && !cleaner.active() && now>=next_sweep)
+        // Keep reaping in-flight workers. Never relaunch on a failed SD or
+        // treat the abandoned final audit as a successful clean drain.
+        pause_jobs=recovery::pause_sd_jobs(run,sample,now_ns());
+        if (managed && !closing && !cleaner.active() && now>=next_sweep &&
+            (!pause_jobs || (sample.serial && sample.free_mb>=0 && sample.free_mb<run.policy.minimum)))
             cleaner.adopt(spawn({(bin/"camera_retention").string(),root.string()},-1,-1,true));
         if (finished && now>=drain_until) throw std::runtime_error("delivery drain deadline, disk jobs retained");
         scan_step(now);
         delivery_step(now);
+        if (pause_jobs) {
+            storage_audit.audited_ns=0;
+            next_audit=0;
+            if (sample.serial) retry_veto=true;
+            if (finished && !scanner.active() && !worker.active()) {
+                std::cerr<<"[service] SD unavailable, disk jobs retained\n";
+                failed=final_scan=true;
+            }
+        }
         status_v2::Snapshot view{status_v2::schema,sizeof(status_v2::Snapshot),
             service_pid,recorder.pid,instance,now_ns(),last.pending,last.bytes,last.oldest_seconds,
             last.conflicts,static_cast<unsigned>(jobs.size()),peak,delivered,errors,retries,

@@ -23,6 +23,26 @@ using store::Lease;
 void require(bool ok, const std::string& why) {
     if (!ok) throw std::runtime_error(why);
 }
+// Keep the existing decoder interface. Pin one regular input file, not
+// the whole writable directory. This helper is single-threaded, and the
+// read-only duplicate lives only for the synchronous decoder invocation.
+struct ProbeInput {
+    int dir;
+    fs::path leaf;
+};
+using ::frame_count;
+long frame_count(const std::string& probe,const ProbeInput& input) {
+    require(input.leaf==input.leaf.filename(),"invalid probe leaf");
+    UniqueFd pinned(openat(input.dir,input.leaf.c_str(),O_RDONLY|O_CLOEXEC|O_NOFOLLOW|O_NONBLOCK));
+    struct stat file{},dir{};
+    require(pinned.get()>=0 && !fstat(pinned.get(),&file) && !fstat(input.dir,&dir) &&
+            S_ISREG(file.st_mode) && file.st_uid==geteuid() && file.st_nlink==1 &&
+            !(file.st_mode&0022) && file.st_dev==dir.st_dev,"untrusted probe input");
+    UniqueFd child(fcntl(pinned.get(),F_DUPFD,3));
+    require(child.get()>=0,"cannot pin decoder input");
+    return ::frame_count(probe,"/proc/self/fd/"+std::to_string(child.get()));
+}
+
 std::string read_small(const fs::path& path) {
     require(fs::file_size(path)<=65536,"oversize record");
     std::ifstream in(path,std::ios::binary);
@@ -40,8 +60,8 @@ void trusted(const fs::path& p) {
             S_ISREG(st.st_mode) && st.st_uid==geteuid() && st.st_nlink==1 &&
             !(st.st_mode&0022) && st.st_dev==root.st_dev, "untrusted "+p.filename().string());
 }
-void sync_file(const fs::path& p) {
-    int fd=open(p.c_str(),O_RDONLY|O_NOFOLLOW|O_CLOEXEC|O_NONBLOCK);
+void sync_file(int parent,const fs::path& p) {
+    int fd=openat(parent,p.filename().c_str(),O_RDONLY|O_NOFOLLOW|O_CLOEXEC|O_NONBLOCK);
     require(fd>=0,"cannot sync "+p.filename().string());
     bool ok=fsync(fd)==0;
     require(!close(fd) && ok,"file sync failed");
@@ -97,10 +117,11 @@ int salvage(const fs::path& source,const fs::path& out) {
     recording::same_directory(pinned.get(),out);
     auto result=run({"ffmpeg","-nostdin","-v","error","-xerror","-n","-r",rate,
                      "-f","h264","-i",source.string(),"-map","0:v:0","-c:v","copy",
-                     "-movflags","+faststart",temp.string()});
+                     "-movflags","+faststart",temp.filename().string()},120,pinned.get());
+    recording::same_directory(pinned.get(),out);
     require(!result.status && result.err.empty(),"cannot remux source: "+result.err);
     trusted(temp);
-    require(frame_count("ffprobe",temp)==span.frames,"recovered decode mismatch");
+    require(frame_count("ffprobe",ProbeInput{pinned.get(),temp.filename()})==span.frames,"recovered decode mismatch");
     require(digest(source)==raw_hash && digest(csv)==csv_hash,"source changed during recovery");
     auto output_hash=digest(temp);
     auto info="{\"status\":\"media_only\",\"source\":"+json_quote(source.string())+
@@ -108,7 +129,7 @@ int salvage(const fs::path& source,const fs::path& out) {
         ",\"source_sha256\":"+json_quote(raw_hash)+",\"packet_log_sha256\":"+json_quote(csv_hash)+
         ",\"output_sha256\":"+json_quote(output_hash)+"}\n";
     recording::same_directory(pinned.get(),out);
-    sync_file(temp);
+    sync_file(pinned.get(),temp);
     require(!volume_publish(pinned.get(),temp.filename().c_str(),video.filename().c_str()) &&
             !fsync(pinned.get()),"cannot publish recovered video");
     require(!journal_put(pinned.get(),report.c_str(),info.c_str()),"cannot publish salvage record");
@@ -188,10 +209,10 @@ struct Segment {
         if (!lease) return;
         lease->check(dir);
         for (int i=0;i<3;++i) {
-            if (i==2) retention::sync_dir(dir);
+            if (i==2) lease->sync();
             if (pending[i]) lease->publish(name+tmp[i],name+dest[i]);
         }
-        retention::sync_dir(dir);
+        lease->sync();
     }
 
     std::string receipt(long frames,const std::string& rate,const std::string& output) const {
@@ -222,7 +243,8 @@ struct Segment {
                              metadata.at("last_ts_ms").number());
     }
     void deliver(Lease& lease) {
-        auto source=file(".h264"),pending=file(".pending.mp4"),out=file(".mp4");
+        ProbeInput source{lease.fd,file(".h264").filename()};
+        auto pending=file(".pending.mp4"),out=file(".mp4");
         long frames=packets();
         require(frames>=2 && frame_count("ffprobe",source)==frames,"raw decode mismatch");
         double span=metadata.at("last_ts_ms").number()-metadata.at("first_ts_ms").number();
@@ -235,7 +257,9 @@ struct Segment {
             require(!final && !partial && !has(".delivery.json.part"),"MP4 or receipt without intent");
             lease.check(dir);
             auto result=run({"ffmpeg","-nostdin","-hide_banner","-n","-r",rate,"-f","h264",
-                "-i",source.string(),"-map","0:v:0","-c:v","copy","-movflags","+faststart",pending.string()});
+                "-i",source.leaf.string(),"-map","0:v:0","-c:v","copy",
+                "-movflags","+faststart",pending.filename().string()},120,lease.fd);
+            lease.check(dir);
             // Retry only before the output exists. An interrupted MP4 must
             // be reconciled against its intent, never blindly overwritten.
             if (result.status && !has(".pending.mp4") &&
@@ -247,24 +271,24 @@ struct Segment {
         }
         auto output=final?out:pending;
         trusted(output);
-        require(frame_count("ffprobe",output)==frames,"MP4 decode mismatch");
+        require(frame_count("ffprobe",ProbeInput{lease.fd,output.filename()})==frames,"MP4 decode mismatch");
         auto sum=digest(output);
         std::string text=receipt(frames,rate,sum);
         if (intent) require(read_small(job(".output"))==text,"output intent mismatch");
         lease.check(dir);
         if (complete) {
             verify(parse_json(read_small(file(".delivery.json"))),sum,frames);
-            retention::sync_dir(dir);
+            lease.sync();
         } else {
             if (!intent) {
-                sync_file(pending);
-                retention::sync_dir(dir);
+                sync_file(lease.fd,pending);
+                lease.sync();
                 commit_point("mp4-temp");
                 lease.record(name+".output",text);
                 commit_point("output-intent");
             }
             if (!final) lease.publish(name+".pending.mp4",name+".mp4");
-            retention::sync_dir(dir);
+            lease.sync();
             commit_point("mp4");
             auto part=file(".delivery.json.part");
             if (!has(".delivery.json.part")) {
@@ -272,7 +296,7 @@ struct Segment {
                 require(!rc,"cannot sync pending receipt");
             }
             require(read_small(part)==text,"receipt collision");
-            sync_file(part);
+            sync_file(lease.fd,part);
             commit_point("receipt-temp");
             lease.check(dir);
             lease.publish(name+".delivery.json.part",name+".delivery.json");
@@ -345,7 +369,7 @@ struct Segment {
                 "raw proof missing");
         raw(nullptr);
         long frames=packets();
-        require(frames>=2 && frame_count("ffprobe",file(".h264"))==frames,"invalid source");
+        require(frames>=2 && frame_count("ffprobe",ProbeInput{lease.fd,file(".h264").filename()})==frames,"invalid source");
         if (held) {
             require(read_small(job(".hold"))=="delivery stopped after retry budget or validation error\n",
                     "unknown hold reason");
@@ -365,7 +389,7 @@ struct Segment {
             auto rate=playback_rate(frames,metadata.at("last_ts_ms").number()-
                                     metadata.at("first_ts_ms").number());
             auto expected=receipt(frames,rate,digest(output));
-            require(read_small(job(".output"))==expected && frame_count("ffprobe",output)==frames &&
+            require(read_small(job(".output"))==expected && frame_count("ffprobe",ProbeInput{lease.fd,output.filename()})==frames &&
                     (!has(".delivery.json.part") || read_small(file(".delivery.json.part"))==expected),
                     "output proof mismatch");
         }

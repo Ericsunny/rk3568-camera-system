@@ -1,6 +1,7 @@
 #define _GNU_SOURCE
 #include "segment_writer.h"
 #include "segment_io.h"
+#include "volume.h"
 #include "../health/telemetry_map.h"
 #include <errno.h>
 #include <stdlib.h>
@@ -27,6 +28,18 @@ static void mark_failed(struct segment_writer *w, int idx, int error)
 static int live(const struct segment_slot *s)
 {
     return s->phase==SW_PENDING || s->phase==SW_OPENED;
+}
+
+/* Lock order is writer then volume. No filesystem work under either.
+ * Keep the generation through the unlocked packet copy and into dequeue. */
+static int writable(struct volume *v,uint64_t *seq,int initial)
+{
+    if (!v) return 1;
+    pthread_mutex_lock(&v->lock);
+    if (initial) *seq=v->fault_seq;
+    int ok=*seq==v->fault_seq && volume_ready(&v->policy,evw_ns()/1000000);
+    pthread_mutex_unlock(&v->lock);
+    return ok;
 }
 
 /* Consumer selects the oldest unacknowledged live slot. The other slot
@@ -129,7 +142,10 @@ static void *consume(void *arg)
         }
         if (!s->opened && !s->error) {
             pthread_mutex_unlock(&w->lock);
-            int error=segment_open(&io,w->dirfd,&s->spec);
+            int error=ECANCELED;
+            if (writable(w->volume,&s->fault_seq,0))
+                error=w->volume ? segment_open_volume(&io,w->volume,&s->spec) :
+                                  segment_open(&io,w->dirfd,&s->spec);
             if (w->published) { io.observe=observe_io; io.context=w; }
             pthread_mutex_lock(&w->lock);
             if (error) mark_failed(w,i,error);
@@ -211,10 +227,10 @@ static void *consume(void *arg)
     return NULL;
 }
 
-int sw_start(struct segment_writer *w, int fd, size_t bytes, size_t packets)
+static int start(struct segment_writer *w, int fd, struct volume *v, size_t bytes, size_t packets)
 {
     if (fd<0 || !bytes || !packets || bytes>SW_BYTES || packets>SW_PACKETS) return -1;
-    *w=(struct segment_writer){.dirfd=fd,.max_bytes=bytes,.max_count=packets,.active=-1};
+    *w=(struct segment_writer){.dirfd=fd,.volume=v,.max_bytes=bytes,.max_count=packets,.active=-1};
     if (pthread_mutex_init(&w->lock,NULL)) return -1;
     pthread_condattr_t attr;
     if (pthread_condattr_init(&attr)) goto fail;
@@ -237,6 +253,16 @@ int sw_start(struct segment_writer *w, int fd, size_t bytes, size_t packets)
 fail:
     pthread_mutex_destroy(&w->lock);
     return -1;
+}
+
+int sw_start(struct segment_writer *w, int fd, size_t bytes, size_t packets)
+{
+    return start(w,fd,NULL,bytes,packets);
+}
+
+int sw_start_volume(struct segment_writer *w, struct volume *v, size_t bytes, size_t packets)
+{
+    return start(w,v->fd,v,bytes,packets);
 }
 
 /* The reservation includes the copy being prepared and the packet currently
@@ -285,12 +311,13 @@ int sw_begin(struct segment_writer *w, const struct segment_spec *spec,
         bytes+=sizeof(struct sw_node)+(size_t)p->len;
     }
     pthread_mutex_lock(&w->lock);
+    uint64_t seq=0;
     int old=w->active;
     int idx=w->slot[0].phase==SW_FREE ? 0 : 1;
     struct segment_slot *s=&w->slot[idx];
     if (w->throttled && w->bytes<=w->max_bytes/2 && w->count<=w->max_count/2 &&
         !w->slot[0].error && !w->slot[1].error) w->throttled=0;
-    if (w->throttled || (old>=0)!=!!rotate || s->phase!=SW_FREE || w->slot[1-idx].error ||
+    if (w->throttled || !writable(w->volume,&seq,1) || (old>=0)!=!!rotate || s->phase!=SW_FREE || w->slot[1-idx].error ||
         (rotate && (w->slot[old].spec.event!=spec->event ||
             w->slot[old].spec.segment+1!=spec->segment ||
             w->slot[old].epoch!=first->epoch || w->slot[old].last_seq!=last->seq ||
@@ -311,7 +338,11 @@ int sw_begin(struct segment_writer *w, const struct segment_spec *spec,
         tail=n;
     }
     pthread_mutex_lock(&w->lock);
-    if (i<h->count || w->active!=old || w->slot[1-idx].error) {
+    struct volume *v=w->volume;
+    if (v) pthread_mutex_lock(&v->lock);
+    if (i<h->count || w->active!=old || w->slot[1-idx].error ||
+        (v && (seq!=v->fault_seq || !volume_ready(&v->policy,evw_ns()/1000000)))) {
+        if (v) pthread_mutex_unlock(&v->lock);
         ++w->refused;
         w->bytes-=bytes;
         w->count-=count;
@@ -326,12 +357,14 @@ int sw_begin(struct segment_writer *w, const struct segment_spec *spec,
     }
     *s=(struct segment_slot){.spec=*spec,.phase=SW_PENDING,.ticket=++w->next_ticket,
         .epoch=first->epoch,.last_seq=last->seq,.last_pkt=last->pkt,.head=head,.tail=tail};
+    s->fault_seq=seq;
     uint64_t admitted_ns=evw_ns();
     for (struct sw_node *n=head;n;n=n->next) n->enqueued_ns=admitted_ns;
     s->stats=(struct evw_live){.version=1,.generation=admitted_ns,.phase=EVW_WRITING,
         .kernel_fd=-1,.byte_limit=w->max_bytes,.packet_limit=w->max_count};
     admitted(w,s,count,bytes-count*sizeof(struct sw_node));
     w->active=idx;
+    if (v) pthread_mutex_unlock(&v->lock);
     pthread_cond_signal(&w->changed);
     pthread_mutex_unlock(&w->lock);
     return 0;

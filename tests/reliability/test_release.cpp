@@ -31,5 +31,24 @@ int main() {
     sample.f_flag=0;
     sample.f_bavail=10;
     assert(!ready());
+    progress_sample progress{};
+    auto paused=[&](){ return service::recovery::pause_sd_jobs(run,progress,30000000000ULL); };
+    assert(!paused());
+    run.block_inode=1;
+    assert(paused());
+    progress.serial=1;
+    progress.volume_sample_ms=30000;
+    progress.volume_state=VOL_FAILED;
+    assert(paused());
+    progress.volume_state=VOL_LOW;
+    assert(!paused());
+    progress.volume_state=VOL_READY;
+    assert(!paused());
+    progress.sent_ns=30000000000ULL;
+    assert(!service::recovery::pause_sd_jobs(run,progress,progress.sent_ns+20000000000ULL));
+    assert(service::recovery::pause_sd_jobs(run,progress,progress.sent_ns+20001000000ULL));
+    progress.volume_sample_ms=9999;
+    assert(paused());
+    puts("PASS SD background work blocked on missing, failed or stale samples, low space permits cleanup");
     puts("PASS explicit inode exhaustion, read-only and insufficient blocks veto a retry");
 }

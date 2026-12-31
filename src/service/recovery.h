@@ -13,6 +13,14 @@ namespace recovery {
 // groups exited, the final audit ran, and this was not an operator stop.
 constexpr int retry_exit=75;
 
+// The recorder owns live media sampling. Only start new SD work on
+// fresh evidence. A low watermark still needs a chance to reclaim space.
+inline bool pause_sd_jobs(const volume& run,const progress_sample& p,uint64_t now) {
+    if (!run.block_inode) return false;
+    return !p.serial || (p.volume_state!=VOL_READY && p.volume_state!=VOL_LOW) ||
+           !readiness::recent(p.volume_sample_ms,now/1000000,2*VOL_INTERVAL_MS);
+}
+
 inline bool drained(const progress_sample& p,uint64_t stop,uint64_t now,
                     unsigned epoch,unsigned minimum) {
     return stop && epoch && p.epoch==epoch && p.phase==DRAINING &&

@@ -102,10 +102,10 @@ static bool verify(const Event& e, bool resuming = false) {
 #ifdef ENTRANCE_NEXT
 // The receipt is an intent only with a second, durable record of the exact
 // receipt selected under our lease. Never adopt a stray .retiring.
-static bool retire(const Event& e, bool resume) {
+static bool retire(const Event& e, bool resume, int archive) {
     auto dir=e.base.parent_path();
     auto stem=e.base.filename().string();
-    store::Lease lease(dir,stem);
+    store::Lease lease(dir,stem,archive);
     auto token=stem+".retire";
     auto proof=dir/".jobs"/token;
     if (store::has_work(e.base) || !verify(e,resume)) return false;
@@ -154,10 +154,10 @@ static bool retire(const Event& e, bool resume) {
         if (unlinkat(lease.fd,(stem+suffix).c_str(),0)) return false;
         commit_point(suffix);
     }
-    sync_dir(dir);
+    lease.sync();
     check();
     if (unlinkat(lease.fd,(stem+".retiring").c_str(),0)) return false;
-    sync_dir(dir);
+    lease.sync();
     lease.clear(token);
     return true;
 }
@@ -170,7 +170,15 @@ static void finish(const Event& e) {
     sync_dir(e.base.parent_path());
 }
 #endif
-static void sweep(const fs::path& root, const Policy& cfg) {
+#ifdef ENTRANCE_NEXT
+static unsigned minimum_mib() {
+    const char *raw = getenv("ENTRANCE_VOLUME_MIN_MB");
+    if (raw && !recorder_number("--disk-min-mb",raw)) throw std::runtime_error("invalid volume limits");
+    return raw ? std::stoul(raw) : VOL_LIMIT_MB;
+}
+#endif
+
+static void sweep(const fs::path& root, const Policy& cfg, [[maybe_unused]] int archive) {
     static const std::regex name(R"(^(event_[0-9]{8}-[0-9]{6}-([0-9]{1,10})(?:-s([0-9]{1,10}))?)(\..+)$)");
     std::map<fs::path, Event> events;
     uintmax_t used = 0;
@@ -210,9 +218,7 @@ static void sweep(const fs::path& root, const Policy& cfg) {
     for (const auto& item : events) order.push_back(&item.second);
 #ifdef ENTRANCE_NEXT
     (void)available(root);
-    const char *raw = getenv("ENTRANCE_VOLUME_MIN_MB");
-    if (raw && !recorder_number("--disk-min-mb",raw)) throw std::runtime_error("invalid volume limits");
-    unsigned minimum = raw ? std::stoul(raw) : VOL_LIMIT_MB;
+    unsigned minimum=minimum_mib();
     const auto trigger = VOL_RECLAIM(minimum)*mib, target = VOL_TARGET(minimum)*mib;
 #else
     constexpr auto trigger = 1200*mib, target = 2100*mib;
@@ -224,7 +230,7 @@ static void sweep(const fs::path& root, const Policy& cfg) {
     for (const auto* e : order) {
         if (!e->files.count(".retiring")) continue;
 #ifdef ENTRANCE_NEXT
-        try { if (!retire(*e,true)) continue; }
+        try { if (!retire(*e,true,archive)) continue; }
         catch (const std::exception& ex) { std::cerr << "[retention] protected " << ex.what() << '\n'; continue; }
 #else
         try { if (!verify(*e,true)) continue; }
@@ -240,7 +246,7 @@ static void sweep(const fs::path& root, const Policy& cfg) {
         if (used <= cfg.low*mib && free_bytes >= target) return;
         if (e->files.count(".retiring")) continue;
 #ifdef ENTRANCE_NEXT
-        try { if (!retire(*e,false)) continue; }
+        try { if (!retire(*e,false,archive)) continue; }
         catch (const std::exception& ex) { std::cerr << "[retention] protected " << ex.what() << '\n'; continue; }
 #else
         bool verified = false;
@@ -267,14 +273,23 @@ int main(int argc, char** argv) {
         if (root!=fs::canonical("/proc/self/exe").parent_path()/"recordings" ||
             (root.string()+"/").rfind("/var/lib/entrance-events/",0)==0)
             throw std::runtime_error("candidate archive root required");
-        auto pinned=recording::pin(root,recording::mode());
+        auto mode=recording::mode();
+        auto pinned=recording::pin(root,mode);
+        const int archive=pinned.get();
         (void)available(root);
-        recording::same_directory(pinned.get(),root);
-#endif
+        recording::same_directory(archive,root);
+        const Policy policy;
+        if (mode==recording::Mode::Card)
+            recording::require_sd_capacity(archive,minimum_mib(),policy.low);
+        int fd=retention::lock(".camera-sweep.lock",archive);
+#else
+        const Policy policy;
+        const int archive=AT_FDCWD;
         int fd = retention::lock(root / ".camera-sweep.lock");
+#endif
         errno = 0;
         if (nice(10) == -1 && errno) throw std::runtime_error("cannot lower cleaner priority");
-        sweep(root, Policy{});
+        sweep(root,policy,archive);
         close(fd);
         return 0;
     } catch (const std::exception& e) {

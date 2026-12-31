@@ -4,8 +4,8 @@
 #include <cerrno>
 #include <chrono>
 #include <csignal>
-#include <cstdio>
 #include <cstdlib>
+#include <cstdio>
 #include <fcntl.h>
 #include <stdexcept>
 #include <string>
@@ -20,19 +20,39 @@ inline int status_code(int status) {
     return WIFEXITED(status) ? WEXITSTATUS(status) :
            WIFSIGNALED(status) ? 128 + WTERMSIG(status) : 1;
 }
+// A child running in a recording directory must never search that
+// directory for a program. Resolve only absolute PATH entries before fork.
+inline std::string media_program(const std::string& name) {
+    const char *raw=std::getenv("PATH");
+    std::string paths=raw ? raw : "/usr/bin:/bin";
+    for (size_t at=0;at<paths.size();) {
+        auto end=paths.find(':',at);
+        if (paths[at]=='/') {
+            auto path=paths.substr(at,end-at)+"/"+name;
+            if (!access(path.c_str(),X_OK)) return path;
+        }
+        if (end==std::string::npos) break;
+        at=end+1;
+    }
+    throw std::runtime_error("missing media program: "+name);
+}
 inline pid_t spawn(const std::vector<std::string>& args, int out = -1,
-                   int err = -1, bool group = false) {
+                   int err = -1, bool group = false, int cwd_fd = -1) {
     if (args.empty()) throw std::runtime_error("empty command");
     std::vector<char*> argv;
     for (const auto& a : args) argv.push_back(const_cast<char*>(a.c_str()));
     argv.push_back(nullptr);
+    auto binary=cwd_fd<0 ? args.front() : media_program(args.front());
     pid_t pid = fork();
     if (pid < 0) throw std::runtime_error("fork failed");
     if (!pid) {
         if (group && setpgid(0, 0)) _exit(127);
+        if (cwd_fd>=0 && fchdir(cwd_fd)) _exit(127);
         if ((out >= 0 && dup2(out, STDOUT_FILENO) < 0) ||
             (err >= 0 && dup2(err, STDERR_FILENO) < 0)) _exit(127);
-        execvp(argv[0], argv.data());
+        if (cwd_fd>=0) {
+            execv(binary.c_str(),argv.data());
+        } else execvp(argv[0], argv.data());
         _exit(127);
     }
     return pid;
@@ -48,7 +68,7 @@ inline std::string read_temp(FILE *f) {
     if (ferror(f)) throw std::runtime_error("temporary output read failed");
     return s;
 }
-inline Result run(const std::vector<std::string>& args, int seconds = 120) {
+inline Result run(const std::vector<std::string>& args, int seconds = 120, int cwd_fd = -1) {
     FILE *out = tmpfile(), *err = tmpfile();
     if (!out || !err) {
         if (out) fclose(out);
@@ -59,7 +79,7 @@ inline Result run(const std::vector<std::string>& args, int seconds = 120) {
     try {
         // Inherit the supervisor's process group so a timed-out delivery
         // worker and its ffmpeg children can be terminated together.
-        pid = spawn(args, fileno(out), fileno(err), false);
+        pid = spawn(args, fileno(out), fileno(err), false, cwd_fd);
         int st = 0;
         auto until = Clock::now() + std::chrono::seconds(seconds);
         for (;;) {

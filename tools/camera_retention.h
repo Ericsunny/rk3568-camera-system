@@ -39,8 +39,8 @@ inline void private_dir(const fs::path& p) {
         !S_ISDIR(st.st_mode) || st.st_uid != geteuid() || (st.st_mode & 0077))
         throw std::runtime_error("expected canonical private directory owned by service: " + p.string());
 }
-inline int lock(const fs::path& path) {
-    int fd = open(path.c_str(), O_NOFOLLOW | O_CREAT | O_CLOEXEC | O_RDWR | O_NONBLOCK, 0600);
+inline int lock(const fs::path& path, int parent=AT_FDCWD) {
+    int fd = openat(parent, path.c_str(), O_NOFOLLOW | O_CREAT | O_CLOEXEC | O_RDWR | O_NONBLOCK, 0600);
     struct stat st{};
     if (fd < 0 || fstat(fd, &st) || !S_ISREG(st.st_mode) || st.st_nlink != 1 ||
         st.st_uid != geteuid() || flock(fd, LOCK_EX | LOCK_NB)) {
@@ -77,23 +77,27 @@ inline fs::path next_run(const fs::path& root) {
     return root / name;
 }
 // The supervisor holds this descriptor until exit. Helpers never inherit it across exec.
-inline int enroll(const fs::path& root, const fs::path& dir) {
+inline int enroll(const fs::path& root, const fs::path& dir,
+                  int archive=AT_FDCWD, int run=AT_FDCWD) {
     private_dir(root);
     private_dir(dir);
     if (dir.parent_path() != root || !run_name(dir))
         throw std::runtime_error("managed output must be ROOT/run-NNNNNNNN");
-    int fd = lock(root / ".camera-owner.lock");
+    int fd = archive==AT_FDCWD ? lock(root / ".camera-owner.lock") :
+                                 lock(".camera-owner.lock",archive);
     try {
         for (const auto& e : fs::directory_iterator(root))
             if (enrolled(e.path()) && e.path().filename() >= dir.filename())
                 throw std::runtime_error("allocate a fresh increasing run number");
-        int m = open((dir / marker).c_str(), O_NOFOLLOW | O_EXCL | O_CREAT | O_WRONLY | O_CLOEXEC, 0600);
+        auto name=run==AT_FDCWD ? dir / marker : fs::path(marker);
+        int m = openat(run,name.c_str(), O_NOFOLLOW | O_EXCL | O_CREAT | O_WRONLY | O_CLOEXEC, 0600);
         if (m < 0) throw std::runtime_error("cannot enroll run");
         bool ok = fsync(m) == 0;
-        close(m);
-        if (!ok) throw std::runtime_error("cannot sync enrollment");
-        sync_dir(dir);
-        sync_dir(root);
+        if (close(m) || !ok) throw std::runtime_error("cannot sync enrollment");
+        if (run==AT_FDCWD) sync_dir(dir);
+        else if (fsync(run)) throw std::runtime_error("cannot sync run");
+        if (archive==AT_FDCWD) sync_dir(root);
+        else if (fsync(archive)) throw std::runtime_error("cannot sync archive");
         return fd;
     } catch (...) { close(fd); throw; }
 }
